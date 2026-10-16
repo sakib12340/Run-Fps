@@ -2,7 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import { useTranslations, locales } from '../../../i18n/utils.js';
 import gamesData from '../../../data/games.json';
-import { genreLabels, genreFamilies, genreFamilyOf, DEFAULT_GENRE_FAMILY, genreList } from '../../../data/genres.js';
+import { genreLabels, genreClassOf, DEFAULT_GENRE_CLASS, genreList } from '../../../data/genres.js';
 
 export async function getStaticPaths() {
   return locales.map(locale => ({ params: { locale } }));
@@ -49,7 +49,7 @@ const ui = {
           <span class="shrink-0 text-xs font-mono text-mid-gray dark:text-dark-mid-gray">{g.releaseYear}</span>
         </div>
         <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
-          <span class={`badge badge-fam-${genreFamilyOf(g.genre)}`}>{genreLabels[g.genre] || g.genre}</span>
+          <span class={`badge badge-gen-${genreClassOf(g.genre)}`}>{genreLabels[g.genre] || g.genre}</span>
           <span class={`badge capitalize badge-tier-${g.optimizationTier === 'light' ? 'good' : g.optimizationTier === 'medium' ? 'mid' : 'poor'}`}>{g.optimizationTier}</span>
         </div>
       </a>
@@ -65,7 +65,7 @@ const ui = {
   </div>
 </div>
 
-<script is:inline type="application/json" id="genre-data" set:html={JSON.stringify({ genreLabels, genreFamilies, defaultFamily: DEFAULT_GENRE_FAMILY })}></script>
+<script is:inline type="application/json" id="genre-data" set:html={JSON.stringify({ genreLabels, defaultClass: DEFAULT_GENRE_CLASS })}></script>
 <script is:inline type="application/json" id="games-data" set:html={JSON.stringify(gamesData.games)}></script>
 <script is:inline type="application/json" id="games-i18n" set:html={JSON.stringify(ui)}></script>
 
@@ -80,8 +80,8 @@ function safeParse(text) {
 
 const ui = safeParse(document.getElementById('games-i18n').textContent);
 if (!ui) throw new Error('Failed to parse games-i18n');
-const { genreLabels, genreFamilies, defaultFamily } = safeParse(document.getElementById('genre-data').textContent);
-if (!genreLabels || !genreFamilies) throw new Error('Failed to parse genre-data');
+const { genreLabels, defaultClass } = safeParse(document.getElementById('genre-data').textContent);
+if (!genreLabels || !defaultClass) throw new Error('Failed to parse genre-data');
 
 let games = [];
 let activeGenre = "all";
@@ -127,7 +127,7 @@ function renderGames() {
         <span class="shrink-0 text-xs font-mono text-mid-gray dark:text-dark-mid-gray">${g.releaseYear}</span>
       </div>
       <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
-        <span class="badge badge-fam-${genreFamilies[g.genre] || defaultFamily}">${genreLabels[g.genre] || g.genre}</span>
+        <span class="badge badge-gen-${genreLabels[g.genre] ? g.genre : defaultClass}">${genreLabels[g.genre] || g.genre}</span>
         ${g.steamDeck ? '<span class="badge badge-tier-feature">SD</span>' : ''}
         <span class="badge capitalize badge-tier-${g.optimizationTier === 'light' ? 'good' : g.optimizationTier === 'medium' ? 'mid' : 'poor'}">${g.optimizationTier}</span>
       </div>

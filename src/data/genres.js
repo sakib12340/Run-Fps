@@ -17,49 +17,44 @@ export const genreLabels = {
 };
 
 /**
- * Six genre families (DESIGN.md v2). Hue is information here, so badges keep
- * colour, but 14 near-identical Tailwind hues could not be held in the head —
- * `action` and `racing` were both #b91c1c, and battle-royale / moba / survival
- * were three near-identical browns.
+ * One hue per genre (superpowers: user ruling, 2026-10-16).
  *
- * Family colours live in global.css as `.badge-fam-*`; this map only decides
- * which family each genre belongs to. No raw hex here.
+ * v1 shipped 14 Tailwind hues with several indistinguishable pairs (#BE123C vs
+ * #B91C1C, three near-identical browns) and 6 of 28 light/dark pairings failed
+ * AA. v2 then collapsed the 14 into six families. That passed every contrast
+ * gate, but it gave DIFFERENT genres the SAME hue - Survival and Strategy were
+ * both green, Horror/MMO/RPG all purple - which reads as inconsistency in a
+ * badge row that also carries tinted tier chips. So every genre owns a hue
+ * again, this time one that is measured rather than borrowed from Tailwind.
  *
- * @type {Record<string, string>}
+ * Colours live in global.css as `.badge-gen-*`. The genre key is already a
+ * CSS-safe slug ("battle-royale", "competitive-fps"), so the class suffix IS
+ * the genre: there is no second map to drift out of sync, and no raw hex here.
+ *
+ * The palette is generated and verified by /tmp/opencode/genre-palette.mjs:
+ *   - 14 hues, 17-23 deg apart, so no two genres share a colour
+ *   - every text-on-tint pairing >= 4.5:1 in BOTH modes (light 4.71-5.68:1,
+ *     dark 5.31-6.29:1)
+ *   - clear of DESIGN.md's banned teal (accent #2E4B46, ~170 deg) and red
+ *     (error #B3261E, ~3 deg)
+ *   - clear of the saturated tier hues - warning #8A5512 (~34 deg) and success
+ *     #2F6B3F (~136 deg) - because those chips sit in the same row and a genre
+ *     hue landing on one recreates the reported "two things, one colour" bug
+ *   - all at chroma ~0.45 light / ~0.40 dark, matching DESIGN.md's own family
+ *     (#2F5AA8 is 0.47, #6B4E9E is 0.31) so 14 hues still read as one palette
  */
-export const genreFamilies = {
-  // Shooter / Competitive — #2F5AA8 light, #7BA7E8 dark
-  "action": "shooter",
-  "battle-royale": "shooter",
-  "competitive-fps": "shooter",
-  "moba": "shooter",
-  // RPG / Fantasy — #6B4E9E light, #B79BE0 dark
-  "horror": "rpg",
-  "mmo": "rpg",
-  "rpg": "rpg",
-  // Strategy / Tactics — #4A6B2A light, #A3C77E dark
-  "strategy": "strategy",
-  "survival": "strategy",
-  // Racing / Sports — #8A5615 light, #D9A65C dark
-  "racing": "racing",
-  // Open-world / Adventure — #9B3A62 light, #E08FB4 dark
-  "open-world": "openworld",
-  // Sandbox / Indie — #4A5568 light, #9AA6B8 dark (also the neutral fallback)
-  "indie": "sandbox",
-  "sandbox": "sandbox",
-  "simulation": "sandbox"
-};
 
-/** Unknown genres fall back to the neutral Sandbox/Indie family rather than
- *  emitting an unstyled or raw-hex badge. */
-export const DEFAULT_GENRE_FAMILY = "sandbox";
+/** Unknown genres fall back to a fill-less neutral chip rather than emitting an
+ *  unstyled or raw-hex badge. Deliberately not a hue: an unmapped genre is
+ *  "no data", and it must not be mistaken for one of the 14 real hues. */
+export const DEFAULT_GENRE_CLASS = "unknown";
 
 /**
  * @param {string} genre
- * @returns {string}
+ * @returns {string} the `.badge-gen-*` suffix for this genre
  */
-export function genreFamilyOf(genre) {
-  return genreFamilies[genre] || DEFAULT_GENRE_FAMILY;
+export function genreClassOf(genre) {
+  return Object.prototype.hasOwnProperty.call(genreLabels, genre) ? genre : DEFAULT_GENRE_CLASS;
 }
 
 export const genreList = Object.keys(genreLabels);

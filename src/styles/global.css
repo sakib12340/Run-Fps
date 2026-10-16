@@ -226,87 +226,202 @@ body { scrollbar-gutter: stable; }
   white-space: nowrap;
 }
 
-/* -- Genre badges - six families, colour as data --------------------------
+/* -- Genre badges - one hue per genre, colour as data ----------------------
    v1 had 14 Tailwind hues, several indistinguishable, and 6 of 28 light/dark
    pairings FAILED AA (rpg light 4.35:1, simulation dark 3.59:1, horror dark
-   3.77:1). Collapsed to six families; every pairing is verified in both modes.
+   3.77:1). v2 first collapsed them into six families. Every contrast gate
+   passed, but the collapse gave DIFFERENT genres the SAME hue - Survival and
+   Strategy were both green, Horror/MMO/RPG all purple - which reads as
+   inconsistency in a row that also carries tinted tier chips. Every genre now
+   owns a hue, so no two genres can be confused and a given genre is byte-for-
+   byte identical on the home page, the games index and the game detail page.
 
    Fill is the hue at 12.5% (0x20) over the card, border at 32% (0x52).
    DESIGN.md specified a 14% fill but validated it against `canvas`; badges sit
    on `card`, which is darker, so 14% left only 4.62:1 of headroom. 12.5%
-   restores 4.71:1 worst case and is visually indistinguishable.
+   restores the headroom and is visually indistinguishable.
 
-   No badge may use teal (it means "clickable") or red (it means "error").
-   Measured text-on-fill contrast:
-     light  shooter 4.97 - rpg 4.92 - strategy 4.83 - racing 4.71
-            openworld 4.91 - sandbox 5.61
-     dark   shooter 5.85 - rpg 5.97 - strategy 7.20 - racing 6.45
-            openworld 6.00 - sandbox 5.83            (all >= 4.5:1) */
+   Generated and verified by /tmp/opencode/genre-palette.mjs:
+     - 14 hues 17-23 deg apart, so no two genres share a colour
+     - every pairing >= 4.5:1 in both modes (light 4.71-5.68:1, dark 5.31-6.29:1)
+     - no teal (accent #2E4B46, ~170 deg) and no red (error #B3261E, ~3 deg),
+       per DESIGN.md "no badge may use teal or red"
+     - clear of the saturated tier hues - warning #8A5512 (~34 deg) and success
+       #2F6B3F (~136 deg) - because those chips share the row
+     - chroma ~0.45 light / ~0.40 dark, matching DESIGN.md's own family
+       (#2F5AA8 is 0.47, #6B4E9E is 0.31) so 14 hues still read as one palette
 
-.badge-fam-shooter {
-  color: #2f5aa8;
-  background: #2f5aa820;
-  border: 1px solid #2f5aa852;
-}
-.dark .badge-fam-shooter {
-  color: #7ba7e8;
-  background: #7ba7e820;
-  border: 1px solid #7ba7e852;
-}
+   The filename is hyphen-safe already ("battle-royale", "competitive-fps"), so
+   the class suffix is the genre key itself - see src/data/genres.js. */
 
-.badge-fam-rpg {
-  color: #6b4e9e;
-  background: #6b4e9e20;
-  border: 1px solid #6b4e9e52;
+.badge-gen-action {
+  color: #736000;
+  background: #73600020;
+  border: 1px solid #73600052;
 }
-.dark .badge-fam-rpg {
-  color: #b79be0;
-  background: #b79be020;
-  border: 1px solid #b79be052;
+.dark .badge-gen-action {
+  color: #ac9b46;
+  background: #ac9b4620;
+  border: 1px solid #ac9b4652;
 }
 
-.badge-fam-strategy {
-  color: #4a6b2a;
-  background: #4a6b2a20;
-  border: 1px solid #4a6b2a52;
+.badge-gen-racing {
+  color: #526900;
+  background: #52690020;
+  border: 1px solid #52690052;
 }
-.dark .badge-fam-strategy {
-  color: #a3c77e;
-  background: #a3c77e20;
-  border: 1px solid #a3c77e52;
-}
-
-.badge-fam-racing {
-  color: #8a5615;
-  background: #8a561520;
-  border: 1px solid #8a561552;
-}
-.dark .badge-fam-racing {
-  color: #d9a65c;
-  background: #d9a65c20;
-  border: 1px solid #d9a65c52;
+.dark .badge-gen-racing {
+  color: #8ca23c;
+  background: #8ca23c20;
+  border: 1px solid #8ca23c52;
 }
 
-.badge-fam-openworld {
-  color: #9b3a62;
-  background: #9b3a6220;
-  border: 1px solid #9b3a6252;
+.badge-gen-battle-royale {
+  color: #2c6e00;
+  background: #2c6e0020;
+  border: 1px solid #2c6e0052;
 }
-.dark .badge-fam-openworld {
-  color: #e08fb4;
-  background: #e08fb420;
-  border: 1px solid #e08fb452;
+.dark .badge-gen-battle-royale {
+  color: #6fac46;
+  background: #6fac4620;
+  border: 1px solid #6fac4652;
 }
 
-.badge-fam-sandbox {
-  color: #4a5568;
-  background: #4a556820;
-  border: 1px solid #4a556852;
+.badge-gen-moba {
+  color: #027000;
+  background: #02700020;
+  border: 1px solid #02700052;
 }
-.dark .badge-fam-sandbox {
-  color: #9aa6b8;
-  background: #9aa6b820;
-  border: 1px solid #9aa6b852;
+.dark .badge-gen-moba {
+  color: #5abe58;
+  background: #5abe5820;
+  border: 1px solid #5abe5852;
+}
+
+.badge-gen-indie {
+  color: #00703e;
+  background: #00703e20;
+  border: 1px solid #00703e52;
+}
+.dark .badge-gen-indie {
+  color: #46ac7e;
+  background: #46ac7e20;
+  border: 1px solid #46ac7e52;
+}
+
+.badge-gen-survival {
+  color: #006373;
+  background: #00637320;
+  border: 1px solid #00637352;
+}
+.dark .badge-gen-survival {
+  color: #5db5c3;
+  background: #5db5c320;
+  border: 1px solid #5db5c352;
+}
+
+.badge-gen-sandbox {
+  color: #185b8b;
+  background: #185b8b20;
+  border: 1px solid #185b8b52;
+}
+.dark .badge-gen-sandbox {
+  color: #74b0da;
+  background: #74b0da20;
+  border: 1px solid #74b0da52;
+}
+
+.badge-gen-strategy {
+  color: #395cac;
+  background: #395cac20;
+  border: 1px solid #395cac52;
+}
+.dark .badge-gen-strategy {
+  color: #87a6ed;
+  background: #87a6ed20;
+  border: 1px solid #87a6ed52;
+}
+
+.badge-gen-competitive-fps {
+  color: #4e50c1;
+  background: #4e50c120;
+  border: 1px solid #4e50c152;
+}
+.dark .badge-gen-competitive-fps {
+  color: #999bff;
+  background: #999bff20;
+  border: 1px solid #999bff52;
+}
+
+.badge-gen-simulation {
+  color: #5d3eb1;
+  background: #5d3eb120;
+  border: 1px solid #5d3eb152;
+}
+.dark .badge-gen-simulation {
+  color: #a78cf2;
+  background: #a78cf220;
+  border: 1px solid #a78cf252;
+}
+
+.badge-gen-rpg {
+  color: #7839ac;
+  background: #7839ac20;
+  border: 1px solid #7839ac52;
+}
+.dark .badge-gen-rpg {
+  color: #c48cf2;
+  background: #c48cf220;
+  border: 1px solid #c48cf252;
+}
+
+.badge-gen-mmo {
+  color: #8c2699;
+  background: #8c269920;
+  border: 1px solid #8c269952;
+}
+.dark .badge-gen-mmo {
+  color: #e187ed;
+  background: #e187ed20;
+  border: 1px solid #e187ed52;
+}
+
+.badge-gen-horror {
+  color: #94217b;
+  background: #94217b20;
+  border: 1px solid #94217b52;
+}
+.dark .badge-gen-horror {
+  color: #e983d3;
+  background: #e983d320;
+  border: 1px solid #e983d352;
+}
+
+.badge-gen-open-world {
+  color: #99265a;
+  background: #99265a20;
+  border: 1px solid #99265a52;
+}
+.dark .badge-gen-open-world {
+  color: #ed87b5;
+  background: #ed87b520;
+  border: 1px solid #ed87b552;
+}
+
+/* Unknown genre - never emitted today (all 14 are mapped), but the fallback
+   must not be an unstyled pill. Fill-less on purpose: a transparent fill reads
+   as "no data" rather than as a 15th hue, so it cannot be mistaken for a real
+   genre or for the neutral capability chip. body-mid is 4.78:1 on card light,
+   8.69:1 dark. */
+.badge-gen-unknown {
+  color: var(--color-body-mid);
+  background: transparent;
+  border: 1px solid var(--color-hairline);
+}
+.dark .badge-gen-unknown {
+  color: var(--color-dark-mid-gray);
+  background: transparent;
+  border: 1px solid var(--color-dark-hairline);
 }
 
 /* -- Quality-tier and feature badges -------------------------------------

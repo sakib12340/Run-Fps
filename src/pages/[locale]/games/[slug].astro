@@ -3,7 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { useTranslations, locales } from '../../../i18n/utils.js';
 import gamesData from '../../../data/games.json';
 import { gameBlurbs } from '../../../data/game-blurbs.js';
-import { genreLabels, genreFamilyOf } from '../../../data/genres.js';
+import { genreLabels, genreClassOf } from '../../../data/genres.js';
 import { getProfile } from '../../../data/profiles.js';
 import { profileTranslations } from '../../../data/profiles-i18n.js';
 
@@ -125,7 +125,7 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
     </ol>
   </nav>
   <div class="flex items-center gap-3 flex-wrap">
-    <span class={`badge badge-fam-${genreFamilyOf(game.genre)}`}>{genreLabel}</span>
+    <span class={`badge badge-gen-${genreClassOf(game.genre)}`}>{genreLabel}</span>
     <span class={`badge capitalize badge-tier-${game.optimizationTier === 'light' ? 'good' : game.optimizationTier === 'medium' ? 'mid' : 'poor'}`}>{game.optimizationTier}</span>
     {game.steamDeck && <span class="badge badge-tier-feature">&#10003; {t('games.detail.steamDeck')}</span>}
     {game.dlss && <span class="badge badge-tier-feature">DLSS</span>}
