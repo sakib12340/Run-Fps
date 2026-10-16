@@ -1,232 +1,386 @@
-# Ui — Style Reference
-> clinical blueprint on frosted paper
+---
+version: 2.0
+name: RunFps — Warm Blueprint
+description: >-
+  A warm, calm, fast-reading design system for a gaming hardware reference site.
+  Warm-cream canvas (#FFFEFB) with a tiled SVG controller-pattern at 7% opacity,
+  warm coffee ink (#1B1310) for every readable word, and a single muted deep-teal
+  (#2E4B46) reserved exclusively for actions. Typography is a two-face system —
+  Space Grotesk for display, Inter for body, JetBrains Mono for data. Everything
+  readable is verified at 4.5:1 or better; nothing decorative ever carries meaning.
 
-**Theme:** light
+supersedes: "1.0 (shadcn clinical-blueprint)"
+keeps: "the tiled SVG background — this is the brand's signature texture, not decoration"
 
-shadcn/ui is a monochromatic design-system workshop: pure white canvas, soft warm-gray surfaces, and large-radius cards floating on hairline borders. The interface is almost entirely achromatic — black text, white surfaces, gray secondary tones — with a single destructive red reserved for error states and nothing else. Typography leans on Geist's geometric neutrality with tight letter-spacing on display sizes, creating a quiet, code-adjacent feel that reads as developer infrastructure rather than consumer product.
+colors:
+  # ── Surfaces ──
+  canvas: "#FFFEFB"          # warm off-white page
+  canvas-soft: "#F8F4F0"     # cream card / inset surface
+  canvas-sunk: "#F1ECE5"     # wells, table headers, input resting fill
 
-## Tokens — Colors
+  # ── Ink ladder (every step below 4.5:1 is DECORATION-ONLY) ──
+  ink: "#1B1310"             # 18.15:1 — headings, all readable emphasis
+  ink-soft: "#2F2A26"        # 14.07:1 — sub-headings
+  ink-mid: "#4A443C"         #  9.54:1 — strong secondary text
+  body: "#605D52"            #  6.54:1 — DEFAULT BODY TEXT
+  body-mid: "#726C5C"        #  5.19:1 canvas / 4.78:1 card — metadata, helper text
+  body-faint: "#939084"      #  3.17:1 — LARGE TEXT ONLY (18px+, or 14px bold)
+  rule: "#E4DDD2"            #  1.34:1 — hairline borders (never text)
+  disabled: "#C5C0B1"        #  DECORATION ONLY — dividers, disabled fills
 
-| Name | Value | Token | Role |
-|------|-------|-------|------|
-| Canvas | `#f5f5f5` | `--color-canvas` | Page background, muted surface fills, secondary buttons |
-| Paper | `#ffffff` | `--color-paper` | Card surfaces, popover backgrounds, primary button fills |
-| Surface Alt | `#fafafa` | `--color-surface-alt` | Sidebar background, subtle card variant, input resting state |
-| Ink | `#0a0a0a` | `--color-ink` | Primary text, headings, button labels, icon strokes |
-| Ink Soft | `#171717` | `--color-ink-soft` | Filled button backgrounds, secondary text on light surfaces |
-| Mid Gray | `#737373` | `--color-mid-gray` | Muted body text, placeholder text, helper labels, icon fills at rest |
-| Hairline | `#e5e5e5` | `--color-hairline` | Borders, input outlines, card edges, badge outlines |
-| Ember | `#e7000b` | `--color-ember` | Red decorative accent for icons, marks, and small graphic details. Use as a supporting accent, not as a status color |
+  # ── Accent (one only) ──
+  primary: "#2E4B46"         #  9.42:1 on canvas — CTAs, links, focus
+  primary-hover: "#243C38"
+  primary-soft: "#E3EAE7"    # active nav pill, selected row wash
+  on-primary: "#FBFAF7"      #  9.10:1 on primary
 
-## Tokens — Typography
+  # ── Dark canvas (same roles, teal-tinted near-black) ──
+  canvas-dark: "#0A0F0E"
+  canvas-soft-dark: "#121715"
+  canvas-sunk-dark: "#1A211E"
+  ink-dark: "#EDEFEC"
+  body-dark: "#9BA39C"
+  body-mid-dark: "#A8B0A9"
+  rule-dark: "#232926"
+  primary-dark: "#82B7AB"    #  8.56:1 on dark canvas
+  on-primary-dark: "#12211F"
 
-### Geist — All interface text — body at 14px/400, headings ranging 24–48px/600, buttons at 13–14px/500. Geist's geometric letterforms and uniform stroke width create a developer-tool neutrality; weight 600 at 48px with -0.05em tracking produces tight, confident display headlines that feel engineered rather than editorial. · `--font-geist`
-- **Substitute:** Inter
-- **Weights:** 400, 500, 600
-- **Sizes:** 12, 13, 14, 16, 18, 24, 30, 36, 48
-- **Line height:** 1.10, 1.11, 1.20, 1.33, 1.43, 1.50, 1.56, 1.63, 2.00
-- **Letter spacing:** -0.0500em at display (48px), -0.0250em at subheading (24–30px), 0.0500em at caption (12px uppercase). Tracking tightens aggressively at large sizes and loosens slightly at small uppercase labels.
-- **OpenType features:** `"ss01" on, "cv11" on`
-- **Role:** All interface text — body at 14px/400, headings ranging 24–48px/600, buttons at 13–14px/500. Geist's geometric letterforms and uniform stroke width create a developer-tool neutrality; weight 600 at 48px with -0.05em tracking produces tight, confident display headlines that feel engineered rather than editorial.
+  # ── Reserved semantics (never decorative) ──
+  danger: "#B3261E"          # destructive / error ONLY
+  success: "#2F6B3F"
+  warning: "#8A5512"
 
-### Type Scale
+typography:
+  display-xl:   { face: display, size: 56px, weight: 500, line: 1.02, tracking: -0.02em }  # hero h1
+  display-lg:   { face: display, size: 48px, weight: 500, line: 1.05, tracking: -0.02em }  # section h2
+  display-md:   { face: display, size: 40px, weight: 500, line: 1.10, tracking: -0.015em }
+  heading:      { face: display, size: 30px, weight: 600, line: 1.20, tracking: -0.02em }
+  heading-sm:   { face: display, size: 24px, weight: 600, line: 1.30, tracking: -0.015em }
+  subheading:   { face: body,    size: 18px, weight: 600, line: 1.55, tracking: -0.01em }
+  body-lg:      { face: body,    size: 18px, weight: 400, line: 1.65 }
+  body:         { face: body,    size: 16px, weight: 400, line: 1.60 }   # default prose
+  body-strong:  { face: body,    size: 16px, weight: 600, line: 1.60 }
+  body-sm:      { face: body,    size: 14px, weight: 400, line: 1.50 }
+  caption:      { face: body,    size: 13px, weight: 400, line: 1.45 }
+  eyebrow:      { face: body,    size: 13px, weight: 600, line: 1.0, tracking: 0.08em, transform: uppercase }
+  button:       { face: body,    size: 16px, weight: 600, line: 1 }
+  button-sm:    { face: body,    size: 14px, weight: 600, line: 1 }
+  data:         { face: mono,    size: 15px, weight: 500, line: 1.4, features: tabular-nums }
 
-| Role | Size | Line Height | Letter Spacing | Token |
-|------|------|-------------|----------------|-------|
-| caption | 12px | 1.33 | 0.6px | `--text-caption` |
-| body | 14px | 1.43 | — | `--text-body` |
-| body-lg | 16px | 1.5 | — | `--text-body-lg` |
-| subheading | 18px | 1.56 | — | `--text-subheading` |
-| heading-sm | 24px | 1.33 | -0.6px | `--text-heading-sm` |
-| heading | 30px | 1.2 | -0.75px | `--text-heading` |
-| heading-lg | 36px | 1.11 | -0.9px | `--text-heading-lg` |
-| display | 48px | 1.1 | -2.4px | `--text-display` |
+rounded:
+  none: 0px
+  sm: 6px        # inline chips, tiny tags
+  md: 12px       # THE canonical radius — cards, buttons, inputs, panels
+  lg: 16px       # nested wells inside a card
+  pill: 9999px   # badges, filter chips, scroll-to-top
 
-## Tokens — Spacing & Shapes
+spacing:
+  base: 4px
+  scale: { xxs: 2, xs: 4, sm: 8, md: 12, lg: 16, xl: 24, 2xl: 32, 3xl: 48, 4xl: 64, 5xl: 96 }
 
-**Base unit:** 4px
+---
 
-**Density:** compact
+# RunFps — Warm Blueprint
 
-### Spacing Scale
+> Warm cream paper, coffee ink, one teal accent, and a ghost of game controllers in the margins.
 
-| Name | Value | Token |
-|------|-------|-------|
-| 4 | 4px | `--spacing-4` |
-| 8 | 8px | `--spacing-8` |
-| 12 | 12px | `--spacing-12` |
-| 16 | 16px | `--spacing-16` |
-| 20 | 20px | `--spacing-20` |
-| 24 | 24px | `--spacing-24` |
-| 48 | 48px | `--spacing-48` |
+## Overview
 
-### Border Radius
+RunFps is a reference tool. People arrive with one question — *"will my PC run it?"* — and leave with an answer. The design's only job is to make a dense hardware database feel calm, fast, and trustworthy.
 
-| Element | Value |
-|---------|-------|
-| cards | 24px |
-| small | 6px |
-| badges | 18px |
-| inputs | 18px |
-| nested | 10px |
-| buttons | 18px |
+Three ideas carry the whole system:
 
-### Shadows
+1. **Warm, never cold.** Every neutral carries a little cream or coffee in it. Nothing in this system is a pure gray. Pure black (`#0A0A0A`) and cool gray (`#F5F5F5`) are both banned — they were the previous system and they are why the site felt clinical.
+2. **One accent, and it means "do this."** Deep teal appears *only* on things you can act on. If teal is on screen, it is clickable. This is what keeps 2,733 pages from turning into confetti.
+3. **The pattern is the brand.** A tiled SVG of controllers, chips, and headsets sits at 7% behind everything. It is a texture you feel rather than see. It never sits on top of text, never competes with a card edge, and never gets removed for being "busy."
 
-| Name | Value | Token |
-|------|-------|-------|
-| subtle | `oklab(0.145 -0.00000143796 0.00000340492 / 0.05) 0px 0px ...` | `--shadow-subtle` |
-| subtle-2 | `lab(2.75381 0 0) 0px 0px 0px 0px` | `--shadow-subtle-2` |
+## The Signature Background
 
-### Layout
+The tiled SVG is the one element carried over unchanged from v1 and it is **non-negotiable**.
 
-- **Page max-width:** 1280px
-- **Section gap:** 48-80px
-- **Card padding:** 20px
-- **Element gap:** 8px
+| Property | Value |
+|---|---|
+| Asset | `/images/bg-pattern.svg` — 200 × 140 tile, 2° rotation |
+| Stroke color | `#1B1310` (was `#0A0A0A` — warmed to match the ink) |
+| Opacity | **7%** (was 6%) |
+| Attach | `body::before`, `position: fixed`, `inset: 0`, `z-index: -1` |
+| Dark mode | `filter: invert(1)` |
+
+**Why 7% and not 6%:** the canvas lightened from `#F5F5F5` to `#FFFEFB` (luminance 0.913 → 0.991), which flattens the pattern's contrast from 1.134:1 to 1.130:1 — a drop too small to see. But the stroke also warmed from neutral black to coffee, and warm strokes at low opacity read *softer* than neutral ones. 7% restores the original presence at 1.150:1. The pattern looks the same as before. That is the goal.
+
+**The one rule that protects it:** cards are always **fully opaque**. Because the pattern sits behind everything, a translucent or cream-on-cream card loses its edge and the grid dissolves into mush. Card separation comes from an opaque fill *plus* a hairline border — never from the shadow.
+
+## Colors
+
+### Surfaces
+
+| Token | Value | Use |
+|---|---|---|
+| `canvas` | `#FFFEFB` | Page background (with the pattern on top of it) |
+| `canvas-soft` | `#F8F4F0` | Card fills, inset panels |
+| `canvas-sunk` | `#F1ECE5` | Table headers, input resting fill, code wells |
+
+Three tones, all warm. They stack as canvas → card → well, which is how depth is created in this system. **Not shadows.**
+
+### The ink ladder
+
+Seven steps, and the order matters: walk down only as far as the content allows.
+
+| Token | Value | Contrast | Allowed use |
+|---|---|---|---|
+| `ink` | `#1B1310` | 18.15:1 | Headings, emphasis, button labels, icons |
+| `ink-soft` | `#2F2A26` | 14.07:1 | Sub-headings, strong labels |
+| `ink-mid` | `#4A443C` | 9.54:1 | Secondary text that must still be read easily |
+| `body` | `#605D52` | 6.54:1 | **Default body text.** The workhorse. |
+| `body-mid` | `#726C5C` | 5.19:1 canvas · 4.78:1 card | Metadata, timestamps, helper text — still fully readable |
+| `body-faint` | `#939084` | 3.17:1 | ⚠️ **Large text only** — 18px+, or 14px at weight 600+. Never body copy. |
+| `disabled` | `#C5C0B1` | 1.80:1 | 🚫 **Decoration only.** Dividers, disabled fills, placeholder ghosts. Never readable text. |
+
+> **The rule:** if a human must *read* it, it uses `ink`, `ink-soft`, `ink-mid`, `body`, or `body-mid`. `body-faint` is for big quiet numbers. `disabled` is for shapes.
+
+This ladder is why v1 scored 77. v1 used `#737373` as its body gray, which is **4.35:1 on `#F5F5F5` — it failed AA** on nav links, footer links, and helper text across the site. `body` at 6.54:1 fixes that outright. The restyle and the accessibility fix are the same change.
+
+### Accent — deep teal
+
+| Token | Light | Dark |
+|---|---|---|
+| `primary` | `#2E4B46` (9.42:1) | `#82B7AB` (8.56:1) |
+| `on-primary` | `#FBFAF7` (9.10:1) | `#12211F` (7.37:1) |
+| `primary-hover` | `#243C38` | `#9CC9BE` |
+| `primary-soft` | `#E3EAE7` | `#1C2A27` |
+
+Teal is **only** for: primary buttons, inline links, focus rings, the active nav item, selected filters, and chart highlights. It flips lighter in dark mode because a dark muted teal loses contrast against a dark canvas.
+
+### Reserved semantics
+
+`danger #B3261E` · `success #2F6B3F` · `warning #8A5512`
+
+These appear **only** on errors, destructive actions, and validation. In v1 the red `#E7000B` was doing double duty — error red *and* a decorative radial glow behind the hero (`.hero-accent::before`). That glow is deleted. Red now means one thing.
+
+### Genre badges — color as data, not decoration
+
+A game database needs to tell you the genre at a glance. That is information, so the "one accent only" rule does not apply here — but the v1 implementation had **20 saturated Tailwind hues**, several of them indistinguishable (`#BE123C` vs `#B91C1C`). Nobody can hold 20 colors in their head.
+
+**v2 collapses to six families.** Fewer colors, better scanning, calmer page. Each badge is a hue-tinted pill: the text is the hue, the fill is that hue at 14% over the card, the border at 32%.
+
+| Family | Light text | Dark text | Contrast |
+|---|---|---|---|
+| Shooter / Competitive | `#2F5AA8` | `#7BA7E8` | 5.37:1 · 5.94:1 |
+| RPG / Fantasy | `#6B4E9E` | `#B79BE0` | 5.28:1 · 6.06:1 |
+| Strategy / Tactics | `#4A6B2A` | `#A3C77E` | 4.98:1 · 7.22:1 |
+| Racing / Sports | `#8A5615` | `#D9A65C` | 5.02:1 · 6.51:1 |
+| Open-world / Adventure | `#9B3A62` | `#E08FB4` | 5.31:1 · 6.06:1 |
+| Sandbox / Indie | `#4A5568` | `#9AA6B8` | 6.03:1 · 5.90:1 |
+
+All twelve clear 4.5:1 on their own fills. The remaining ~14 v1 genres map into these six — e.g. Battle Royale, Mil-Shooter, MOBA → Shooter; Survival, Extraction → Strategy; Simulation, City Builder → Sandbox; Action, Platformer, Fighting → Shooter or Open-world.
+
+Two constraints keep badges from fighting the page:
+- **No badge may use teal or red.** Teal means "clickable." Red means "error."
+- Badges are 13px, weight 600, JetBrains Mono, `pill` radius — they read as data chips, not decoration.
+
+## Typography
+
+Three faces, three jobs. No face is ever used outside its job.
+
+| Face | Role | Weights | Notes |
+|---|---|---|---|
+| **Space Grotesk** | Display — h1 through h3, stat values | 500, 600 | Carries the brand's personality. Geometric with real character. |
+| **Inter** | Body — paragraphs, nav, buttons, labels | 400, 600 | The workhorse. |
+| **JetBrains Mono** | Data — FPS figures, GPU names, dates, badges | 500 | `tabular-nums` **on** so digits align in tables. Always. |
+
+> **Why not switch the display face to Inter?** The source design this is based on specifies a proprietary display font and suggests Inter as its substitute. **Don't.** Inter is already the body face here — using it for headlines too collapses the two-voice system and the site stops looking designed. Space Grotesk already plays the display role and gives RunFps its own voice. This is the one deliberate departure from the source system.
+
+### Scale
+
+| Token | Size | Weight | Line | Tracking |
+|---|---|---|---|---|
+| `display-xl` | 56 | 500 | 1.02 | -0.02em |
+| `display-lg` | 48 | 500 | 1.05 | -0.02em |
+| `display-md` | 40 | 500 | 1.10 | -0.015em |
+| `heading` | 30 | 600 | 1.20 | -0.02em |
+| `heading-sm` | 24 | 600 | 1.30 | -0.015em |
+| `subheading` | 18 | 600 | 1.55 | -0.01em |
+| `body-lg` | 18 | 400 | 1.65 | — |
+| `body` | 16 | 400 | 1.60 | — |
+| `body-sm` | 14 | 400 | 1.50 | — |
+| `caption` | 13 | 400 | 1.45 | — |
+| `eyebrow` | 13 | 600 | 1.0 | +0.08em, uppercase |
+| `data` | 15 | 500 | 1.4 | tabular-nums |
+
+**Body text is 16px, not 14px.** v1's 14px was tuned for a dense dashboard; this is a reading site with explanations and comparisons. 16px is the floor for prose anywhere on the site.
+
+Headlines are **sentence case**. Nothing at display size is ever uppercased.
+
+### Fluid sizing
+
+`display-xl` and `display-lg` step down at breakpoints rather than shrinking continuously:
+
+| Breakpoint | h1 | h2 |
+|---|---|---|
+| < 640px | 32px | 28px |
+| 640–1023px | 44px | 38px |
+| ≥ 1024px | 56px | 48px |
+
+## Layout
+
+- **Container** 1280px, centered. Gutters 16 / 24 / 32px.
+- **Section padding** 48px mobile → 64px tablet → 96px desktop.
+- **Card padding** 24px desktop, 20px mobile.
+- **Element gap** 8px inside a component, 16–24px between components.
+- **Breakpoints** mobile <768 · tablet 768–1023 · desktop ≥1024. Grids go 1-up → 2-up → 3/4-up.
+- **Line length** prose caps at ~72ch. Full-width paragraphs are not readable.
+
+### Air is a feature
+
+v1 was compact: 48px sections, 16px card padding. v2 is deliberately roomier. The gap between a heading and the paragraph under it is what makes a dense database feel calm. **When a screen feels cluttered, the fix is almost always more space, not less content.**
+
+## Elevation & Depth
+
+| Level | Treatment | Use |
+|---|---|---|
+| 0 — Flat | Fill only | Hero, section bands |
+| 1 — Hairline | 1px `rule` + opaque `canvas-soft` fill | **All cards.** The default. |
+| 2 — Well | 1px `rule` + `canvas-sunk` fill | Table headers, inputs at rest, nested panels |
+| 3 — Float | `0 2px 8px rgba(27,19,16,.10)` | **Only** menus and overlays: language menu, mobile menu, consent banner, scroll-to-top |
+
+**No lift on hover.** Cards change state with a border-color shift and a `transition: 120ms` — never `translateY`, never a growing shadow. The scroll-to-top button is the single exception (it is a floating control, not content).
+
+Depth comes from warm tonal stacking, not from drop shadows. v1's stacked hairline-plus-offset card shadow is removed — with a pattern behind every page it only added noise.
+
+## Shapes
+
+| Token | Value | Use |
+|---|---|---|
+| `sm` | 6px | Small tags, inline chips |
+| `md` | **12px** | **Cards, buttons, inputs, panels — the canonical radius** |
+| `lg` | 16px | Nested wells inside a card |
+| `pill` | 9999px | Badges, filter chips, avatar, scroll-to-top |
+
+v1 used 24px cards and 18px buttons, which read as consumer-app soft. 12px everywhere reads as editorial and precise. **Migrate cards, buttons, and inputs in one pass** — a half-migrated site looks broken.
 
 ## Components
 
-### Primary Filled Button
-**Role:** High-emphasis action (Submit, Save, Create)
+### Buttons
 
-Background #0a0a0a, text #fafafa, border none, radius 18px, padding 0px 12px (compact) or 8px 16px (comfortable), font 14px Geist weight 500. Height ≈ 36–40px. The dark-on-light inversion is the only chromatic interaction in the system; the fully rounded radius (18px on a ~36px height) produces perfect pill geometry.
+| Variant | Background | Text | Border | Height |
+|---|---|---|---|---|
+| `primary` | `primary` | `on-primary` | none | 48px |
+| `secondary` | `ink` | `on-primary` | none | 48px |
+| `outline` | transparent | `ink` | 1px `ink` | 48px |
+| `ghost` | `canvas-soft` | `ink` | none | 48px |
+| `text` | transparent | `primary` | none | 40px |
 
-### Secondary Ghost Button
-**Role:** Low-emphasis action (Cancel, Back)
+All: radius `md` 12px, padding 12px 24px, font `button` 16/600, `transition: 120ms`.
 
-Background #f5f5f5, text #0a0a0a, no border, radius 18px, padding 0px 12px or 8px 16px, font 14px weight 500. Soft gray fill reads as a tonal sibling to the primary rather than a muted alternative — both buttons share shape and type, differing only in lightness.
+**Every interactive control is at least 48 × 48px** — buttons, inputs, selects, nav items, the menu toggle, the scroll-to-top button. This is WCAG 2.5.5 (AAA) and it is non-negotiable; v1 was at 44px on mobile.
 
-### Outline Button
-**Role:** Tertiary action with visible boundary
+Buttons never lift, never scale. Hover darkens the fill by one step.
 
-Background transparent, text #0a0a0a, border 1px solid #e5e5e5, radius 18px, padding 0px 12px or 8px 10px. The hairline border defines the shape without weight — preferred when the button sits inside a card or alongside filled controls.
+### Inputs
 
-### Card
-**Role:** Content container for blocks, previews, dashboard panels
+| State | Treatment |
+|---|---|
+| Rest | `canvas-sunk` fill, no border, radius `md`, padding 12px 16px, font `body` |
+| Hover | fill shifts one step lighter |
+| Focus | `primary` 2px ring, 2px offset, fill returns to `canvas` |
+| Error | 1px `danger` border + `danger` helper text below |
+| Disabled | `disabled` fill, `disabled` label — and `aria-disabled` |
 
-Background #ffffff, radius 24px, border 1px solid #e5e5e5, shadow oklab(0.145/.05) 0 0 0 1px + rgba(0,0,0,0.1) 0 1px 3px + rgba(0,0,0,0.1) 0 1px 2px -1px, padding 20px. The 1px hairline shadow stacks with a faint elevation layer — cards sit visually raised but remain flat and understated.
+Every input and select has a real `<label for>`. Placeholders are never labels — they disappear exactly when someone needs them.
 
-### Nested Card Header/Footer
-**Role:** Header or footer strip inside a card
+### Cards
 
-Asymmetric radius — top corners 24px on header, bottom corners 24px on footer. Padding 20px horizontal, transparent fill. Provides a subtle tonal band within card boundaries without introducing a new color.
+Opaque `canvas-soft` fill · 1px `rule` border · radius `md` · padding 24px · **no shadow**. Nested regions inside a card use `lg` radius and a `canvas-sunk` fill.
 
-### Input Field
-**Role:** Text entry, search, form controls
+### Header
 
-Background #f5f5f5 (resting) or transparent (inline), text #0a0a0a, border none at rest with 1px #e5e5e5 on focus, radius 18px, padding 8px 10px, font 14px weight 400. The soft gray fill differentiates the input from the card surface beneath it; focus replaces the fill with a 1px ring.
+Sticky, `canvas` at 92% with `backdrop-blur-md`. (v1 used 80% — too transparent, the background pattern ghosted through the nav.) Height 64px desktop / 56px mobile. Nav links use `body-mid`, going to `ink` on hover; the active item gets a `primary-soft` pill and `ink` text. Logo is Space Grotesk 600.
 
-### Badge — Solid
-**Role:** Tag, status pill, counter
+### Footer
 
-Background #171717, text #fafafa, radius 18px, padding 2px 8px, font 12px weight 500. Pill-shaped at 18px radius — the minimum height creates a capsule tag.
+`ink` background with `canvas-soft` text, 64px vertical padding. Fixed-dark in both modes — it is the one solid dark surface on the page and it anchors the composition.
 
-### Badge — Soft
-**Role:** Neutral label, category tag
+### Scroll-to-top
 
-Background #f5f5f5, text #171717, radius 18px, padding 2px 8px, font 12px weight 500. Same capsule geometry as solid badge, tonal variant.
+44px circle, `paper` fill, `rule` border, `md` shadow. **Hover lifts 2px** — permitted because it is a floating control. Tap target padded to 48px via a transparent inset.
 
-### Badge — Outline
-**Role:** Subtle tag with no fill
+### Stat blocks
 
-Transparent background, text #0a0a0a, radius 18px, padding 2px 8px. The lightest-weight tag — used when the label is informational rather than categorical.
+Label in `eyebrow` set in `body-mid` — **not** `body-faint`, because an eyebrow is 13px small text and must clear 4.5:1. Value in Space Grotesk 600 at `display-md` with `tabular-nums`. No card chrome — the type alone carries it.
 
-### Sidebar Surface
-**Role:** Left navigation panel
+### Data tables
 
-Background #fafafa, full-height, contained width. Sits one tonal step off the canvas (#f5f5f5) so the navigation reads as a distinct layer without introducing a divider line.
+Header row: `canvas-sunk` fill, `eyebrow` type, sticky. Body rows: `body-sm` with `data` face for every number. Row dividers are 1px `rule`. Row hover is a `primary-soft` wash at 40%. Numbers right-align; `tabular-nums` makes columns line up.
 
-### Breadcrumb Trail
-**Role:** Hierarchical path indicator
+### Consent banner
 
-Inline text with chevron separators, font 14px weight 400, color #737373 for separators and #0a0a0a for the current segment. No background, no borders — purely typographic hierarchy.
+Fixed bottom, `canvas` fill, `md` radius, `md` shadow. One `primary` button, one `ghost` button.
 
-### Stat Block
-**Role:** Large numeric metric display
+## Dark Mode
 
-Label in 12–14px uppercase #737373, value in 30–48px weight 600 #0a0a0a with tight tracking. Progress bar or comparison text in 14px #737373. The block relies on typographic scale alone — no card chrome — to establish the metric.
+Toggled by a `.dark` class on `<html>`, persisted in `localStorage`, defaulting to `prefers-color-scheme`. Set before first paint to avoid a flash.
 
-### Search Trigger
-**Role:** Command palette / search input
+| Role | Light | Dark |
+|---|---|---|
+| Canvas | `#FFFEFB` | `#0A0F0E` |
+| Card | `#F8F4F0` | `#121715` |
+| Well | `#F1ECE5` | `#1A211E` |
+| Ink | `#1B1310` | `#EDEFEC` |
+| Body | `#605D52` | `#9BA39C` |
+| Body-mid | `#726C5C` | `#A8B0A9` |
+| Rule | `#E4DDD2` | `#232926` |
+| Primary | `#2E4B46` | `#82B7AB` |
 
-Background #f5f5f5, text #737373, radius 18px, padding 8px 10px, with a keyboard shortcut indicator (e.g., ⌘K) right-aligned. Functions as both a button and an input affordance.
+The dark canvas is **teal-tinted near-black**, not a neutral inversion — it keeps the warm-cool relationship intact instead of turning the site into a gray slab. The SVG pattern keeps using `filter: invert(1)` and needs no other change.
 
-### Destructive Action
-**Role:** Delete, remove, revoke — error-adjacent interactions
+`<meta name="theme-color">` must be updated to `#FFFEFB` / `#0A0F0E`. Leaving it at `#F5F5F5` puts a cold gray bar above a warm page on mobile — an obvious, cheap-to-fix break.
 
-Text or icon in #e7000b against the monochromatic palette. The red is the only chromatic hue in the system and appears exclusively in destructive or error contexts — it never decorates.
+## Accessibility Contract
+
+Accessibility is a **release gate**, not a cleanup task. Lighthouse Accessibility must be **100** on the home page, the calculator, the optimizer, and one game detail page, in both light and dark mode.
+
+Every color pair in this document was verified by calculation, not by eye. Ratios are recorded next to each token so a future change can be checked before it ships.
+
+**The four rules:**
+
+1. **Readable text ≥ 4.5:1.** Large text (18px+, or 14px at weight 600+) may drop to 3:1. Everything readable uses `ink` through `body-mid`.
+2. **`disabled #C5C0B1` and `body-faint #939084` are never body copy.** `body-faint` is large-text only; `disabled` never carries a word anyone must read.
+3. **Focus is always visible** — 2px `primary` ring at 2px offset, on every interactive element, in both modes. Never `outline: none` without a replacement.
+4. **Nothing is communicated by color alone.** Genre badges pair hue with a text label. Errors pair red with an icon and a message.
+
+Also required: skip link (already present), `<html lang>` set per locale, every image has `alt`, every form control labelled, heading levels never skip, and `prefers-reduced-motion` honored on all animation.
 
 ## Do's and Don'ts
 
 ### Do
-- Use #0a0a0a on #ffffff for filled buttons — the dark inversion is the only primary action treatment.
-- Maintain 18px radius on all buttons, inputs, and badges for perfect pill geometry; use 24px radius only on cards.
-- Set display headlines at 48px/600 with -0.0500em tracking — Geist's geometric weight at this size with aggressive tightening produces the engineered headline voice.
-- Reserve #e7000b exclusively for destructive states; never use it for decoration, branding, or non-error emphasis.
-- Stack card shadows as 1px hairline + 1px + 2px offset — the combined effect is a barely-perceptible elevation that reads as 'card' without drama.
-- Use #f5f5f5 for secondary surfaces and inputs; use #fafafa for sidebar and subtle card variants — the three-tone surface stack (canvas → soft → paper) creates layering without borders.
+
+- Keep every neutral warm. There is no pure white and no pure black in this system.
+- Use deep teal **only** on things you can act on. If it is teal, it is clickable.
+- Keep cards opaque and hairline-bordered so the pattern never eats the grid.
+- Give dense screens more air before you remove content.
+- Let the ink ladder do the work — pick the lightest step the content still allows.
+- Verify contrast by calculation before shipping a new color.
 
 ### Don't
-- Do not introduce chromatic brand colors beyond #e7000b — the monochromatic palette is the system.
-- Do not use border-radius values other than 18px (interactive) or 24px (containers); avoid square corners on any element.
-- Do not skip the 1px hairline border on cards — the shadow alone does not define the card edge in this system.
-- Do not set body text below 14px or above #737373 lightness — the type scale is deliberately compact.
-- Do not apply gradients, colored shadows, or accent fills — every surface is a solid tone.
-- Do not use letter-spacing wider than 0.05em or tighter than -0.05em; tracking outside this range breaks the typographic system.
-- Do not mix filled and outline buttons of the same size in a single row without visual rhythm — alternate ghost or secondary variants.
 
-## Surfaces
+- Don't use `#0A0A0A`, `#171717`, `#F5F5F5`, or `#FAFAFA`. They are v1 colors and they are what made the site feel cold.
+- Don't put teal on badges, tags, or decorative marks. It means "action."
+- Don't use red for decoration. v1's red hero glow is deleted for this reason.
+- Don't lift cards on hover, and don't stack drop shadows on content.
+- Don't use `disabled` or `body-faint` for text someone has to read.
+- Don't raise the background pattern above 8%, put it over text, or remove it.
+- Don't use `pill` radius for buttons or cards — pills are for badges and chips only.
 
-| Level | Name | Value | Purpose |
-|-------|------|-------|---------|
-| 0 | Canvas | `#f5f5f5` | Page background, broadest layer |
-| 1 | Sidebar | `#fafafa` | Navigation surface, one step lighter than canvas |
-| 2 | Card | `#ffffff` | Primary content container, brightest surface |
-| 3 | Input Fill | `#f5f5f5` | Resting input field, matches canvas tone for subtle differentiation |
+## Migration Order
 
-## Elevation
+Low risk first. Each phase is independently shippable and independently revertable.
 
-- **Card:** `0 0 0 1px rgba(23,23,23,0.05), 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px -1px rgba(0,0,0,0.1)`
-- **Button (filled):** `none — relies on tonal contrast, not shadow`
-- **Input (focus):** `1px solid #e5e5e5 ring, no offset shadow`
+| Phase | Change | Risk |
+|---|---|---|
+| 1 | Ink ladder, warm hairlines, `theme-color` meta | ~none — **fixes the 4.35:1 contrast failure** |
+| 2 | Type scale to 16px body, section air, fluid headings | low |
+| 3 | Radius 24/18 → 12 across cards, buttons, inputs; flatten shadows | medium — do in one pass |
+| 4 | Teal accent, delete red hero glow, dark mode warm-up | low |
+| 5 | Six-family genre badges, collapse from 20 hues | medium — touches data mapping |
 
-## Imagery
-
-Minimal imagery — the system is almost entirely UI. No hero photography, no illustrations, no decorative graphics. Product showcases are rendered as component mockups (cards, inputs, buttons) in a grid, serving as both documentation and visual content. Icons are thin-stroke geometric marks (likely Lucide-derived) at 1.5–2px stroke weight in #0a0a0a or #737373, used sparingly as functional cues. The visual language IS the UI components themselves — the page functions as a living style guide where every visible element is a design token made visible.
-
-## Agent Prompt Guide
-
-**Quick Color Reference**
-- Canvas/background: #f5f5f5
-- Card/surface: #ffffff
-- Primary text: #0a0a0a
-- Muted text: #737373
-- Border: #e5e5e5
-- primary action: #171717 (filled action)
-- Destructive: #e7000b
-
-**Example Component Prompts**
-1. Create a dashboard stat card: white (#ffffff) background, 24px radius, 1px solid #e5e5e5 border, shadow 0 0 0 1px rgba(23,23,23,0.05) + 0 1px 3px rgba(0,0,0,0.1) + 0 1px 2px -1px rgba(0,0,0,0.1), 20px padding. Label in 12px uppercase #737373, value in 36px Geist weight 600 #0a0a0a with -0.025em tracking.
-
-2. Create a filled dark button: background #0a0a0a, text #fafafa, no border, 18px radius, padding 0px 12px, font 14px Geist weight 500. Height 36px. No shadow — tonal contrast only.
-
-3. Create a ghost secondary button: background #f5f5f5, text #0a0a0a, no border, 18px radius, padding 0px 12px, font 14px weight 500. Same dimensions as the filled button for visual parity.
-
-4. Create an input field: background #f5f5f5, text #0a0a0a, placeholder #737373, no border at rest, 18px radius, padding 8px 10px, font 14px weight 400. On focus: 1px solid #e5e5e5 ring with no offset.
-
-5. Create a badge tag: background #171717, text #fafafa, 18px radius (full pill), padding 2px 8px, font 12px Geist weight 500.
-
-## Design Philosophy
-
-shadcn/ui is built on three principles visible in every token: (1) achromatic by default — color is absence, not expression; (2) radius defines hierarchy — 18px for interactive elements, 24px for containers, never anything in between; (3) elevation is whisper-quiet — the card shadow is barely perceptible, relying on 1px hairlines and tonal contrast rather than dramatic drop shadows. The system is designed to be copied, modified, and owned — every value is explicit, every token is simple, and nothing is locked behind abstraction.
-
-## Similar Brands
-
-- **Vercel** — Same monochromatic palette, same Geist/geometric sans pairing, same pill-shaped buttons with tight letter-spacing on display text
-- **Linear** — Identical approach to monochromatic UI with single accent for destructive states, tight typographic tracking, and hairline-bordered cards
-- **Radix UI** — Same developer-tool visual language — neutral surfaces, geometric type, and component-first documentation layout
-- **Tailwind UI** — Matching restrained palette, identical border-radius scale (large radii on containers), and code-adjacent minimal chrome
-- **Cal.com** — Same compact density, same pill-badge system, and the same achromatic-first approach with red reserved for errors
-
-
+Phase 1 alone should take Lighthouse Accessibility from 77 to 100. Everything after it is taste, not correctness — ship Phase 1 first and measure before starting Phase 2.
