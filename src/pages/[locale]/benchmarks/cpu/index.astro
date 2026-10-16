@@ -68,7 +68,7 @@ const ui = {
             <h2 class="font-display text-base font-medium text-ink dark:text-dark-ink group-hover:text-ember transition-colors duration-120">{c.name}</h2>
             <span class="text-xs text-mid-gray dark:text-dark-mid-gray">{c.brand} &middot; {c.generation}</span>
           </div>
-          <span class="badge text-xs">{c.brand}</span>
+          <span class={`badge text-xs badge-brand-${c.brand === 'intel' ? 'intel' : 'amd'}`}>{c.brand}</span>
         </div>
         <div>
           <div class="flex justify-between text-xs font-mono mb-1">
@@ -133,7 +133,7 @@ function render() {
 
   const show = filtered.slice(0, visibleCount);
   cpuGrid.innerHTML = show.map(c => {
-    const brandColor = c.brand === 'intel' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200' : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200';
+    const brandBadge = `badge text-xs badge-brand-${c.brand === 'intel' ? 'intel' : 'amd'}`;
     const barColor = c.score >= 80 ? 'bg-emerald-500' : c.score >= 60 ? 'bg-amber-500' : c.score >= 40 ? 'bg-orange-500' : 'bg-red-500';
     return `<a href="${window.location.pathname.replace(/\/benchmarks\/cpu\/?$/, '/benchmarks/cpu')}/${c.id}" class="card flex flex-col gap-3 no-underline group">
       <div class="flex items-center justify-between">
@@ -141,7 +141,7 @@ function render() {
           <h2 class="font-display text-base font-medium text-ink dark:text-dark-ink">${c.name}</h2>
           <span class="text-xs text-mid-gray dark:text-dark-mid-gray">${c.brand} &middot; ${c.generation}</span>
         </div>
-        <span class="badge text-xs ${brandColor}">${c.brand}</span>
+        <span class="${brandBadge}">${c.brand}</span>
       </div>
       <div>
         <div class="flex justify-between text-xs font-mono mb-1">

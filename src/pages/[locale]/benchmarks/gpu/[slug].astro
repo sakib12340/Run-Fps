@@ -110,7 +110,7 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
         <h1 class="font-display text-2xl font-semibold text-ink dark:text-dark-ink tracking-tight">{gpu.name}</h1>
         <p class="text-sm text-mid-gray dark:text-dark-mid-gray">{gpu.brand} &middot; {gpu.generation} &middot; {gpu.launchYear}</p>
       </div>
-      <span class="badge text-xs">{gpu.brand}</span>
+      <span class={`badge text-xs badge-brand-${gpu.brand === 'nvidia' ? 'nvidia' : gpu.brand === 'amd' ? 'amd' : 'intel'}`}>{gpu.brand}</span>
     </div>
 
     <div class="mb-4">

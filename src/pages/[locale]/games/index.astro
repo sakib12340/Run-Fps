@@ -50,7 +50,7 @@ const ui = {
         </div>
         <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
           <span class={`badge badge-fam-${genreFamilyOf(g.genre)}`}>{genreLabels[g.genre] || g.genre}</span>
-          <span class="badge capitalize">{g.optimizationTier}</span>
+          <span class={`badge capitalize badge-tier-${g.optimizationTier === 'light' ? 'good' : g.optimizationTier === 'medium' ? 'mid' : 'poor'}`}>{g.optimizationTier}</span>
         </div>
       </a>
     ))}
@@ -128,8 +128,8 @@ function renderGames() {
       </div>
       <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
         <span class="badge badge-fam-${genreFamilies[g.genre] || defaultFamily}">${genreLabels[g.genre] || g.genre}</span>
-        ${g.steamDeck ? '<span class="badge bg-cyan-50 dark:bg-cyan-900/30 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800">SD</span>' : ''}
-        <span class="badge ${g.optimizationTier === 'light' ? 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : g.optimizationTier === 'medium' ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800' : 'bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'} capitalize">${g.optimizationTier}</span>
+        ${g.steamDeck ? '<span class="badge badge-tier-feature">SD</span>' : ''}
+        <span class="badge capitalize badge-tier-${g.optimizationTier === 'light' ? 'good' : g.optimizationTier === 'medium' ? 'mid' : 'poor'}">${g.optimizationTier}</span>
       </div>
     </a>
   `).join('');

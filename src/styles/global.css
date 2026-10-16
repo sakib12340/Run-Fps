@@ -309,6 +309,111 @@ body { scrollbar-gutter: stable; }
   border: 1px solid #9aa6b852;
 }
 
+/* -- Quality-tier and feature badges -------------------------------------
+   The optimisation tier (light / medium / unplayable) and the capability
+   chips (Steam Deck, DLSS, FSR) sat next to the genre family badges but were
+   still v1 Tailwind palette - cool mint, sky, indigo and violet fills on a warm
+   cream page, and one of them had no colour at all. Same badge shape, same
+   tinting recipe as the genre families, drawn from DESIGN.md's reserved
+   semantics instead of a second palette.
+
+   `good`/`mid`/`poor` are the optimisation tiers. `feature` is neutral and
+   reuses the Sandbox/Indie family hue, because a capability flag is not a
+   quality signal and must not read as one.
+
+   Measured text-on-fill: good 4.90/4.65, mid 4.75/4.73, poor 4.88/5.04,
+   feature 5.72/6.00 (light/dark) - all >= 4.5:1.
+   R >= B is false for green and gray, which is expected: DESIGN.md's own
+   success (#2F6B3F) and Sandbox/Indie (#4A5568) are cool-leaning hues. Warm
+   Blueprint keeps its NEUTRALS warm, not every hue. */
+
+.badge-tier-good {
+  color: #2f6b3f;
+  background: #2f6b3f20;
+  border: 1px solid #2f6b3f52;
+}
+.dark .badge-tier-good {
+  color: #6d9779;
+  background: #6d977920;
+  border: 1px solid #6d977952;
+}
+
+.badge-tier-mid {
+  color: #8a5512;
+  background: #8a551220;
+  border: 1px solid #8a551252;
+}
+.dark .badge-tier-mid {
+  color: #ad8859;
+  background: #ad885920;
+  border: 1px solid #ad885952;
+}
+
+.badge-tier-poor {
+  color: #b3261e;
+  background: #b3261e20;
+  border: 1px solid #b3261e52;
+}
+.dark .badge-tier-poor {
+  color: #d17d78;
+  background: #d17d7820;
+  border: 1px solid #d17d7852;
+}
+
+.badge-tier-feature {
+  color: #4a5568;
+  background: #4a556820;
+  border: 1px solid #4a556852;
+}
+.dark .badge-tier-feature {
+  color: #9aa6b8;
+  background: #9aa6b820;
+  border: 1px solid #9aa6b852;
+}
+
+/* -- Hardware brand badges -----------------------------------------------
+   NVIDIA / AMD / Intel are brand identity, so hue is real information and the
+   three must stay distinguishable. They were the last badges still on raw
+   Tailwind palette; this applies the same tinted-pill recipe as every other
+   badge so the whole site speaks one visual language.
+
+   Measured text-on-fill: nvidia 4.99/6.59, amd 5.62/5.85, intel 6.24/6.63
+   (light/dark). Pairwise separation between the light hues is 1.10-1.27:1,
+   which reads as clearly different colours without competing. */
+
+.badge-brand-nvidia {
+  color: #1f6b3a;
+  background: #1f6b3a20;
+  border: 1px solid #1f6b3a52;
+}
+.dark .badge-brand-nvidia {
+  color: #6fbf8b;
+  background: #6fbf8b20;
+  border: 1px solid #6fbf8b52;
+}
+
+.badge-brand-amd {
+  color: #9b2c2c;
+  background: #9b2c2c20;
+  border: 1px solid #9b2c2c52;
+}
+.dark .badge-brand-amd {
+  color: #e08a8a;
+  background: #e08a8a20;
+  border: 1px solid #e08a8a52;
+}
+
+.badge-brand-intel {
+  color: #2a4c8f;
+  background: #2a4c8f20;
+  border: 1px solid #2a4c8f52;
+}
+.dark .badge-brand-intel {
+  color: #8fb0e8;
+  background: #8fb0e820;
+  border: 1px solid #8fb0e852;
+}
+
 .sr-only {
   position: absolute;
   width: 1px;

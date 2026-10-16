@@ -99,7 +99,7 @@ const faqSchema = {
         <h1 class="font-display text-2xl font-semibold text-ink dark:text-dark-ink tracking-tight">{cpu.name}</h1>
         <p class="text-sm text-mid-gray dark:text-dark-mid-gray">{cpu.brand} &middot; {cpu.generation} &middot; {t('misc.estimatedFps')} {cpu.launchYear}</p>
       </div>
-      <span class="badge text-xs" class:list={[cpu.brand === 'intel' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200' : 'bg-red-100 text-red-800 dark:bg-red-900 dark:text-red-200']}>{cpu.brand}</span>
+      <span class={`badge text-xs badge-brand-${cpu.brand === 'intel' ? 'intel' : 'amd'}`}>{cpu.brand}</span>
     </div>
 
     <div class="mb-4">
