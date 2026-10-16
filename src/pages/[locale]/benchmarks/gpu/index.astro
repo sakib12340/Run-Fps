@@ -33,14 +33,14 @@ const ui = {
   </div>
 
   <div class="flex flex-wrap gap-2">
-    <button data-brand="all" class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-ink dark:text-dark-canvas border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.gpu.allBrands')}</button>
+    <button data-brand="all" class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.gpu.allBrands')}</button>
     {brands.map(b => (
       <button data-brand={b} class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{b.charAt(0).toUpperCase() + b.slice(1)}</button>
     ))}
   </div>
 
   <div class="flex flex-wrap gap-2">
-    <button data-tier="all" class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-ink dark:text-dark-canvas border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.gpu.allTiers')}</button>
+    <button data-tier="all" class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.gpu.allTiers')}</button>
     {tiers.map(t => (
       <button data-tier={t} class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{t.charAt(0).toUpperCase() + t.slice(1)}</button>
     ))}
@@ -190,7 +190,7 @@ document.querySelectorAll('.brand-filter').forEach(btn => {
       b.className = 'brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline';
       b.setAttribute('aria-pressed', 'false');
     });
-    btn.className = 'brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-ink dark:text-dark-canvas border-0 cursor-pointer transition-all duration-120';
+    btn.className = 'brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120';
     btn.setAttribute('aria-pressed', 'true');
     activeBrand = btn.dataset.brand;
     visibleCount = PAGE_SIZE;
@@ -204,7 +204,7 @@ document.querySelectorAll('.tier-filter').forEach(btn => {
       b.className = 'tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline';
       b.setAttribute('aria-pressed', 'false');
     });
-    btn.className = 'tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-ink dark:text-dark-canvas border-0 cursor-pointer transition-all duration-120';
+    btn.className = 'tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120';
     btn.setAttribute('aria-pressed', 'true');
     activeTier = btn.dataset.tier;
     visibleCount = PAGE_SIZE;

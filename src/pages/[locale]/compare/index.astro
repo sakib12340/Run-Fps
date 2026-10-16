@@ -54,7 +54,7 @@ const ui = {
   </div>
 
   <div class="flex gap-2" role="tablist" aria-label="Compare type">
-    <button id="tab-gpu" class="compare-tab flex-1 sm:flex-none px-6 py-2 text-sm font-medium rounded-pill cursor-pointer transition-all duration-120 bg-ink dark:bg-dark-ink text-paper dark:text-dark-canvas border-0" role="tab" aria-selected="true" aria-controls="panel-gpu" tabindex="0">{t('compare.gpuVsGpu')}</button>
+    <button id="tab-gpu" class="compare-tab flex-1 sm:flex-none px-6 py-2 text-sm font-medium rounded-pill cursor-pointer transition-all duration-120 bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary border-0" role="tab" aria-selected="true" aria-controls="panel-gpu" tabindex="0">{t('compare.gpuVsGpu')}</button>
     <button id="tab-cpu" class="compare-tab flex-1 sm:flex-none px-6 py-2 text-sm font-medium rounded-pill cursor-pointer transition-all duration-120 bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline" role="tab" aria-selected="false" aria-controls="panel-cpu" tabindex="-1">{t('compare.cpuVsCpu')}</button>
   </div>
 
@@ -148,7 +148,7 @@ let activeTab = 'gpu';
 let activeSlot = null;
 let selected = { 'gpu-1': null, 'gpu-2': null, 'cpu-1': null, 'cpu-2': null };
 
-const TAB_ACTIVE = ['bg-ink', 'dark:bg-dark-ink', 'text-paper', 'dark:text-dark-canvas', 'border-0'];
+const TAB_ACTIVE = ['bg-ink', 'dark:bg-dark-primary', 'text-paper', 'dark:text-dark-on-primary', 'border-0'];
 const TAB_INACTIVE = ['bg-canvas', 'dark:bg-dark-canvas', 'text-mid-gray', 'dark:text-dark-mid-gray', 'border', 'border-hairline', 'dark:border-dark-hairline'];
 
 function setActiveTab(tab) {

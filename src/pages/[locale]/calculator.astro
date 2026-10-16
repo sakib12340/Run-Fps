@@ -192,7 +192,7 @@ const ui = {
         </div>
       </div>
 
-      <button id="calculate-btn" class="w-full py-3 bg-ink dark:bg-dark-ink text-paper dark:text-dark-canvas rounded-pill text-sm font-medium cursor-pointer border-0 hover:scale-[1.02] transition-all duration-120 disabled:opacity-50 disabled:cursor-not-allowed">
+      <button id="calculate-btn" class="w-full py-3 bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary rounded-pill text-sm font-medium cursor-pointer border-0 hover:scale-[1.02] transition-all duration-120 disabled:opacity-50 disabled:cursor-not-allowed">
         {ui.calculate}
       </button>
     </div>
@@ -212,7 +212,7 @@ const ui = {
         <p class="text-mid-gray dark:text-dark-mid-gray text-sm">{ui.placeholderText}</p>
         <div class="flex items-center gap-3 mt-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
           <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-ember"></span> {ui.gpu}</span>
-          <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-dark-ink"></span> {ui.cpu}</span>
+          <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-dark-primary"></span> {ui.cpu}</span>
           <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-mid-gray dark:bg-dark-mid-gray"></span> {ui.game}</span>
         </div>
       </div>
@@ -227,7 +227,7 @@ const ui = {
           <div class="text-left space-y-1">
             <div><span id="p1-low" class="font-mono text-sm text-ink dark:text-dark-ink">0</span> <span class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono">1% Low</span></div>
             <div><span id="p01-low" class="font-mono text-sm text-ink dark:text-dark-ink">0</span> <span class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono">0.1% Low</span></div>
-            <div><span id="rating-badge" class="inline-block badge bg-ink-soft text-paper dark:bg-dark-ink-soft dark:text-dark-canvas">&ndash;</span></div>
+            <div><span id="rating-badge" class="inline-block badge bg-ink-soft text-paper dark:bg-dark-ink-soft dark:text-dark-on-primary">&ndash;</span></div>
           </div>
         </div>
       </div>
@@ -237,7 +237,7 @@ const ui = {
         <div class="space-y-2">
           <div>
             <div class="flex justify-between text-xs text-mid-gray dark:text-dark-mid-gray font-mono mb-1"><span>CPU</span><span id="cpu-load-text">0%</span></div>
-            <div class="h-2 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden"><div id="cpu-bar" class="h-full bg-ink dark:bg-dark-ink rounded-full transition-all duration-500" style="width:0%"></div></div>
+            <div class="h-2 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden"><div id="cpu-bar" class="h-full bg-ink dark:bg-dark-primary rounded-full transition-all duration-500" style="width:0%"></div></div>
           </div>
           <div>
             <div class="flex justify-between text-xs text-mid-gray dark:text-dark-mid-gray font-mono mb-1"><span>GPU</span><span id="gpu-load-text">0%</span></div>
@@ -558,7 +558,7 @@ function showResults(result, gpu, cpu, game, config) {
           <span class="text-ink dark:text-dark-ink font-medium">${fps} ${i18n.fps}</span>
         </div>
         <div class="h-1.5 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-          <div class="h-full bg-ink dark:bg-dark-ink rounded-full transition-all duration-500" style="width:${barWidth}%"></div>
+          <div class="h-full bg-ink dark:bg-dark-primary rounded-full transition-all duration-500" style="width:${barWidth}%"></div>
         </div>
       </div>`;
   }

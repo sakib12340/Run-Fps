@@ -1,4 +1,9 @@
 @import "tailwindcss";
+/* Tailwind v4 auto-scans the whole project, including docs/. Planning docs quote
+   literal class names (e.g. docs/RESTART_PROMPT.md names `dark:bg-[#171717]`),
+   which generates phantom utilities for classes no markup uses — shipping banned
+   v1 hex to production. Exclude the docs tree from the scan. */
+@source not "../../docs";
 body::before {
   content: '';
   position: fixed;
@@ -14,22 +19,84 @@ body::before {
   filter: invert(1);
 }
 
+/* ──────────────────────────────────────────────────────────────────────────
+   Warm Blueprint — v2 palette (DESIGN.md v2.0).
+
+   The accent is declared mode-aware via --accent so that every existing
+   `text-ember` / `bg-ember` / `hover:*-ember` usage (81 sites) resolves to the
+   correct teal in light AND dark from one definition. v1 used a single static
+   ember, which left 4.15:1 red on the dark canvas.
+   ────────────────────────────────────────────────────────────────────────── */
+:root {
+  --accent: #2e4b46;          /* primary            9.42:1 on canvas */
+  --accent-hover: #243c38;    /* primary-hover     11.31:1 with on-primary */
+  --accent-soft: #e3eae7;     /* primary-soft       active nav / selected wash */
+  --on-accent: #fbfaf7;       /* on-primary         9.10:1 on primary */
+}
+
+.dark {
+  --accent: #82b7ab;          /* primary-dark       8.56:1 on dark canvas */
+  --accent-hover: #9cc9be;    /* primary-dark-hover */
+  --accent-soft: #1c2a27;     /* primary-dark-soft */
+  --on-accent: #12211f;       /* on-primary-dark    7.37:1 on primary-dark */
+}
+
 @theme {
-  --color-canvas: #f5f5f5;
-  --color-paper: #ffffff;
-  --color-surface-alt: #fafafa;
-  --color-ink: #0a0a0a;
-  --color-ink-soft: #171717;
-  --color-mid-gray: #707070;
-  --color-hairline: #e5e5e5;
-  --color-ember: #e7000b;
-  --color-dark-canvas: #0a0a0a;
-  --color-dark-paper: #171717;
-  --color-dark-surface-alt: #1e1e1e;
-  --color-dark-ink: #d4d4d4;
-  --color-dark-ink-soft: #a3a3a3;
-  --color-dark-mid-gray: #808080;
-  --color-dark-hairline: #2a2a2a;
+  /* ── Surfaces (light) ── */
+  --color-canvas: #fffefb;          /* page */
+  --color-paper: #f8f4f0;           /* legacy alias → canvas-soft, card fill */
+  --color-surface-alt: #f1ece5;     /* legacy alias → canvas-sunk, wells */
+  --color-canvas-soft: #f8f4f0;
+  --color-canvas-sunk: #f1ece5;
+
+  /* ── Ink ladder (light) ── every readable step is ≥4.5:1 ── */
+  --color-ink: #1b1310;             /* 18.15:1 headings, emphasis */
+  --color-ink-soft: #2f2a26;        /* 14.07:1 sub-headings */
+  --color-ink-mid: #4a443c;         /*  9.54:1 strong secondary */
+  --color-mid-gray: #605d52;        /* legacy alias → body,  6.54:1 */
+  --color-body: #605d52;            /*  6.54:1 DEFAULT BODY TEXT */
+  --color-body-mid: #726c5c;        /*  5.19:1 canvas · 4.78:1 card */
+  --color-body-faint: #939084;      /*  3.17:1 LARGE TEXT ONLY */
+  --color-disabled: #c5c0b1;        /*  1.80:1 decoration only, never text */
+  --color-hairline: #e4ddd2;        /* legacy alias → rule, 1.34:1 */
+
+  /* ── Surfaces (dark) — teal-tinted near-black ── */
+  --color-dark-canvas: #0a0f0e;
+  --color-dark-paper: #121715;
+  --color-dark-surface-alt: #1a211e;
+  --color-dark-canvas-soft: #121715;
+  --color-dark-canvas-sunk: #1a211e;
+
+  /* ── Ink ladder (dark) ── */
+  --color-dark-ink: #edefec;        /* 16.70:1 */
+  --color-dark-ink-soft: #9ba39c;   /*  7.46:1 */
+  --color-dark-mid-gray: #a8b0a9;   /* legacy alias → body-mid, 8.69:1 */
+  --color-dark-hairline: #232926;
+
+  /* ── Accent — one only, and it means "action" ──
+     `ember` is the legacy alias; `primary` is the canonical name. Both point
+     at the mode-aware --accent so they never disagree. */
+  --color-primary: var(--accent);
+  --color-primary-hover: var(--accent-hover);
+  --color-primary-soft: var(--accent-soft);
+  --color-on-primary: var(--on-accent);
+  --color-ember: var(--accent);
+  --color-dark-primary: var(--accent);
+  --color-dark-primary-hover: var(--accent-hover);
+  --color-dark-primary-soft: var(--accent-soft);
+  --color-dark-on-primary: var(--on-accent);
+
+  /* ── Reserved semantics — error / destructive only, never decoration ── */
+  --color-danger: #b3261e;          /*  6.48:1 on canvas */
+  --color-success: #2f6b3f;         /*  6.32:1 */
+  --color-warning: #8a5512;         /*  6.14:1 */
+  /* DESIGN.md specifies no dark values for these; derived so dark mode does
+     not regress from v1's lightened Tailwind set (which measured 5.93–11.38:1).
+     Each clears 4.5:1 on the hardest dark surface, canvas-sunk #1a211e. */
+  --color-dark-danger: #d17d78;     /*  5.40:1 */
+  --color-dark-success: #6d9779;    /*  4.96:1 */
+  --color-dark-warning: #ad8859;    /*  5.03:1 */
+
   --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -88,7 +155,14 @@ body { scrollbar-gutter: stable; }
   color: var(--color-dark-canvas);
 }
 .dark *:focus-visible {
-  outline-color: var(--color-ember);
+  outline-color: var(--color-primary);
+}
+
+/* A visible focus ring in BOTH modes: 2px primary at 2px offset. Never
+   `outline: none` without this replacement. */
+*:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
 }
 
 @layer base {
@@ -118,18 +192,19 @@ body { scrollbar-gutter: stable; }
   }
 }
 
+/* Cards are fully OPAQUE. Because the tiled controller pattern sits behind
+   everything, a translucent or cream-on-cream card loses its edge and the grid
+   dissolves. Separation = opaque fill + hairline border, never a shadow. */
 .card {
   background: var(--color-paper);
   border-radius: var(--radius-card);
   border: 1px solid var(--color-hairline);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.04);
   padding: 16px;
 }
 
 .dark .card {
   background: var(--color-dark-paper);
   border-color: var(--color-dark-hairline);
-  box-shadow: 0 1px 2px rgba(0,0,0,0.15);
 }
 
 @media (max-width: 639px) {
@@ -384,7 +459,7 @@ body { scrollbar-gutter: stable; }
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  box-shadow: 0 2px 8px rgba(27,19,16,0.1);
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
@@ -398,7 +473,7 @@ body { scrollbar-gutter: stable; }
   background: var(--color-dark-paper);
   color: var(--color-dark-ink);
   border-color: var(--color-dark-hairline);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+  box-shadow: 0 2px 8px rgba(10,15,14,0.4);
 }
 
 .go-up-btn.visible {
@@ -409,11 +484,11 @@ body { scrollbar-gutter: stable; }
 
 .go-up-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  box-shadow: 0 4px 16px rgba(27,19,16,0.25);
 }
 
 .dark .go-up-btn:hover {
-  box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+  box-shadow: 0 4px 16px rgba(10,15,14,0.5);
 }
 
 .hero-accent {

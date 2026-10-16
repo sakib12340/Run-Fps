@@ -26,7 +26,7 @@ const p = (path: string) => `/${locale}${path}`;
       {t('home.heroDesc', { games: gameCount })}
     </p>
     <div class="mt-4 sm:mt-5 flex flex-col sm:flex-row items-start gap-3">
-      <a href={p('/calculator')} class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-paper dark:bg-dark-ink dark:text-dark-canvas rounded-pill text-sm font-medium no-underline hover:scale-[1.02] transition-all duration-120">
+      <a href={p('/calculator')} class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary rounded-pill text-sm font-medium no-underline hover:scale-[1.02] transition-all duration-120">
         {t('home.heroTitle')}
         <Icon name="lucide:arrow-right" size={16} />
       </a>
