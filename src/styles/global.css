@@ -221,163 +221,92 @@ body { scrollbar-gutter: stable; }
   border-radius: var(--radius-pill);
   padding: 2px 8px;
   font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
-.badge-competitive-fps {
-  color: #0369a1;
-  background: #0369a120;
-  border: 1px solid #0369a140;
+/* -- Genre badges - six families, colour as data --------------------------
+   v1 had 14 Tailwind hues, several indistinguishable, and 6 of 28 light/dark
+   pairings FAILED AA (rpg light 4.35:1, simulation dark 3.59:1, horror dark
+   3.77:1). Collapsed to six families; every pairing is verified in both modes.
+
+   Fill is the hue at 12.5% (0x20) over the card, border at 32% (0x52).
+   DESIGN.md specified a 14% fill but validated it against `canvas`; badges sit
+   on `card`, which is darker, so 14% left only 4.62:1 of headroom. 12.5%
+   restores 4.71:1 worst case and is visually indistinguishable.
+
+   No badge may use teal (it means "clickable") or red (it means "error").
+   Measured text-on-fill contrast:
+     light  shooter 4.97 - rpg 4.92 - strategy 4.83 - racing 4.71
+            openworld 4.91 - sandbox 5.61
+     dark   shooter 5.85 - rpg 5.97 - strategy 7.20 - racing 6.45
+            openworld 6.00 - sandbox 5.83            (all >= 4.5:1) */
+
+.badge-fam-shooter {
+  color: #2f5aa8;
+  background: #2f5aa820;
+  border: 1px solid #2f5aa852;
 }
-.dark .badge-competitive-fps {
-  color: #0ea5e9;
-  background: #0ea5e920;
-  border: 1px solid #0ea5e940;
+.dark .badge-fam-shooter {
+  color: #7ba7e8;
+  background: #7ba7e820;
+  border: 1px solid #7ba7e852;
 }
 
-.badge-battle-royale {
-  color: #9a3412;
-  background: #9a341220;
-  border: 1px solid #9a341240;
+.badge-fam-rpg {
+  color: #6b4e9e;
+  background: #6b4e9e20;
+  border: 1px solid #6b4e9e52;
 }
-.dark .badge-battle-royale {
-  color: #e76f00;
-  background: #e76f0020;
-  border: 1px solid #e76f0040;
-}
-
-.badge-rpg {
-  color: #7c3aed;
-  background: #7c3aed20;
-  border: 1px solid #7c3aed40;
-}
-.dark .badge-rpg {
-  color: #a78bfa;
-  background: #a78bfa20;
-  border: 1px solid #a78bfa40;
+.dark .badge-fam-rpg {
+  color: #b79be0;
+  background: #b79be020;
+  border: 1px solid #b79be052;
 }
 
-.badge-action {
-  color: #b91c1c;
-  background: #b91c1c20;
-  border: 1px solid #b91c1c40;
+.badge-fam-strategy {
+  color: #4a6b2a;
+  background: #4a6b2a20;
+  border: 1px solid #4a6b2a52;
 }
-.dark .badge-action {
-  color: #f87171;
-  background: #f8717120;
-  border: 1px solid #f8717140;
-}
-
-.badge-horror {
-  color: #6d28d9;
-  background: #6d28d920;
-  border: 1px solid #6d28d940;
-}
-.dark .badge-horror {
-  color: #8b5cf6;
-  background: #8b5cf620;
-  border: 1px solid #8b5cf640;
+.dark .badge-fam-strategy {
+  color: #a3c77e;
+  background: #a3c77e20;
+  border: 1px solid #a3c77e52;
 }
 
-.badge-indie {
-  color: #3f6212;
-  background: #3f621220;
-  border: 1px solid #3f621240;
+.badge-fam-racing {
+  color: #8a5615;
+  background: #8a561520;
+  border: 1px solid #8a561552;
 }
-.dark .badge-indie {
-  color: #84cc16;
-  background: #84cc1620;
-  border: 1px solid #84cc1640;
-}
-
-.badge-mmo {
-  color: #be123c;
-  background: #be123c20;
-  border: 1px solid #be123c40;
-}
-.dark .badge-mmo {
-  color: #f43f5e;
-  background: #f43f5e20;
-  border: 1px solid #f43f5e40;
+.dark .badge-fam-racing {
+  color: #d9a65c;
+  background: #d9a65c20;
+  border: 1px solid #d9a65c52;
 }
 
-.badge-moba {
-  color: #9b4707;
-  background: #9b470720;
-  border: 1px solid #9b470740;
+.badge-fam-openworld {
+  color: #9b3a62;
+  background: #9b3a6220;
+  border: 1px solid #9b3a6252;
 }
-.dark .badge-moba {
-  color: #f59e0b;
-  background: #f59e0b20;
-  border: 1px solid #f59e0b40;
-}
-
-.badge-open-world {
-  color: #065f46;
-  background: #065f4620;
-  border: 1px solid #065f4640;
-}
-.dark .badge-open-world {
-  color: #10b981;
-  background: #10b98120;
-  border: 1px solid #10b98140;
+.dark .badge-fam-openworld {
+  color: #e08fb4;
+  background: #e08fb420;
+  border: 1px solid #e08fb452;
 }
 
-.badge-racing {
-  color: #b91c1c;
-  background: #b91c1c20;
-  border: 1px solid #b91c1c40;
+.badge-fam-sandbox {
+  color: #4a5568;
+  background: #4a556820;
+  border: 1px solid #4a556852;
 }
-.dark .badge-racing {
-  color: #f87171;
-  background: #f8717120;
-  border: 1px solid #f8717140;
-}
-
-.badge-sandbox {
-  color: #0a7268;
-  background: #0a726820;
-  border: 1px solid #0a726840;
-}
-.dark .badge-sandbox {
-  color: #14b8a6;
-  background: #14b8a620;
-  border: 1px solid #14b8a640;
-}
-
-.badge-simulation {
-  color: #4338ca;
-  background: #4338ca20;
-  border: 1px solid #4338ca40;
-}
-.dark .badge-simulation {
-  color: #6366f1;
-  background: #6366f120;
-  border: 1px solid #6366f140;
-}
-
-.badge-strategy {
-  color: #1d4ed8;
-  background: #1d4ed820;
-  border: 1px solid #1d4ed840;
-}
-.dark .badge-strategy {
-  color: #3b82f6;
-  background: #3b82f620;
-  border: 1px solid #3b82f640;
-}
-
-.badge-survival {
-  color: #92400e;
-  background: #92400e20;
-  border: 1px solid #92400e40;
-}
-.dark .badge-survival {
-  color: #d97706;
-  background: #d9770620;
-  border: 1px solid #d9770640;
+.dark .badge-fam-sandbox {
+  color: #9aa6b8;
+  background: #9aa6b820;
+  border: 1px solid #9aa6b852;
 }
 
 .sr-only {

@@ -3,7 +3,7 @@ import Layout from '../../../layouts/Layout.astro';
 import { useTranslations, locales } from '../../../i18n/utils.js';
 import gamesData from '../../../data/games.json';
 import { gameBlurbs } from '../../../data/game-blurbs.js';
-import { genreLabels } from '../../../data/genres.js';
+import { genreLabels, genreFamilyOf } from '../../../data/genres.js';
 import { getProfile } from '../../../data/profiles.js';
 import { profileTranslations } from '../../../data/profiles-i18n.js';
 
@@ -125,7 +125,7 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
     </ol>
   </nav>
   <div class="flex items-center gap-3 flex-wrap">
-    <span class={`badge badge-${game.genre}`}>{genreLabel}</span>
+    <span class={`badge badge-fam-${genreFamilyOf(game.genre)}`}>{genreLabel}</span>
     <span class={`badge capitalize ${game.optimizationTier === 'light' ? 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : game.optimizationTier === 'medium' ? 'bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border-amber-200 dark:border-amber-800' : 'bg-rose-50 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 border-rose-200 dark:border-rose-800'}`}>{game.optimizationTier}</span>
     {game.steamDeck && <span class="badge bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">&#10003; {t('games.detail.steamDeck')}</span>}
     {game.dlss && <span class="badge bg-blue-50 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">DLSS</span>}
