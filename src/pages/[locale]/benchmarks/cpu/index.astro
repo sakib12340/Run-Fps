@@ -46,9 +46,9 @@ const ui = {
 
   <div class="flex flex-col sm:flex-row gap-3 items-start sm:items-center">
     <label for="cpu-search" class="sr-only">{t('benchmarks.cpu.search')}</label>
-    <input type="text" id="cpu-search" placeholder={t('benchmarks.cpu.search')} class="flex-1 w-full sm:max-w-xs px-4 py-2 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none focus:ring-1 focus:ring-ember transition-colors duration-150" />
+    <input type="text" id="cpu-search" placeholder={t('benchmarks.cpu.search')} class="flex-1 w-full sm:max-w-xs px-4 py-2 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none focus:ring-1 focus:ring-ember transition-colors duration-150" />
     <label for="cpu-sort" class="sr-only">{t('misc.sort')}</label>
-    <select id="cpu-sort" class="px-3 py-2 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none appearance-none">
+    <select id="cpu-sort" class="px-3 py-2 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none appearance-none">
       <option value="score-desc">{t('benchmarks.cpu.sortScoreDesc')}</option>
       <option value="score-asc">{t('benchmarks.cpu.sortScoreAsc')}</option>
       <option value="cores-desc">{t('benchmarks.cpu.sortCoresDesc')}</option>
@@ -89,7 +89,7 @@ const ui = {
   </div>
 
   <div id="see-more-container" class="mt-6 text-center hidden">
-    <button id="see-more-btn" class="px-5 py-2 bg-canvas dark:bg-dark-paper text-ink dark:text-dark-ink text-sm font-medium rounded-pill border border-hairline dark:border-dark-hairline cursor-pointer hover:scale-[1.02] transition-all duration-120">{ui.showMore}</button>
+    <button id="see-more-btn" class="px-5 py-2 bg-canvas dark:bg-dark-paper text-ink dark:text-dark-ink text-sm font-medium rounded-md border border-hairline dark:border-dark-hairline cursor-pointer transition-colors duration-120 hover:bg-hairline dark:hover:bg-dark-hairline">{ui.showMore}</button>
   </div>
 </div>
 

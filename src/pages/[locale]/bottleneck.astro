@@ -38,22 +38,22 @@ const ui = {
       <p class="text-base text-mid-gray dark:text-dark-mid-gray">{t('bottleneck.subtitle')}</p>
       <div>
         <label for="cpu" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('bottleneck.cpu')}</label>
-        <input type="text" id="cpu-search" placeholder={t('bottleneck.searchCpu')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-pill border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
-        <select id="cpu" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none"></select>
+        <input type="text" id="cpu-search" placeholder={t('bottleneck.searchCpu')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-md border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
+        <select id="cpu" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none"></select>
       </div>
       <div>
         <label for="gpu" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('bottleneck.gpu')}</label>
-        <input type="text" id="gpu-search" placeholder={t('bottleneck.searchGpu')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-pill border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
-        <select id="gpu" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none"></select>
+        <input type="text" id="gpu-search" placeholder={t('bottleneck.searchGpu')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-md border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
+        <select id="gpu" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none"></select>
       </div>
       <div>
         <label for="game" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('bottleneck.game')}</label>
-        <input type="text" id="game-search" placeholder={t('bottleneck.searchGame')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-pill border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
-        <select id="game" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none"></select>
+        <input type="text" id="game-search" placeholder={t('bottleneck.searchGame')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-md border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
+        <select id="game" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none"></select>
       </div>
       <div>
         <label for="resolution" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('bottleneck.resolution')}</label>
-        <select id="resolution" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none">
+        <select id="resolution" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none">
           <option value="720p">720p</option>
           <option value="800p">800p</option>
           <option value="1080p" selected>1080p</option>
@@ -61,7 +61,7 @@ const ui = {
           <option value="4K">4K</option>
         </select>
       </div>
-      <button id="calc-btn" class="w-full py-3 bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary rounded-pill text-sm font-medium cursor-pointer border-0 hover:scale-[1.02] transition-all duration-120">
+      <button id="calc-btn" class="w-full py-3 bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary rounded-md text-sm font-medium cursor-pointer border-0 transition-colors duration-120 hover:bg-ink-soft dark:hover:bg-dark-primary-hover">
         {ui.analyze}
       </button>
     </div>

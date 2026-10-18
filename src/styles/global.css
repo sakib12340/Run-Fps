@@ -32,6 +32,10 @@ body::before {
   --accent-hover: #243c38;    /* primary-hover     11.31:1 with on-primary */
   --accent-soft: #e3eae7;     /* primary-soft       active nav / selected wash */
   --on-accent: #fbfaf7;       /* on-primary         9.10:1 on primary */
+  /* DESIGN.md §Elevation l.244, level 3 Float — the ONLY shadow in the system,
+     and only for floating overlays: menus, the consent banner, scroll-to-top.
+     Defined here per mode so `shadow-float` and .go-up-btn cannot drift. */
+  --shadow-float: 0 2px 8px rgba(27, 19, 16, 0.1);
 }
 
 .dark {
@@ -39,6 +43,7 @@ body::before {
   --accent-hover: #9cc9be;    /* primary-dark-hover */
   --accent-soft: #1c2a27;     /* primary-dark-soft */
   --on-accent: #12211f;       /* on-primary-dark    7.37:1 on primary-dark */
+  --shadow-float: 0 2px 8px rgba(10, 15, 14, 0.4);
 }
 
 @theme {
@@ -125,8 +130,18 @@ body::before {
   --text-5xl: 3rem;          --text-5xl--line-height: 1.05;
   --text-6xl: 3.5rem;        --text-6xl--line-height: 1.02;
 
-  --radius-pill: 18px;
-  --radius-card: 24px;
+  /* ── Shape scale (DESIGN.md §Shapes l.250-259) ──
+     Tailwind's own radius ladder is re-pointed at the spec's four values, so
+     `rounded-md` (the canonical 12px: cards, buttons, inputs, panels),
+     `rounded-lg` (16px: nested wells inside a card) and `rounded-pill`
+     (9999px: badges and chips only) mean what the document says. Without this
+     the utilities would resolve to Tailwind's 4/6/8px defaults. `--radius-card`
+     is the alias `.card` consumes, kept so the card rule reads by role. */
+  --radius-sm: 6px;        /* inline chips, tiny tags */
+  --radius-md: 12px;       /* THE canonical radius — cards, buttons, inputs, panels */
+  --radius-lg: 16px;       /* nested wells inside a card */
+  --radius-pill: 9999px;   /* badges, filter chips, avatar, scroll-to-top */
+  --radius-card: 12px;     /* alias of md, consumed by .card */
 }
 
 @custom-variant dark (&:where(.dark, .dark *));
@@ -134,6 +149,13 @@ body::before {
 @utility font-mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
+}
+
+/* §Elevation l.244, the one legal shadow. Replaces Tailwind's stacked
+   `shadow-lg` (0 10px + 0 4px layers) on the four floating overlays: the mobile
+   menu panel, the language menu, the consent banner and the compare toast. */
+@utility shadow-float {
+  box-shadow: var(--shadow-float);
 }
 
 /* ── Fluid display headings (DESIGN.md §Fluid sizing) ──
@@ -290,6 +312,23 @@ body { scrollbar-gutter: stable; }
   border-color: var(--color-dark-hairline);
 }
 
+/* §Elevation l.246: a card changes state with a border-colour shift and a
+   `transition: 120ms` — never translateY, never a growing shadow. Cards that
+   are whole-link targets (home feature cards, game cards) get that shift;
+   static cards stay flat because they have no state to show. Declared here
+   rather than as utilities because `.card` is unlayered and would win. */
+a.card {
+  transition: border-color 120ms ease;
+}
+
+a.card:hover {
+  border-color: var(--color-disabled);
+}
+
+.dark a.card:hover {
+  border-color: var(--color-dark-ink-soft);
+}
+
 @media (max-width: 639px) {
   .card {
     /* §Layout says "20px mobile" and also says "mobile <768", while §Fluid
@@ -299,9 +338,9 @@ body { scrollbar-gutter: stable; }
   }
 }
 
-.pill {
-  border-radius: var(--radius-pill);
-}
+/* §Shapes: pills are for badges and chips only. This was `.pill`, a utility
+   with no call sites left after the badge unification - the radius every
+   control should use is `md`, and `.badge` below still carries the pill. */
 
 .badge {
   border-radius: var(--radius-pill);
@@ -639,7 +678,7 @@ body { scrollbar-gutter: stable; }
   background: linear-gradient(90deg, var(--color-hairline) 25%, var(--color-paper) 50%, var(--color-hairline) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s ease-in-out infinite;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
 }
 .dark .skeleton {
   background: linear-gradient(90deg, var(--color-dark-hairline) 25%, var(--color-dark-paper) 50%, var(--color-dark-hairline) 75%);
@@ -700,7 +739,7 @@ body { scrollbar-gutter: stable; }
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2px 8px rgba(27,19,16,0.1);
+  box-shadow: var(--shadow-float);
   opacity: 0;
   pointer-events: none;
   transform: translateY(8px);
@@ -723,7 +762,6 @@ body { scrollbar-gutter: stable; }
   background: var(--color-dark-paper);
   color: var(--color-dark-ink);
   border-color: var(--color-dark-hairline);
-  box-shadow: 0 2px 8px rgba(10,15,14,0.4);
 }
 
 .go-up-btn.visible {
@@ -732,13 +770,11 @@ body { scrollbar-gutter: stable; }
   transform: translateY(0);
 }
 
+/* §Scroll-to-top l.305: "Hover lifts 2px - permitted because it is a floating
+   control". The lift is the single exception to §Elevation l.246; the shadow is
+   NOT allowed to grow along with it, so this rule deliberately sets no shadow. */
 .go-up-btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(27,19,16,0.25);
-}
-
-.dark .go-up-btn:hover {
-  box-shadow: 0 4px 16px rgba(10,15,14,0.5);
 }
 
 .hero-accent {

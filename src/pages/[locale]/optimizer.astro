@@ -48,22 +48,22 @@ const ui = {
 
       <div>
         <label for="gpu" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('optimizer.gpu')}</label>
-        <input type="text" id="gpu-search" placeholder={t('optimizer.searchGpu')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-pill border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
-        <select id="gpu" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none"></select>
+        <input type="text" id="gpu-search" placeholder={t('optimizer.searchGpu')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-md border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
+        <select id="gpu" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none"></select>
       </div>
       <div>
         <label for="cpu" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('optimizer.cpu')}</label>
-        <input type="text" id="cpu-search" placeholder={t('optimizer.searchCpu')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-pill border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
-        <select id="cpu" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none"></select>
+        <input type="text" id="cpu-search" placeholder={t('optimizer.searchCpu')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-md border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
+        <select id="cpu" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none"></select>
       </div>
       <div>
         <label for="game" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('optimizer.game')}</label>
-        <input type="text" id="game-search" placeholder={t('optimizer.searchGame')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-pill border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
-        <select id="game" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none"></select>
+        <input type="text" id="game-search" placeholder={t('optimizer.searchGame')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-md border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
+        <select id="game" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none"></select>
       </div>
       <div>
         <label for="target-fps" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('optimizer.targetFps')}</label>
-        <select id="target-fps" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none">
+        <select id="target-fps" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none">
           <option value="60">60 FPS</option>
           <option value="120">120 FPS</option>
           <option value="144" selected>144 FPS</option>
@@ -73,10 +73,10 @@ const ui = {
       </div>
       <div id="custom-fps-container" class="hidden">
         <label for="custom-fps" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{ui.customTarget}</label>
-        <input type="number" id="custom-fps" placeholder={ui.customTarget} class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none" />
+        <input type="number" id="custom-fps" placeholder={ui.customTarget} class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none" />
       </div>
 
-      <button id="optimize-btn" class="w-full py-3 bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary rounded-pill text-sm font-medium cursor-pointer border-0 hover:scale-[1.02] transition-all duration-120">
+      <button id="optimize-btn" class="w-full py-3 bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary rounded-md text-sm font-medium cursor-pointer border-0 transition-colors duration-120 hover:bg-ink-soft dark:hover:bg-dark-primary-hover">
         {ui.optimize}
       </button>
     </div>

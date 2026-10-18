@@ -54,22 +54,22 @@ const ui = {
   </div>
 
   <div class="flex gap-2" role="tablist" aria-label="Compare type">
-    <button id="tab-gpu" class="compare-tab flex-1 sm:flex-none px-6 py-2 text-sm font-medium rounded-pill cursor-pointer transition-all duration-120 bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary border-0" role="tab" aria-selected="true" aria-controls="panel-gpu" tabindex="0">{t('compare.gpuVsGpu')}</button>
-    <button id="tab-cpu" class="compare-tab flex-1 sm:flex-none px-6 py-2 text-sm font-medium rounded-pill cursor-pointer transition-all duration-120 bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline" role="tab" aria-selected="false" aria-controls="panel-cpu" tabindex="-1">{t('compare.cpuVsCpu')}</button>
+    <button id="tab-gpu" class="compare-tab flex-1 sm:flex-none px-6 py-2 text-sm font-medium rounded-md cursor-pointer transition-all duration-120 bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary border-0" role="tab" aria-selected="true" aria-controls="panel-gpu" tabindex="0">{t('compare.gpuVsGpu')}</button>
+    <button id="tab-cpu" class="compare-tab flex-1 sm:flex-none px-6 py-2 text-sm font-medium rounded-md cursor-pointer transition-all duration-120 bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline" role="tab" aria-selected="false" aria-controls="panel-cpu" tabindex="-1">{t('compare.cpuVsCpu')}</button>
   </div>
 
   <div id="panel-gpu" role="tabpanel" aria-labelledby="tab-gpu">
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="card">
         <label class="block text-sm font-medium text-ink dark:text-dark-ink mb-2">{t('compare.gpu1')}</label>
-        <button id="trigger-gpu-1" class="trigger-btn w-full text-left px-4 py-3 text-sm rounded-pill border border-hairline dark:border-dark-hairline bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray cursor-pointer hover:border-ember dark:hover:border-ember transition-all duration-120 flex items-center justify-between gap-2" data-selected="false">
+        <button id="trigger-gpu-1" class="trigger-btn w-full text-left px-4 py-3 text-sm rounded-md border border-hairline dark:border-dark-hairline bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray cursor-pointer hover:border-ember dark:hover:border-ember transition-all duration-120 flex items-center justify-between gap-2" data-selected="false">
           <span id="label-gpu-1" class="truncate">{t('compare.selectGpu')}</span>
           <Icon name="lucide:chevron-down" size={16} class="chevron shrink-0 text-mid-gray dark:text-dark-mid-gray transition-transform duration-200" />
         </button>
       </div>
       <div class="card">
         <label class="block text-sm font-medium text-ink dark:text-dark-ink mb-2">{t('compare.gpu2')}</label>
-        <button id="trigger-gpu-2" class="trigger-btn w-full text-left px-4 py-3 text-sm rounded-pill border border-hairline dark:border-dark-hairline bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray cursor-pointer hover:border-ember dark:hover:border-ember transition-all duration-120 flex items-center justify-between gap-2" data-selected="false">
+        <button id="trigger-gpu-2" class="trigger-btn w-full text-left px-4 py-3 text-sm rounded-md border border-hairline dark:border-dark-hairline bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray cursor-pointer hover:border-ember dark:hover:border-ember transition-all duration-120 flex items-center justify-between gap-2" data-selected="false">
           <span id="label-gpu-2" class="truncate">{t('compare.selectGpu2')}</span>
           <Icon name="lucide:chevron-down" size={16} class="chevron shrink-0 text-mid-gray dark:text-dark-mid-gray transition-transform duration-200" />
         </button>
@@ -81,14 +81,14 @@ const ui = {
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="card">
         <label class="block text-sm font-medium text-ink dark:text-dark-ink mb-2">{t('compare.cpu1')}</label>
-        <button id="trigger-cpu-1" class="trigger-btn w-full text-left px-4 py-3 text-sm rounded-pill border border-hairline dark:border-dark-hairline bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray cursor-pointer hover:border-ember dark:hover:border-ember transition-all duration-120 flex items-center justify-between gap-2" data-selected="false">
+        <button id="trigger-cpu-1" class="trigger-btn w-full text-left px-4 py-3 text-sm rounded-md border border-hairline dark:border-dark-hairline bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray cursor-pointer hover:border-ember dark:hover:border-ember transition-all duration-120 flex items-center justify-between gap-2" data-selected="false">
           <span id="label-cpu-1" class="truncate">{t('compare.selectCpu')}</span>
           <Icon name="lucide:chevron-down" size={16} class="chevron shrink-0 text-mid-gray dark:text-dark-mid-gray transition-transform duration-200" />
         </button>
       </div>
       <div class="card">
         <label class="block text-sm font-medium text-ink dark:text-dark-ink mb-2">{t('compare.cpu2')}</label>
-        <button id="trigger-cpu-2" class="trigger-btn w-full text-left px-4 py-3 text-sm rounded-pill border border-hairline dark:border-dark-hairline bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray cursor-pointer hover:border-ember dark:hover:border-ember transition-all duration-120 flex items-center justify-between gap-2" data-selected="false">
+        <button id="trigger-cpu-2" class="trigger-btn w-full text-left px-4 py-3 text-sm rounded-md border border-hairline dark:border-dark-hairline bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray cursor-pointer hover:border-ember dark:hover:border-ember transition-all duration-120 flex items-center justify-between gap-2" data-selected="false">
           <span id="label-cpu-2" class="truncate">{t('compare.selectCpu2')}</span>
           <Icon name="lucide:chevron-down" size={16} class="chevron shrink-0 text-mid-gray dark:text-dark-mid-gray transition-transform duration-200" />
         </button>
@@ -96,16 +96,16 @@ const ui = {
     </div>
   </div>
 
-  <div id="duplicate-notification" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-paper dark:bg-dark-paper text-mid-gray dark:text-dark-mid-gray text-sm font-medium rounded-pill border border-hairline dark:border-dark-hairline shadow-lg transition-all duration-300" role="alert"></div>
+  <div id="duplicate-notification" class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 bg-paper dark:bg-dark-paper text-mid-gray dark:text-dark-mid-gray text-sm font-medium rounded-md border border-hairline dark:border-dark-hairline shadow-float transition-all duration-300" role="alert"></div>
 
   <div id="selector-panel" class="hidden card p-4 sm:p-5">
     <div class="flex items-center justify-between mb-4">
       <span id="selector-panel-title" class="font-display text-sm font-semibold text-ink dark:text-dark-ink">Select</span>
-      <button id="selector-panel-close" class="w-7 h-7 flex items-center justify-center rounded-pill text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink hover:bg-hairline/50 dark:hover:bg-dark-hairline/50 transition-all duration-120 cursor-pointer" aria-label="Close">
+      <button id="selector-panel-close" class="w-12 h-12 flex items-center justify-center rounded-pill text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink hover:bg-hairline/50 dark:hover:bg-dark-hairline/50 transition-all duration-120 cursor-pointer" aria-label="Close">
         <Icon name="lucide:x" size={15} />
       </button>
     </div>
-    <input type="text" id="selector-search" placeholder="Search..." class="w-full px-3 py-1.5 mb-3 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-sm rounded-pill border border-hairline dark:border-dark-hairline outline-none focus:border-ember transition-colors duration-150" />
+    <input type="text" id="selector-search" placeholder="Search..." class="w-full px-3 py-1.5 mb-3 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none focus:border-ember transition-colors duration-150" />
     <div id="selector-list" class="max-h-64 overflow-y-auto space-y-0.5"></div>
   </div>
 
