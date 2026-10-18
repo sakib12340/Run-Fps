@@ -96,7 +96,7 @@ const faqSchema = {
   <div class="card">
     <div class="flex items-center justify-between mb-4">
       <div>
-        <h1 class="font-display text-2xl font-semibold text-ink dark:text-dark-ink tracking-tight">{cpu.name}</h1>
+        <h1 class="font-display display-xl text-ink dark:text-dark-ink">{cpu.name}</h1>
         <p class="text-sm text-mid-gray dark:text-dark-mid-gray">{cpu.brand} &middot; {cpu.generation} &middot; {t('misc.estimatedFps')} {cpu.launchYear}</p>
       </div>
       <span class={`badge text-xs badge-brand-${cpu.brand === 'intel' ? 'intel' : 'amd'}`}>{cpu.brand}</span>
@@ -164,11 +164,11 @@ const faqSchema = {
     <div class="space-y-4">
       <div>
         <h3 class="text-sm font-medium text-ink dark:text-dark-ink">Is the {cpu.name} good for gaming?</h3>
-        <p class="mt-1 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">The {cpu.name} scores {cpu.score}/100 with {cpu.cores} cores and {cpu.threads} threads. Check the FPS table above across {topGames.length} games.</p>
+        <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">The {cpu.name} scores {cpu.score}/100 with {cpu.cores} cores and {cpu.threads} threads. Check the FPS table above across {topGames.length} games.</p>
       </div>
       <div>
         <h3 class="text-sm font-medium text-ink dark:text-dark-ink">Will the {cpu.name} bottleneck my GPU?</h3>
-        <p class="mt-1 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">It depends on the game and GPU pairing. Run your exact parts through the <a href={`/${locale}/bottleneck`} class="underline underline-offset-2">bottleneck calculator</a> for your game.</p>
+        <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">It depends on the game and GPU pairing. Run your exact parts through the <a href={`/${locale}/bottleneck`} class="underline underline-offset-2">bottleneck calculator</a> for your game.</p>
       </div>
     </div>
   </div>

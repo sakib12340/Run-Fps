@@ -132,10 +132,10 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
     {game.fsr && <span class="badge badge-tier-feature">FSR</span>}
   </div>
 
-  <h1 class="mt-4 font-display text-3xl sm:text-4xl lg:text-5xl font-semibold tracking-[-0.03em] text-ink dark:text-dark-ink leading-[1.1]">{game.title}</h1>
+  <h1 class="mt-4 font-display display-xl text-ink dark:text-dark-ink">{game.title}</h1>
   <p class="mt-2 text-mid-gray dark:text-dark-mid-gray text-sm">{game.developer} &middot; {game.releaseYear}</p>
-  <p class="mt-3 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-2xl">Wondering how many FPS you'll get in {game.title}? The table below shows estimates across 5 PC tiers at 1080p High. {game.title} needs about {game.ramRequirement}GB RAM and {game.vramRequirement}GB VRAM — <a href={`/${locale}/calculator?game=${gameParam}`} class="underline underline-offset-2">check your exact GPU + CPU here</a>.</p>
-  {blurb && <p class="mt-3 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-2xl">{blurb}</p>}
+  <p class="mt-3 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-2xl">Wondering how many FPS you'll get in {game.title}? The table below shows estimates across 5 PC tiers at 1080p High. {game.title} needs about {game.ramRequirement}GB RAM and {game.vramRequirement}GB VRAM — <a href={`/${locale}/calculator?game=${gameParam}`} class="underline underline-offset-2">check your exact GPU + CPU here</a>.</p>
+  {blurb && <p class="mt-3 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-2xl">{blurb}</p>}
 
   <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="lg:col-span-2">
@@ -210,7 +210,7 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
             <h2 class="font-display text-sm font-medium text-ink dark:text-dark-ink">{(localizedProfile || profile).title}</h2>
             <span class="text-xs font-mono text-ember shrink-0">{(localizedProfile || profile).target}</span>
           </div>
-          <p class="mt-1 text-xs text-mid-gray dark:text-dark-mid-gray leading-relaxed">{(localizedProfile || profile).focus}</p>
+          <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{(localizedProfile || profile).focus}</p>
           <ul class="mt-3 space-y-1.5">
             {(localizedProfile || profile).tips.map((tip: string | { text: string; impact: string }) => (
               <li class="flex items-start justify-between gap-3 text-sm">
@@ -235,15 +235,15 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
     <div class="mt-3 space-y-4">
       <div>
         <h3 class="text-sm font-medium text-ink dark:text-dark-ink">How many FPS will I get in {game.title}?</h3>
-        <p class="mt-1 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">FPS depends on your GPU and CPU. The estimates table above shows 5 hardware tiers at 1080p High — {game.title} needs about {game.ramRequirement}GB RAM and {game.vramRequirement}GB VRAM. Run your exact parts through the <a href={`/${locale}/calculator?game=${gameParam}`} class="underline underline-offset-2">FPS calculator</a> for your number.</p>
+        <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">FPS depends on your GPU and CPU. The estimates table above shows 5 hardware tiers at 1080p High — {game.title} needs about {game.ramRequirement}GB RAM and {game.vramRequirement}GB VRAM. Run your exact parts through the <a href={`/${locale}/calculator?game=${gameParam}`} class="underline underline-offset-2">FPS calculator</a> for your number.</p>
       </div>
       <div>
         <h3 class="text-sm font-medium text-ink dark:text-dark-ink">What are the system requirements for {game.title}?</h3>
-        <p class="mt-1 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{game.title} ({game.releaseYear}) by {game.developer} requires approximately {game.ramRequirement}GB RAM and {game.vramRequirement}GB VRAM.</p>
+        <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{game.title} ({game.releaseYear}) by {game.developer} requires approximately {game.ramRequirement}GB RAM and {game.vramRequirement}GB VRAM.</p>
       </div>
       <div>
         <h3 class="text-sm font-medium text-ink dark:text-dark-ink">How do I boost FPS in {game.title}?</h3>
-        <p class="mt-1 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">Enable upscaling if available, lower shadows and volumetrics first, and keep textures high if your VRAM covers it. Use the <a href={`/${locale}/optimizer`} class="underline underline-offset-2">settings optimizer</a> for your target FPS.</p>
+        <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">Enable upscaling if available, lower shadows and volumetrics first, and keep textures high if your VRAM covers it. Use the <a href={`/${locale}/optimizer`} class="underline underline-offset-2">settings optimizer</a> for your target FPS.</p>
       </div>
     </div>
   </div>

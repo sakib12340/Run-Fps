@@ -76,8 +76,8 @@ const ui = {
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
   <div class="lg:col-span-2">
     <div class="card space-y-3">
-      <h1 class="font-display text-xl font-semibold text-ink dark:text-dark-ink tracking-tight">{t('calculator.heading')}</h1>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray">{t('calculator.subtitle')}</p>
+      <h1 class="font-display display-xl text-ink dark:text-dark-ink">{t('calculator.heading')}</h1>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray">{t('calculator.subtitle')}</p>
 
       <div id="full-fields" class="space-y-3">
         <div>
@@ -209,7 +209,7 @@ const ui = {
       </div>
       <div id="calc-placeholder" class="card flex flex-col items-center justify-center py-16 text-center hidden">
         <Icon name="lucide:calculator" size={40} class="text-hairline dark:text-dark-hairline mb-3" />
-        <p class="text-mid-gray dark:text-dark-mid-gray text-sm">{ui.placeholderText}</p>
+        <p class="text-mid-gray dark:text-dark-mid-gray text-base">{ui.placeholderText}</p>
         <div class="flex items-center gap-3 mt-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
           <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-ember"></span> {ui.gpu}</span>
           <span class="flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-ink dark:bg-dark-primary"></span> {ui.cpu}</span>
@@ -269,7 +269,7 @@ const ui = {
 
       <div class="card">
         <h2 class="font-display text-sm font-medium text-ink dark:text-dark-ink mb-3">{ui.tips}</h2>
-        <div id="tips" class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed space-y-2"></div>
+        <div id="tips" class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed space-y-2"></div>
       </div>
     </div>
   </div>
@@ -524,8 +524,14 @@ function showResults(result, gpu, cpu, game, config) {
   $('p1-low').textContent = result.p1Low;
   $('p01-low').textContent = result.p01Low;
   $('rating-badge').textContent = result.rating;
-  $('rating-badge').style.background = result.rating === 'Elite' || result.rating === 'High Refresh' ? '#0a0a0a' : result.rating === 'Smooth' ? '#171717' : result.rating === 'Playable' ? '#737373' : '#e7000b';
-  $('rating-badge').style.color = result.rating === 'Playable' || result.rating === 'Unplayable' ? '#ffffff' : '#fafafa';
+  // v2 ink ladder, then reserved danger for the failing rung (DESIGN.md §Ink
+  // ladder, §Reserved semantics). Literals, not var(--color-*): a theme token
+  // reaches the output only if something references it, no utility uses
+  // --color-body or --color-danger, and a var() here would stop resolving the
+  // moment this comment stopped naming them. The gate asserts these four hexes
+  // and their contrast on #f8f4f0.
+  $('rating-badge').style.background = result.rating === 'Elite' || result.rating === 'High Refresh' ? '#1b1310' : result.rating === 'Smooth' ? '#2f2a26' : result.rating === 'Playable' ? '#605d52' : '#b3261e';
+  $('rating-badge').style.color = '#f8f4f0';
 
   if (result.fpsCapped) {
     $('fps-label').textContent = i18n.cappedAt.replace('{fps}', config.frameCap);
@@ -700,8 +706,9 @@ $('res-slider')?.addEventListener('input', function() {
       $('fps-label').textContent = i18n.cappedAt.replace('{fps}', cfg.frameCap);
     }
     $('rating-badge').textContent = result.rating;
-    $('rating-badge').style.background = result.rating === 'Elite' || result.rating === 'High Refresh' ? '#0a0a0a' : result.rating === 'Smooth' ? '#171717' : result.rating === 'Playable' ? '#737373' : '#e7000b';
-    $('rating-badge').style.color = result.rating === 'Playable' || result.rating === 'Unplayable' ? '#ffffff' : '#fafafa';
+    // Same ladder as the single-config path above.
+    $('rating-badge').style.background = result.rating === 'Elite' || result.rating === 'High Refresh' ? '#1b1310' : result.rating === 'Smooth' ? '#2f2a26' : result.rating === 'Playable' ? '#605d52' : '#b3261e';
+    $('rating-badge').style.color = '#f8f4f0';
 
     animateBar('cpu-bar', result.cpuLoad);
     animateBar('gpu-bar', result.gpuLoad);

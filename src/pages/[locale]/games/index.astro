@@ -24,8 +24,8 @@ const ui = {
 <Layout title={t('games.index.title', { count: gameCount })} description={t('games.index.description', { count: gameCount })}>
 
 <div class="py-6">
-  <h1 class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.03em] text-ink dark:text-dark-ink">{t('games.index.heading')}</h1>
-  <p class="mt-1 text-sm text-mid-gray dark:text-dark-mid-gray">{t('games.index.subtitle', { count: gameCount })}</p>
+  <h1 class="font-display display-xl text-ink dark:text-dark-ink">{t('games.index.heading')}</h1>
+  <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray">{t('games.index.subtitle', { count: gameCount })}</p>
 
   <div class="mt-4 flex flex-col sm:flex-row gap-3">
     <label for="game-search" class="sr-only">{t('games.index.search')}</label>
@@ -61,7 +61,7 @@ const ui = {
   </div>
 
   <div id="no-results" class="hidden mt-12 text-center">
-    <p class="text-mid-gray dark:text-dark-mid-gray text-sm">{ui.noResults}</p>
+    <p class="text-mid-gray dark:text-dark-mid-gray text-base">{ui.noResults}</p>
   </div>
 </div>
 

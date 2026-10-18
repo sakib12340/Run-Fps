@@ -14,20 +14,20 @@ const p = (path: string) => `/${currentLocale}${path}`;
 ---
 
 <header class="sticky top-0 z-40 bg-paper/80 backdrop-blur-md border-b border-hairline dark:bg-dark-paper/80 dark:border-dark-hairline supports-[backdrop-filter]:bg-paper/80">
-  <nav class="max-w-[1280px] mx-auto flex items-center justify-between h-14 px-4 sm:px-6 lg:px-8">
+  <nav class="max-w-[1280px] mx-auto flex items-center justify-between h-14 lg:h-16 px-4 sm:px-6 lg:px-8">
     <a href={p('/')} class="flex items-center gap-2 no-underline shrink-0">
       <span class="font-display text-xl font-semibold tracking-tight text-ink dark:text-dark-ink">RunFps</span>
     </a>
 
     <!-- Desktop nav -->
     <div class="hidden sm:flex items-center gap-0.5 sm:gap-1">
-      <a href={p('/calculator')} class="px-3 py-2 text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.calculator')}</a>
-      <a href={p('/optimizer')} class="px-3 py-2 text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.optimizer')}</a>
-      <a href={p('/bottleneck')} class="px-3 py-2 text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.bottleneck')}</a>
-      <a href={p('/benchmarks/gpu')} class="px-3 py-2 text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.benchmarks')}</a>
-      <a href={p('/games')} class="px-3 py-2 text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.games')}</a>
-      <a href={p('/compare')} class="px-3 py-2 text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.compare')}</a>
-      <a href={p('/faq')} class="px-3 py-2 text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.faq')}</a>
+      <a href={p('/calculator')} class="px-3 min-h-12 inline-flex items-center text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.calculator')}</a>
+      <a href={p('/optimizer')} class="px-3 min-h-12 inline-flex items-center text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.optimizer')}</a>
+      <a href={p('/bottleneck')} class="px-3 min-h-12 inline-flex items-center text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.bottleneck')}</a>
+      <a href={p('/benchmarks/gpu')} class="px-3 min-h-12 inline-flex items-center text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.benchmarks')}</a>
+      <a href={p('/games')} class="px-3 min-h-12 inline-flex items-center text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.games')}</a>
+      <a href={p('/compare')} class="px-3 min-h-12 inline-flex items-center text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.compare')}</a>
+      <a href={p('/faq')} class="px-3 min-h-12 inline-flex items-center text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.faq')}</a>
       <LanguageSwitcher currentLocale={currentLocale} />
       <DarkModeToggle currentLocale={currentLocale} />
     </div>
@@ -36,7 +36,7 @@ const p = (path: string) => `/${currentLocale}${path}`;
     <div class="flex sm:hidden items-center gap-1">
       <LanguageSwitcher currentLocale={currentLocale} />
       <DarkModeToggle currentLocale={currentLocale} />
-      <button id="menu-btn" class="w-10 h-10 flex items-center justify-center rounded-pill text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink hover:bg-hairline/50 dark:hover:bg-dark-hairline/50 transition-all duration-120 cursor-pointer" aria-label={t('nav.openMenu')} aria-expanded="false" aria-controls="mobile-menu">
+      <button id="menu-btn" class="w-12 h-12 flex items-center justify-center rounded-pill text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink hover:bg-hairline/50 dark:hover:bg-dark-hairline/50 transition-all duration-120 cursor-pointer" aria-label={t('nav.openMenu')} aria-expanded="false" aria-controls="mobile-menu">
         <span id="menu-icon-open" class="block"><Icon name="lucide:menu" size={22} /></span>
         <span id="menu-icon-close" class="hidden"><Icon name="lucide:x" size={22} /></span>
       </button>
@@ -46,26 +46,26 @@ const p = (path: string) => `/${currentLocale}${path}`;
 
 <!-- Mobile menu panel -->
 <div id="mobile-menu" class="fixed inset-0 z-50 sm:hidden hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
-  <div id="menu-overlay" class="absolute inset-0 bg-black/50 dark:bg-black/60 transition-opacity duration-200 opacity-0 pointer-events-none"></div>
+  <div id="menu-overlay" class="absolute inset-0 bg-ink/50 dark:bg-dark-canvas/80 transition-opacity duration-200 opacity-0 pointer-events-none"></div>
   <div id="menu-panel" class="absolute top-0 left-0 w-full bg-paper dark:bg-dark-paper shadow-lg transition-transform duration-200 -translate-y-full">
-    <div class="max-w-[1280px] mx-auto px-4 py-4">
+    <div class="max-w-[1280px] mx-auto px-4 py-4 max-h-[100dvh] overflow-y-auto">
       <div class="flex items-center justify-between mb-3">
         <span class="text-xs font-semibold tracking-widest uppercase text-mid-gray dark:text-dark-mid-gray">{t('nav.navigate')}</span>
-        <button id="menu-close-btn" class="w-7 h-7 flex items-center justify-center rounded-full text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink hover:bg-hairline/60 dark:hover:bg-dark-hairline/60 transition-colors duration-120 cursor-pointer" aria-label={t('nav.closeMenu')}>
+        <button id="menu-close-btn" class="w-12 h-12 flex items-center justify-center rounded-full text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink hover:bg-hairline/60 dark:hover:bg-dark-hairline/60 transition-colors duration-120 cursor-pointer" aria-label={t('nav.closeMenu')}>
           <Icon name="lucide:x" size={15} />
         </button>
       </div>
       <nav class="px-4">
-        <a href={p('/calculator')} class="block px-3 py-2 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-gray-200 dark:border-gray-700 last-of-type:border-b-0">{t('nav.fpsCalculator')}</a>
-        <a href={p('/optimizer')} class="block px-3 py-2 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-gray-200 dark:border-gray-700 last-of-type:border-b-0">{t('nav.settingsOptimizer')}</a>
-        <a href={p('/bottleneck')} class="block px-3 py-2 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-gray-200 dark:border-gray-700 last-of-type:border-b-0">{t('nav.bottleneck')}</a>
-        <a href={p('/benchmarks/gpu')} class="block px-3 py-2 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-gray-200 dark:border-gray-700 last-of-type:border-b-0">{t('nav.benchmarks')}</a>
-        <a href={p('/games')} class="block px-3 py-2 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-gray-200 dark:border-gray-700 last-of-type:border-b-0">{t('nav.games')}</a>
-        <a href={p('/compare')} class="block px-3 py-2 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-gray-200 dark:border-gray-700 last-of-type:border-b-0">{t('nav.compare')}</a>
-        <a href={p('/faq')} class="block px-3 py-2 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline">{t('nav.faq')}</a>
-        <a href={p('/blog')} class="block px-3 py-2 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-gray-200 dark:border-gray-700 last-of-type:border-b-0">{t('nav.blog')}</a>
-        <a href={p('/privacy')} class="block px-3 py-2 rounded-lg text-sm font-medium text-mid-gray dark:text-dark-mid-gray hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-t border-gray-200 dark:border-gray-700">{t('nav.privacy')}</a>
-        <a href={p('/terms')} class="block px-3 py-2 rounded-lg text-sm font-medium text-mid-gray dark:text-dark-mid-gray hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline">{t('nav.terms')}</a>
+        <a href={p('/calculator')} class="flex items-center min-h-12 px-3 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-hairline dark:border-dark-hairline last-of-type:border-b-0">{t('nav.fpsCalculator')}</a>
+        <a href={p('/optimizer')} class="flex items-center min-h-12 px-3 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-hairline dark:border-dark-hairline last-of-type:border-b-0">{t('nav.settingsOptimizer')}</a>
+        <a href={p('/bottleneck')} class="flex items-center min-h-12 px-3 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-hairline dark:border-dark-hairline last-of-type:border-b-0">{t('nav.bottleneck')}</a>
+        <a href={p('/benchmarks/gpu')} class="flex items-center min-h-12 px-3 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-hairline dark:border-dark-hairline last-of-type:border-b-0">{t('nav.benchmarks')}</a>
+        <a href={p('/games')} class="flex items-center min-h-12 px-3 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-hairline dark:border-dark-hairline last-of-type:border-b-0">{t('nav.games')}</a>
+        <a href={p('/compare')} class="flex items-center min-h-12 px-3 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-hairline dark:border-dark-hairline last-of-type:border-b-0">{t('nav.compare')}</a>
+        <a href={p('/faq')} class="flex items-center min-h-12 px-3 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline">{t('nav.faq')}</a>
+        <a href={p('/blog')} class="flex items-center min-h-12 px-3 rounded-lg text-sm font-medium text-ink dark:text-dark-ink hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-b border-hairline dark:border-dark-hairline last-of-type:border-b-0">{t('nav.blog')}</a>
+        <a href={p('/privacy')} class="flex items-center min-h-12 px-3 rounded-lg text-sm font-medium text-mid-gray dark:text-dark-mid-gray hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline border-t border-hairline dark:border-dark-hairline">{t('nav.privacy')}</a>
+        <a href={p('/terms')} class="flex items-center min-h-12 px-3 rounded-lg text-sm font-medium text-mid-gray dark:text-dark-mid-gray hover:bg-ember/5 dark:hover:bg-ember/5 hover:text-ember dark:hover:text-ember transition-colors duration-120 no-underline">{t('nav.terms')}</a>
       </nav>
     </div>
   </div>

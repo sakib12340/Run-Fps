@@ -15,22 +15,22 @@ const { t } = useTranslations(locale);
 const p = (path: string) => `/${locale}${path}`;
 ---
 
-<div class="hero-accent grid grid-cols-1 lg:grid-cols-2 gap-6 items-center py-8 sm:py-14">
+<div class="hero-accent grid grid-cols-1 lg:grid-cols-2 gap-6 items-center py-12 sm:py-16 lg:py-24">
   <div>
-    <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-semibold tracking-[-0.03em] text-ink dark:text-dark-ink leading-[1.15]">
+    <h1 class="font-display display-xl text-ink dark:text-dark-ink">
       {t('home.heroLine1')} <span class="text-ember">FPS</span>.<br />
       {t('home.heroLine2')}<br />
       <span class="text-mid-gray dark:text-dark-mid-gray">{t('home.heroLine3')}</span><span aria-hidden="true" id="tw" class="text-ember tw-text"></span><span class="sr-only">{t('home.heroSrGame')}</span>
     </h1>
-    <p class="mt-6 sm:mt-3 text-sm sm:text-base text-mid-gray dark:text-dark-mid-gray max-w-lg leading-relaxed">
+    <p class="mt-6 sm:mt-3 text-base text-mid-gray dark:text-dark-mid-gray max-w-lg leading-relaxed">
       {t('home.heroDesc', { games: gameCount })}
     </p>
     <div class="mt-4 sm:mt-5 flex flex-col sm:flex-row items-start gap-3">
-      <a href={p('/calculator')} class="inline-flex items-center gap-2 px-6 py-3 bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary rounded-pill text-sm font-medium no-underline hover:scale-[1.02] transition-all duration-120">
+      <a href={p('/calculator')} class="btn-like inline-flex items-center gap-2 px-6 py-3 bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary rounded-pill text-sm font-medium no-underline hover:scale-[1.02] transition-all duration-120">
         {t('home.heroTitle')}
         <Icon name="lucide:arrow-right" size={16} />
       </a>
-      <a href={p('/optimizer')} class="inline-flex items-center gap-2 px-6 py-3 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink rounded-pill text-sm font-medium no-underline border border-hairline dark:border-dark-hairline hover:scale-[1.02] transition-all duration-120">
+      <a href={p('/optimizer')} class="btn-like inline-flex items-center gap-2 px-6 py-3 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink rounded-pill text-sm font-medium no-underline border border-hairline dark:border-dark-hairline hover:scale-[1.02] transition-all duration-120">
         {t('home.tweakButton')}
       </a>
     </div>

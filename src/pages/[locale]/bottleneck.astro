@@ -34,8 +34,8 @@ const ui = {
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
   <div class="lg:col-span-2">
     <div class="card space-y-3">
-      <h1 class="font-display text-xl font-semibold text-ink dark:text-dark-ink tracking-tight">{t('bottleneck.heading')}</h1>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray">{t('bottleneck.subtitle')}</p>
+      <h1 class="font-display display-xl text-ink dark:text-dark-ink">{t('bottleneck.heading')}</h1>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray">{t('bottleneck.subtitle')}</p>
       <div>
         <label for="cpu" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('bottleneck.cpu')}</label>
         <input type="text" id="cpu-search" placeholder={t('bottleneck.searchCpu')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-pill border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
@@ -77,7 +77,7 @@ const ui = {
       </div>
       <div id="bn-empty" class="card flex flex-col items-center justify-center py-16 text-center hidden">
         <Icon name="lucide:arrow-up-down" size={40} class="text-hairline dark:text-dark-hairline mb-3" />
-        <p class="text-mid-gray dark:text-dark-mid-gray text-sm">{ui.emptyState}</p>
+        <p class="text-mid-gray dark:text-dark-mid-gray text-base">{ui.emptyState}</p>
       </div>
     </div>
 

@@ -11,15 +11,15 @@ import { Icon } from 'astro-icon/components';
   es: { heading: '500', text: 'Algo salió mal en nuestro lado.', retry: 'Intentar de nuevo', home: 'Ir al inicio' },
   pt: { heading: '500', text: 'Algo deu errado do nosso lado.', retry: 'Tentar novamente', home: 'Ir ao Início' }
 })}></script>
-  <div class="flex flex-col items-center justify-center py-16 sm:py-24 text-center">
+  <div class="flex flex-col items-center justify-center py-12 sm:py-16 lg:py-24 text-center">
     <div class="w-16 h-16 rounded-full bg-red-50 dark:bg-red-900/20 flex items-center justify-center mb-4">
       <Icon name="lucide:alert-triangle" size={28} class="text-red-500" />
     </div>
-    <h1 id="err-heading" class="font-display text-4xl sm:text-5xl font-semibold text-ink dark:text-dark-ink tracking-tight">500</h1>
-    <p id="err-text" class="mt-2 text-sm text-mid-gray dark:text-dark-mid-gray">Something went wrong on our end.</p>
+    <h1 id="err-heading" class="font-display display-xl text-ink dark:text-dark-ink">500</h1>
+    <p id="err-text" class="mt-2 text-base text-mid-gray dark:text-dark-mid-gray">Something went wrong on our end.</p>
     <div class="mt-6 flex flex-col sm:flex-row items-center gap-3">
       <button id="err-retry" onclick="window.location.reload()" class="inline-flex items-center gap-2 px-5 py-2.5 bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary rounded-pill text-sm font-medium cursor-pointer border-0 hover:scale-[1.02] transition-all duration-120">Try Again</button>
-      <a id="err-home" href="/en/" class="inline-flex items-center gap-2 px-5 py-2.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink rounded-pill text-sm font-medium no-underline border border-hairline dark:border-dark-hairline hover:scale-[1.02] transition-all duration-120">Go Home</a>
+      <a id="err-home" href="/en/" class="btn-like inline-flex items-center gap-2 px-5 py-2.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink rounded-pill text-sm font-medium no-underline border border-hairline dark:border-dark-hairline hover:scale-[1.02] transition-all duration-120">Go Home</a>
     </div>
   </div>
 

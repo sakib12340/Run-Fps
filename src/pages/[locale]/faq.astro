@@ -29,8 +29,8 @@ const faqSchema = {
   <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
   <div class="max-w-2xl mx-auto space-y-6">
     <div>
-      <h1 class="font-display text-2xl font-semibold text-ink dark:text-dark-ink tracking-tight">{t('faq.heading')}</h1>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray mt-1">{t('faq.tagline')}</p>
+      <h1 class="font-display display-xl text-ink dark:text-dark-ink">{t('faq.heading')}</h1>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray mt-1">{t('faq.tagline')}</p>
     </div>
 
     <div class="space-y-2">
@@ -51,7 +51,7 @@ const faqSchema = {
             id={"faq-panel-" + faq.id}
             role="region"
             aria-labelledby={"faq-btn-" + faq.id}
-            class="faq-panel text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed px-4 pb-3 hidden"
+            class="faq-panel text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed px-4 pb-3 hidden"
           >
             <span>{faq.answer}</span>
           </div>

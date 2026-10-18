@@ -72,11 +72,11 @@ const breadcrumbSchema = {
     </nav>
 
     <div>
-      <h1 class="font-display text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-ink dark:text-dark-ink leading-tight">{post.title}</h1>
+      <h1 class="font-display display-xl text-ink dark:text-dark-ink">{post.title}</h1>
       <p class="mt-1 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">{post.date}</p>
     </div>
 
-    <article class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed space-y-4 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-ink [&_h2]:dark:text-dark-ink [&_h2]:pt-2 [&_a]:text-ink [&_a]:dark:text-dark-ink [&_a]:underline [&_a]:underline-offset-2" set:html={body}></article>
+    <article class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed space-y-4 [&_h2]:font-display [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:text-ink [&_h2]:dark:text-dark-ink [&_h2]:pt-2 [&_a]:text-ink [&_a]:dark:text-dark-ink [&_a]:underline [&_a]:underline-offset-2" set:html={body}></article>
 
     {relatedGames.length > 0 && (
       <div>
@@ -99,7 +99,7 @@ const breadcrumbSchema = {
           {relatedPosts.map(r => (
             <a href={`/${locale}/blog/${r.slug}`} class="card no-underline block group">
               <div class="font-display font-medium text-sm text-ink dark:text-dark-ink group-hover:text-ember transition-colors duration-120">{r.title}</div>
-              <p class="mt-1 text-xs text-mid-gray dark:text-dark-mid-gray leading-relaxed">{r.description}</p>
+              <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{r.description}</p>
             </a>
           ))}
         </div>

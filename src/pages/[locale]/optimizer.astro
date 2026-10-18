@@ -43,8 +43,8 @@ const ui = {
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
   <div class="lg:col-span-2">
     <div class="card space-y-3">
-      <h1 class="font-display text-xl font-semibold text-ink dark:text-dark-ink tracking-tight">{t('optimizer.heading')}</h1>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray">{t('optimizer.subtitle')}</p>
+      <h1 class="font-display display-xl text-ink dark:text-dark-ink">{t('optimizer.heading')}</h1>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray">{t('optimizer.subtitle')}</p>
 
       <div>
         <label for="gpu" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('optimizer.gpu')}</label>
@@ -92,7 +92,7 @@ const ui = {
       </div>
       <div id="opt-empty" class="card flex flex-col items-center justify-center py-16 text-center hidden">
         <Icon name="lucide:sliders-horizontal" size={40} class="text-hairline dark:text-dark-hairline mb-3" />
-        <p class="text-mid-gray dark:text-dark-mid-gray text-sm">{ui.emptyState}</p>
+        <p class="text-mid-gray dark:text-dark-mid-gray text-base">{ui.emptyState}</p>
       </div>
     </div>
 

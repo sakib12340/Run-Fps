@@ -101,6 +101,30 @@ body::before {
   --font-body: 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
+  /* ── Type scale (DESIGN.md §Scale) ──
+     Tailwind's size ladder is re-pointed at the spec's values instead of its own
+     defaults, so the ~460 existing text-* call sites resolve to the v2 scale
+     without being rewritten. Values are the spec's px at a 16px root; rem is
+     Tailwind's convention here and respects a raised browser font size.
+
+     Role mapping: xs=caption 13, sm=body-sm 14, base=body 16, lg=body-lg 18,
+     2xl=heading-sm 24, 3xl=heading 30, 4xl=display-md 40, 5xl=display-lg 48,
+     6xl=display-xl 56. text-xl keeps its 20px step - the spec has no 20px row,
+     and it is only used for the wordmark and a few inline emphasis spans.
+
+     text-sm stays 14px: the 16px floor in §Scale applies to *prose*, which moves
+     to text-base, not to labels, badges, table rows or metadata. */
+  --text-xs: 0.8125rem;      --text-xs--line-height: 1.45;
+  --text-sm: 0.875rem;       --text-sm--line-height: 1.5;
+  --text-base: 1rem;         --text-base--line-height: 1.6;
+  --text-lg: 1.125rem;       --text-lg--line-height: 1.65;
+  --text-xl: 1.25rem;        --text-xl--line-height: 1.4;
+  --text-2xl: 1.5rem;        --text-2xl--line-height: 1.3;
+  --text-3xl: 1.875rem;      --text-3xl--line-height: 1.2;
+  --text-4xl: 2.5rem;        --text-4xl--line-height: 1.1;
+  --text-5xl: 3rem;          --text-5xl--line-height: 1.05;
+  --text-6xl: 3.5rem;        --text-6xl--line-height: 1.02;
+
   --radius-pill: 18px;
   --radius-card: 24px;
 }
@@ -112,22 +136,77 @@ body::before {
   font-variant-numeric: tabular-nums;
 }
 
+/* ── Fluid display headings (DESIGN.md §Fluid sizing) ──
+   Discrete steps at the two breakpoints, not a continuous clamp: 32/44/56 for
+   h1, 28/38/48 for h2. Line-height, tracking and weight come from the spec's
+   display-xl / display-lg rows, so markup must not re-add font-semibold,
+   tracking-tight or a text-* size alongside it. */
+@utility display-xl {
+  font-family: var(--font-display);
+  font-size: 32px;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+  /* At 320px a h1 has ~288px and a single word has no break opportunity:
+     German "Geschaeftsbedingungen" (20 chars) needs ~350px at 32px, where the
+     v1 24px h1 it replaced needed ~266px and fitted. break-word only acts on a
+     word that would otherwise overflow, so headings that fit are unchanged. */
+  overflow-wrap: break-word;
+
+  @media (min-width: 640px) {
+    font-size: 44px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 56px;
+  }
+}
+
+/* The h2 step from the same spec table, defined so the scale is complete rather
+   than for a caller: every h2 in this codebase is a card or footer group label,
+   not a section heading, so no markup uses it yet. It ships anyway - naming a
+   class anywhere Tailwind scans, including in a comment in this file, is enough
+   to extract it as a candidate once the @utility is registered. */
+@utility display-lg {
+  font-family: var(--font-display);
+  font-size: 28px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-weight: 500;
+
+  @media (min-width: 640px) {
+    font-size: 38px;
+  }
+
+  @media (min-width: 1024px) {
+    font-size: 48px;
+  }
+}
+
 @media (max-width: 639px) {
   select, button, input, a {
     cursor: default;
   }
+}
 
-  select {
-    min-height: 44px;
-  }
+/* §Buttons: "Every interactive control is at least 48 x 48px - buttons, inputs,
+   selects, nav items, the menu toggle, the scroll-to-top button. This is WCAG
+   2.5.5 (AAA) and it is non-negotiable." Deliberately not scoped to mobile: a
+   desktop pointer is no more accurate than a thumb, and an earlier version put
+   these three rules inside the query above, which left every desktop-only
+   control under the floor (filter chips 33px, page CTAs 41-47px).
+   Inline boxes ignore min-height, so text-style links are unaffected. The one
+   opt-out is .go-up-btn, whose 44px box meets the floor via its ::after inset. */
+select {
+  min-height: 48px;
+}
 
-  button, .btn-like {
-    min-height: 44px;
-  }
+button, .btn-like {
+  min-height: 48px;
+}
 
-  input[type="text"], input[type="number"] {
-    min-height: 44px;
-  }
+input[type="text"], input[type="number"] {
+  min-height: 48px;
 }
 
 body { scrollbar-gutter: stable; }
@@ -199,7 +278,7 @@ body { scrollbar-gutter: stable; }
   background: var(--color-paper);
   border-radius: var(--radius-card);
   border: 1px solid var(--color-hairline);
-  padding: 16px;
+  padding: 24px;                 /* DESIGN.md §Layout: 24px desktop */
 }
 
 .dark .card {
@@ -209,7 +288,10 @@ body { scrollbar-gutter: stable; }
 
 @media (max-width: 639px) {
   .card {
-    padding: 14px;
+    /* §Layout says "20px mobile" and also says "mobile <768", while §Fluid
+       sizing steps at 640. 640 wins: it matches the fluid table's own
+       breakpoints and Tailwind's `sm:`, which the codebase uses throughout. */
+    padding: 20px;
   }
 }
 
@@ -600,6 +682,9 @@ body { scrollbar-gutter: stable; }
   right: 24px;
   width: 44px;
   height: 44px;
+  /* Opts out of the global 48px control floor: this control's box is 44px by
+     §Scroll-to-top and its target is met by the ::after inset below. */
+  min-height: 0;
   border-radius: 50%;
   background: var(--color-paper);
   color: var(--color-ink);
@@ -616,6 +701,15 @@ body { scrollbar-gutter: stable; }
   z-index: 999;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* §Scroll-to-top: 44px circle visual, tap target padded to 48px via a
+   transparent inset. 44 + 2 + 2 = 48, and the nearest neighbour is 24px away
+   (bottom/right), so the inset cannot overlap another control. */
+.go-up-btn::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
 }
 
 .dark .go-up-btn {

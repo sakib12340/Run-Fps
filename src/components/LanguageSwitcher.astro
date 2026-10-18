@@ -13,7 +13,7 @@ const pathWithoutLocale = path.replace(/^\/[^\/]+/, '') || '/';
 ---
 
 <div class="relative group lang-switcher">
-  <button class="lang-btn flex items-center gap-1 px-2 py-1.5 text-xs font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 cursor-pointer bg-transparent border-0" aria-label={t('misc.switchLanguage')} aria-expanded="false">
+  <button class="lang-btn flex items-center gap-1 px-3 min-h-12 text-xs font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 cursor-pointer bg-transparent border-0" aria-label={t('misc.switchLanguage')} aria-expanded="false">
     <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
     <span class="hidden sm:inline">{localeLabels[currentLocale as keyof typeof localeLabels] || 'English'}</span>
   </button>
@@ -22,7 +22,7 @@ const pathWithoutLocale = path.replace(/^\/[^\/]+/, '') || '/';
       const href = `/${l}${pathWithoutLocale}`;
       const isCurrent = l === currentLocale;
       return (
-        <a href={href} class={`block px-3 py-1.5 text-xs no-underline transition-colors duration-120 ${isCurrent ? 'text-ink dark:text-dark-ink font-medium bg-hairline/30 dark:bg-dark-hairline/30' : 'text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink hover:bg-hairline/20 dark:hover:bg-dark-hairline/20'}`} hreflang={l}>
+        <a href={href} class={`flex items-center min-h-12 px-3 text-xs no-underline transition-colors duration-120 ${isCurrent ? 'text-ink dark:text-dark-ink font-medium bg-hairline/30 dark:bg-dark-hairline/30' : 'text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink hover:bg-hairline/20 dark:hover:bg-dark-hairline/20'}`} hreflang={l}>
           {localeLabels[l as keyof typeof localeLabels]} {isCurrent ? '✓' : ''}
         </a>
       );

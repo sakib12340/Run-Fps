@@ -15,8 +15,8 @@ const posts = [...blogData.posts].sort((a, b) => b.date.localeCompare(a.date));
 <Layout title={t('blog.title')} description={t('blog.description')}>
   <div class="max-w-2xl mx-auto space-y-6">
     <div>
-      <h1 class="font-display text-2xl font-semibold text-ink dark:text-dark-ink tracking-tight">{t('blog.heading')}</h1>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray mt-1">{t('blog.tagline')}</p>
+      <h1 class="font-display display-xl text-ink dark:text-dark-ink">{t('blog.heading')}</h1>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray mt-1">{t('blog.tagline')}</p>
     </div>
 
     <div class="space-y-3">
@@ -26,7 +26,7 @@ const posts = [...blogData.posts].sort((a, b) => b.date.localeCompare(a.date));
             <h2 class="font-display font-medium text-base text-ink dark:text-dark-ink leading-snug group-hover:text-ember transition-colors duration-120">{post.title}</h2>
             <span class="shrink-0 text-xs font-mono text-mid-gray dark:text-dark-mid-gray">{post.date}</span>
           </div>
-          <p class="mt-1.5 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{post.description}</p>
+          <p class="mt-1.5 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{post.description}</p>
         </a>
       ))}
     </div>

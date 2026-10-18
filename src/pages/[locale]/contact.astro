@@ -13,25 +13,25 @@ const { t } = useTranslations(locale);
 <Layout title={t('contact.title')} description={t('contact.description')}>
   <div class="max-w-2xl mx-auto space-y-6">
     <div>
-      <h1 class="font-display text-2xl font-semibold text-ink dark:text-dark-ink tracking-tight">{t('contact.heading')}</h1>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray mt-1">{t('contact.tagline')}</p>
+      <h1 class="font-display display-xl text-ink dark:text-dark-ink">{t('contact.heading')}</h1>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray mt-1">{t('contact.tagline')}</p>
     </div>
 
-    <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('contact.intro')}</p>
+    <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('contact.intro')}</p>
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('contact.email')}</p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed" set:html={t('contact.emailText', { email: '<a href="mailto:hello@runfps.com" class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">hello@runfps.com</a>' })}></p>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]" set:html={t('contact.emailText', { email: '<a href="mailto:hello@runfps.com" class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">hello@runfps.com</a>' })}></p>
     </div>
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('contact.reportBug')}</p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('contact.bugText')}</p>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('contact.bugText')}</p>
     </div>
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('contact.suggestFeature')}</p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('contact.featureText')}</p>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('contact.featureText')}</p>
     </div>
 
     <div>
@@ -40,7 +40,7 @@ const { t } = useTranslations(locale);
           Send me feedback
         </a>
       </p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">
         I check messages every 2-3 business days. Expect a delayed response.
       </p>
     </div>

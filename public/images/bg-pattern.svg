@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="140" viewBox="0 0 200 140">
   <defs>
     <style>
-      .icon{fill:none;stroke:#0a0a0a;stroke-linecap:round;stroke-linejoin:round;opacity:0.06;}
-      .icon-fill{fill:#0a0a0a;opacity:0.06;}
+      .icon{fill:none;stroke:#1B1310;stroke-linecap:round;stroke-linejoin:round;opacity:0.07;}
+      .icon-fill{fill:#1B1310;opacity:0.07;}
     </style>
   </defs>
   <g transform="rotate(2 100 70)">

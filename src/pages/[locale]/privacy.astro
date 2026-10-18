@@ -13,33 +13,33 @@ const { t } = useTranslations(locale);
 <Layout title={t('privacy.title')} description={t('privacy.description')}>
   <div class="max-w-2xl mx-auto space-y-6">
     <div>
-      <h1 class="font-display text-2xl font-semibold text-ink dark:text-dark-ink tracking-tight">{t('privacy.heading')}</h1>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray mt-1">{t('privacy.lastUpdated')}</p>
+      <h1 class="font-display display-xl text-ink dark:text-dark-ink">{t('privacy.heading')}</h1>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray mt-1">{t('privacy.lastUpdated')}</p>
     </div>
 
-    <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('privacy.intro')}</p>
+    <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('privacy.intro')}</p>
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('privacy.thirdParty')}</p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('privacy.thirdPartyText')}</p>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('privacy.thirdPartyText')}</p>
     </div>
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('privacy.local')}</p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('privacy.localText')}</p>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('privacy.localText')}</p>
     </div>
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('privacy.noTracking')}</p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('privacy.noTrackingText')}</p>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('privacy.noTrackingText')}</p>
     </div>
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('privacy.noAccounts')}</p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('privacy.noAccountsText')}</p>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('privacy.noAccountsText')}</p>
     </div>
 
-    <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed" set:html={t('privacy.questions', { email: '<a href="mailto:hello@runfps.com" class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">hello@runfps.com</a>' })}></p>
+    <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]" set:html={t('privacy.questions', { email: '<a href="mailto:hello@runfps.com" class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">hello@runfps.com</a>' })}></p>
   </div>
 </Layout>
 

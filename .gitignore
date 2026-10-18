@@ -16,6 +16,9 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
+# superpowers scratch workspace (plan ledgers, briefs, gate scripts)
+.superpowers/
+
 # environment variables
 .env
 .env.production

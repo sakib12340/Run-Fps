@@ -20,7 +20,7 @@ const features = [
 ];
 ---
 
-<section class="py-8 sm:py-14">
+<section class="py-12 sm:py-16 lg:py-24">
   <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
     {features.map(feature => (
       <a href={p(feature.href)} class="card group no-underline block">
@@ -30,7 +30,7 @@ const features = [
           </div>
           <div class="min-w-0">
             <h3 class="font-display font-medium text-base text-ink dark:text-dark-ink group-hover:text-ember dark:group-hover:text-dark-ink transition-colors duration-120">{t(feature.titleKey)}</h3>
-            <p class="mt-1 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t(feature.descKey)}</p>
+            <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t(feature.descKey)}</p>
           </div>
         </div>
       </a>

@@ -107,7 +107,7 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
   <div class="card">
     <div class="flex items-center justify-between mb-4">
       <div>
-        <h1 class="font-display text-2xl font-semibold text-ink dark:text-dark-ink tracking-tight">{gpu.name}</h1>
+        <h1 class="font-display display-xl text-ink dark:text-dark-ink">{gpu.name}</h1>
         <p class="text-sm text-mid-gray dark:text-dark-mid-gray">{gpu.brand} &middot; {gpu.generation} &middot; {gpu.launchYear}</p>
       </div>
       <span class={`badge text-xs badge-brand-${gpu.brand === 'nvidia' ? 'nvidia' : gpu.brand === 'amd' ? 'amd' : 'intel'}`}>{gpu.brand}</span>
@@ -175,11 +175,11 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
     <div class="space-y-4">
       <div>
         <h3 class="text-sm font-medium text-ink dark:text-dark-ink">How good is the {gpu.name} for gaming?</h3>
-        <p class="mt-1 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">The {gpu.name} scores {gpu.score}/100 with {gpu.vram}GB VRAM. Check the FPS table above across {topGames.length} games at 1080p High.</p>
+        <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">The {gpu.name} scores {gpu.score}/100 with {gpu.vram}GB VRAM. Check the FPS table above across {topGames.length} games at 1080p High.</p>
       </div>
       <div>
         <h3 class="text-sm font-medium text-ink dark:text-dark-ink">How many FPS does the {gpu.name} get?</h3>
-        <p class="mt-1 text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">FPS depends on the game and CPU pairing. The table above shows estimated FPS in {topGames.length} games using a high-end CPU at 1080p High.</p>
+        <p class="mt-1 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">FPS depends on the game and CPU pairing. The table above shows estimated FPS in {topGames.length} games using a high-end CPU at 1080p High.</p>
       </div>
     </div>
   </div>

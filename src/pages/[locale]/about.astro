@@ -13,15 +13,15 @@ const { t } = useTranslations(locale);
 <Layout title={t('about.title')} description={t('about.description')}>
   <div class="max-w-2xl mx-auto space-y-6">
     <div>
-      <h1 class="font-display text-2xl font-semibold text-ink dark:text-dark-ink tracking-tight">{t('about.heading')}</h1>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray mt-1">{t('about.tagline')}</p>
+      <h1 class="font-display display-xl text-ink dark:text-dark-ink">{t('about.heading')}</h1>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray mt-1">{t('about.tagline')}</p>
     </div>
 
-    <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('about.intro')}</p>
+    <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('about.intro')}</p>
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('about.whatWeOffer')}</p>
-      <ul class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed space-y-1 list-disc list-inside">
+      <ul class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed space-y-1 list-disc list-inside">
         <li><a href={`/${locale}/calculator`} class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">FPS Calculator</a> &mdash; {locale === 'de' ? 'Schätze FPS für jede GPU, CPU und Spielkombination' : locale === 'fr' ? 'Estimez les FPS pour toute combinaison GPU, CPU et jeu' : locale === 'es' ? 'Estima FPS para cualquier combinación de GPU, CPU y juego' : 'Estimate FPS for any GPU, CPU, and game combination'}</li>
         <li><a href={`/${locale}/compare`} class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">{locale === 'de' ? 'Hardware-Vergleich' : locale === 'fr' ? 'Comparaison matérielle' : locale === 'es' ? 'Comparación de hardware' : 'Hardware Comparison'}</a> &mdash; {locale === 'de' ? 'Vergleiche GPUs und CPUs nebeneinander' : locale === 'fr' ? 'Comparez GPUs et CPUs côte à côte' : locale === 'es' ? 'Compara GPUs y CPUs lado a lado' : 'Compare GPUs and CPUs side by side'}</li>
         <li><a href={`/${locale}/optimizer`} class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">{locale === 'de' ? 'Optimierer' : locale === 'fr' ? 'Optimiseur' : locale === 'es' ? 'Optimizador' : 'Settings Optimizer'}</a> &mdash; {locale === 'de' ? 'Finde die besten Einstellungen, um deine Ziel-FPS zu erreichen' : locale === 'fr' ? 'Trouvez les meilleurs réglages pour atteindre votre FPS cible' : locale === 'es' ? 'Encuentra la mejor configuración para alcanzar tu FPS objetivo' : 'Find the best settings to reach your target FPS'}</li>
@@ -33,17 +33,17 @@ const { t } = useTranslations(locale);
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('about.privacyFirst')}</p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed" set:html={t('about.privacyText', { privacy: `<a href="/${locale}/privacy" class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">${t('about.privacyLink')}</a>` })}></p>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]" set:html={t('about.privacyText', { privacy: `<a href="/${locale}/privacy" class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">${t('about.privacyLink')}</a>` })}></p>
     </div>
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('about.builtForGamers')}</p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('about.builtForGamersText')}</p>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('about.builtForGamersText')}</p>
     </div>
 
     <div class="rounded-lg border border-hairline dark:border-dark-hairline bg-surface-alt/50 dark:bg-dark-surface-alt/50 p-4">
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('about.regularUpdates')}</p>
-      <p class="text-sm text-mid-gray dark:text-dark-mid-gray leading-relaxed">{t('about.regularUpdatesText')}</p>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('about.regularUpdatesText')}</p>
     </div>
   </div>
 </Layout>
