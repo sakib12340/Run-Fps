@@ -20,7 +20,7 @@ const p = (path: string) => `/${currentLocale}${path}`;
     </a>
 
     <!-- Desktop nav -->
-    <div class="hidden sm:flex items-center gap-0.5 sm:gap-1">
+    <div class="hidden lg:flex items-center gap-1">
       <a href={p('/calculator')} class="px-3 min-h-12 inline-flex items-center text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.calculator')}</a>
       <a href={p('/optimizer')} class="px-3 min-h-12 inline-flex items-center text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.optimizer')}</a>
       <a href={p('/bottleneck')} class="px-3 min-h-12 inline-flex items-center text-sm font-body font-medium text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink rounded-pill transition-colors duration-120 no-underline whitespace-nowrap">{t('nav.bottleneck')}</a>
@@ -33,7 +33,7 @@ const p = (path: string) => `/${currentLocale}${path}`;
     </div>
 
     <!-- Mobile: lang + dark toggle + hamburger -->
-    <div class="flex sm:hidden items-center gap-1">
+    <div class="flex lg:hidden items-center gap-1">
       <LanguageSwitcher currentLocale={currentLocale} />
       <DarkModeToggle currentLocale={currentLocale} />
       <button id="menu-btn" class="w-12 h-12 flex items-center justify-center rounded-pill text-mid-gray hover:text-ink dark:text-dark-mid-gray dark:hover:text-dark-ink hover:bg-hairline/50 dark:hover:bg-dark-hairline/50 transition-all duration-120 cursor-pointer" aria-label={t('nav.openMenu')} aria-expanded="false" aria-controls="mobile-menu">
@@ -45,7 +45,7 @@ const p = (path: string) => `/${currentLocale}${path}`;
 </header>
 
 <!-- Mobile menu panel -->
-<div id="mobile-menu" class="fixed inset-0 z-50 sm:hidden hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+<div id="mobile-menu" class="fixed inset-0 z-50 lg:hidden hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
   <div id="menu-overlay" class="absolute inset-0 bg-ink/50 dark:bg-dark-canvas/80 transition-opacity duration-200 opacity-0 pointer-events-none"></div>
   <div id="menu-panel" class="absolute top-0 left-0 w-full bg-paper dark:bg-dark-paper shadow-lg transition-transform duration-200 -translate-y-full">
     <div class="max-w-[1280px] mx-auto px-4 py-4 max-h-[100dvh] overflow-y-auto">
@@ -156,7 +156,7 @@ const p = (path: string) => `/${currentLocale}${path}`;
     });
 
     window.addEventListener('resize', function() {
-      if (window.innerWidth >= 640 && btn.getAttribute('aria-expanded') === 'true') close();
+      if (window.innerWidth >= 1024 && btn.getAttribute('aria-expanded') === 'true') close();
     });
 
 

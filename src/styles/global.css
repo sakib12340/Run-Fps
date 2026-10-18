@@ -254,6 +254,10 @@ body { scrollbar-gutter: stable; }
     background: var(--color-canvas);
     color: var(--color-ink);
     -webkit-font-smoothing: antialiased;
+    /* Long unbreakable tokens (a 48-character URL in the privacy prose) panned
+       the page 43px sideways at 320px. `break-word` only splits a word that
+       cannot fit, so text that fits today is untouched. */
+    overflow-wrap: break-word;
   }
 
   .dark body {
@@ -305,7 +309,10 @@ body { scrollbar-gutter: stable; }
   font-family: var(--font-mono);
   font-size: 13px;
   font-weight: 600;
-  white-space: nowrap;
+  /* Was `nowrap`, which made a pill wider than its box overflow the card and pan
+     the page sideways (measured: a 135px genre badge in a 98px game-card cell at
+     320px). Text now wraps inside the pill only when it cannot fit on one line. */
+  white-space: normal;
 }
 
 /* -- Genre badges - one hue per genre, colour as data ----------------------
@@ -743,7 +750,9 @@ body { scrollbar-gutter: stable; }
   position: absolute;
   top: -60px;
   left: -40px;
-  width: 400px;
+  /* Clamped: at 400px fixed, this decorative glow reached x=376 in a 320px
+     viewport and panned the whole page sideways. It must never exceed its hero. */
+  width: min(400px, 100%);
   height: 400px;
   border-radius: 50%;
   background: radial-gradient(circle, rgba(231,0,11,0.04) 0%, transparent 70%);
@@ -757,7 +766,7 @@ body { scrollbar-gutter: stable; }
 
 @media (min-width: 640px) {
   .hero-accent::before {
-    width: 500px;
+    width: min(500px, 100%);
     height: 500px;
     top: -80px;
     left: -60px;
