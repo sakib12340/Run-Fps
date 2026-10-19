@@ -1,4 +1,4 @@
-// RunFps FPS Engine v1.0 - ES Module
+// RunFps FPS Engine v1.1 - ES Module
 'use strict';
 
 function getPerformanceCurve(game) {
@@ -27,8 +27,8 @@ export function calculateFPS(config, game, gpu, cpu) {
   const storageFactor = storage === 'nvme' ? 1.0 : storage === 'ssd' ? 0.97 : 0.92;
   const resScales = { '720p': 1.25, '800p': 1.18, '1080p': 1.0, '1440p': 0.72, '4K': 0.45 };
   const resScale = resScales[resolution] || 1.0;
-  const presetScales = { 'low': 1.4, 'medium': 1.15, 'high': 0.9, 'ultra': 0.7 };
-  const presetScale = presetScales[preset] || 0.9;
+  const presetScales = { 'low': 1.4, 'medium': 1.15, 'high': 1.0, 'ultra': 0.7 };
+  const presetScale = presetScales[preset] || 1.0;
   const rtPenalty = rtEnabled ? 0.8 : 1.0;
   const upscaleBoosts = {
     'none': 1.0, 'dlss_quality': 1.15, 'dlss_balanced': 1.22, 'dlss_performance': 1.30,
@@ -43,7 +43,7 @@ export function calculateFPS(config, game, gpu, cpu) {
 
   let fps = baseFps * cpuFactor * ramFactor * storageFactor * resScale * presetScale * rtPenalty * upscaleBoost * resScaleFactor * vramPenalty * osFactor;
 
-  const optStability = { 'light': 0.85, 'medium': 0.80, 'heavy': 0.72, 'very_heavy': 0.65 };
+  const optStability = { 'light': 0.85, 'medium': 0.80, 'heavy': 0.72, 'very-heavy': 0.65 };
   const stability = optStability[game.optimizationTier] || 0.75;
   const minFps = Math.round(fps);
   if (frameCap > 0 && minFps > frameCap) fps = frameCap;

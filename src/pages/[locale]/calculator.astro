@@ -551,8 +551,8 @@ function showResults(result, gpu, cpu, game, config) {
     { label: i18n.high, value: 'high' },
     { label: i18n.ultra, value: 'ultra' }
   ];
-  const presetMuls = { low: 1.4, medium: 1.15, high: 0.9, ultra: 0.7 };
-  const currentPresetMul = presetMuls[config.preset] || 0.9;
+  const presetMuls = { low: 1.4, medium: 1.15, high: 1.0, ultra: 0.7 };
+  const currentPresetMul = presetMuls[config.preset] || 1.0;
   for (const p of presets) {
     const fps = Math.round(result.avgFps * presetMuls[p.value] / currentPresetMul);
     const maxFps = presets.reduce((max, pr) => Math.max(max, Math.round(result.avgFps * presetMuls[pr.value] / currentPresetMul)), 0);

@@ -407,7 +407,7 @@ export const profileTranslations = {
       ]
     }
   },
-  "grand-theft-auto-v": {
+  "gta-v": {
     de: {
       title: "Optimierte Einstellungen",
       target: "60-144 FPS",

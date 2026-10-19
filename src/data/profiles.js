@@ -129,7 +129,7 @@ export const profiles = {
       { text: "Set max FPS via GPU driver (not in-game) for smoother frame pacing", impact: "Stability" }
     ]
   },
-  "grand-theft-auto-v": {
+  "gta-v": {
     title: "Optimized Settings",
     target: "60-144 FPS",
     focus: "Great visuals without wasting performance",

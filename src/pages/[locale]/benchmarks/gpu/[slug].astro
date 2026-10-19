@@ -81,7 +81,7 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
   const curve = game.performanceCurve;
   const base = interpolate(gpuItem.score, curve);
   const cpuFactor = 1.0 - (game.cpuWeight * (1.0 - cpu.score / 100));
-  return Math.round(base * cpuFactor * 0.9);
+  return Math.round(base * cpuFactor * 1.0);
 }
 ---
 

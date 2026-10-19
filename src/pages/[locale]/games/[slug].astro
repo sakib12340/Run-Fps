@@ -2,6 +2,7 @@
 import Layout from '../../../layouts/Layout.astro';
 import { useTranslations, locales } from '../../../i18n/utils.js';
 import gamesData from '../../../data/games.json';
+import { gpus } from '../../../data/gpus.json';
 import { gameBlurbs } from '../../../data/game-blurbs.js';
 import { genreLabels, genreClassOf } from '../../../data/genres.js';
 import { getProfile } from '../../../data/profiles.js';
@@ -85,12 +86,19 @@ const breadcrumbSchema = {
   ]
 };
 
+// Tier scores come from gpus.json so the labels and the displayed numbers can never drift apart.
+const tierGpuScore = (name: string) => {
+  const gpu = (gpus as Array<{ name: string; score: number }>).find((g) => g.name === name);
+  if (!gpu) throw new Error(`Tier GPU "${name}" is missing from gpus.json`);
+  return gpu.score;
+};
+
 const tiers = [
-  { name: t('games.detail.budget'), score: 65, gpu: "RTX 3060", cpu: "Ryzen 5 5600X" },
-  { name: t('games.detail.mid'), score: 72, gpu: "RTX 4060", cpu: "Ryzen 5 7600X" },
-  { name: t('games.detail.high'), score: 82, gpu: "RTX 4070 Super", cpu: "Ryzen 7 7800X3D" },
-  { name: t('games.detail.enthusiast'), score: 92, gpu: "RTX 4080 Super", cpu: "Ryzen 9 7950X3D" },
-  { name: t('games.detail.ultra'), score: 100, gpu: "RTX 5090", cpu: "Core Ultra 9 285K" },
+  { name: t('games.detail.budget'), score: tierGpuScore("RTX 3060"), gpu: "RTX 3060", cpu: "Ryzen 5 5600X" },
+  { name: t('games.detail.mid'), score: tierGpuScore("RTX 4060"), gpu: "RTX 4060", cpu: "Ryzen 5 7600X" },
+  { name: t('games.detail.high'), score: tierGpuScore("RTX 4070 Super"), gpu: "RTX 4070 Super", cpu: "Ryzen 7 7800X3D" },
+  { name: t('games.detail.enthusiast'), score: tierGpuScore("RTX 4080 Super"), gpu: "RTX 4080 Super", cpu: "Ryzen 9 7950X3D" },
+  { name: t('games.detail.ultra'), score: tierGpuScore("RTX 5090"), gpu: "RTX 5090", cpu: "Core Ultra 9 285K" },
 ];
 
 function getFpsAtScore(curve: { gpuScore: number; fps: number }[], score: number) {

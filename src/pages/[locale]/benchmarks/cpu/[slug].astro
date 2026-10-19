@@ -37,7 +37,7 @@ function interpolate(point: number, curve: any[]) {
 function ssrFps(game: any, gpuItem: any, cpuItem: any) {
   const base = interpolate(gpuItem.score, game.performanceCurve);
   const cpuFactor = 1.0 - (game.cpuWeight * (1.0 - cpuItem.score / 100));
-  return Math.round(base * cpuFactor * 0.9);
+  return Math.round(base * cpuFactor * 1.0);
 }
 
 const breadcrumbSchema = {
