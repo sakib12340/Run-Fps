@@ -1,9 +1,12 @@
 /*
   # Known tradeoff: 'unsafe-inline' is required because most scripts use is:inline or script
   # tags (no server-side nonce generation available on static Cloudflare Pages).
+  # Cloudflare also injects an inline script at the edge for JavaScript Detections, which a
+  # hash-only policy would block.
   # Migrating to nonce-gated inline scripts would require Cloudflare Pages Functions
   # for per-request nonce generation — considered but deferred; acceptable for a static site.
-  Content-Security-Policy: default-src 'self'; font-src 'self' data:; img-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://adservice.google.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://static.cloudflareinsights.com https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.doubleclick.net https://adservice.google.com https://fundingchoicesmessages.google.com; frame-src https://*.doubleclick.net https://*.googlesyndication.com https://fundingchoicesmessages.google.com
+  # Only load origins actually used are allowed: gtag.js and the Cloudflare Web Analytics beacon.
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; font-src 'self' data:; img-src 'self' https:; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com https://static.cloudflareinsights.com https://cloudflareinsights.com; frame-src 'self'; worker-src 'self'; manifest-src 'self'
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff
