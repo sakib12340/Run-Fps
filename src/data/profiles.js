@@ -294,6 +294,35 @@ export const profiles = {
       { text: "Mouse Acceleration: Off in Windows settings for consistent aim", impact: "Input" },
       { text: "In-game graphics slider: Performance or Medium for base", impact: "+10-20%" }
     ]
+  },
+  "aion-2": {
+    title: "Optimized MMO Settings",
+    target: "60-120+ FPS",
+    focus: "Stable frame rates in cities, raids and mass PvP",
+    tips: [
+      { text: "Effect Quality: Low (particles are the biggest frame sink in group content)", impact: "+6%" },
+      { text: "Volumetric Light Scattering: Off (barely visible, consistently expensive)", impact: "+5-7%" },
+      { text: "Ambient Occlusion: NCAO instead of the highest option", impact: "+10%" },
+      { text: "Water Reflection Method: Performance", impact: "+3-5%" },
+      { text: "View Distance: Normal (each step up costs about 4%)", impact: "+4-8%" },
+      { text: "Mass Combat Quality: Normal or Low for raids and world bosses", impact: "+5-10%" },
+      { text: "Texture Quality: High is safe on 8GB VRAM, Very High needs 12GB+", impact: "-2%" },
+      { text: "Upscaler: DLSS or FSR Quality, drop to Balanced in crowded zones", impact: "+15-30%" }
+    ]
+  },
+  "gears-of-war-e-day": {
+    title: "Optimized Campaign Settings",
+    target: "60+ FPS",
+    focus: "Sensible visuals without the Ludicrous tax",
+    tips: [
+      { text: "Preset: drop from Ludicrous to Ultra — roughly double the performance for almost no visible difference", impact: "+74-97%" },
+      { text: "Preset: Ultra to High", impact: "+22%" },
+      { text: "Preset: High to Medium (still looks strong on UE5)", impact: "+11-13%" },
+      { text: "Shadows: High — ray-traced shadows are among the costliest settings", impact: "+5-7%" },
+      { text: "Textures: Ultra is safe at 8GB VRAM — VRAM is not a bottleneck here", impact: "Stability" },
+      { text: "DLSS 4.5 / FSR 4 Quality at 1080p, Balanced at 1440p", impact: "+20-40%" },
+      { text: "Arc GPUs: expect a large regression until a driver fix lands", impact: "Stability" }
+    ]
   }
 };
 

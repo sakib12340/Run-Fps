@@ -261,6 +261,71 @@
       }
     },
     {
+      "id": "aion-2",
+      "title": "AION 2",
+      "genre": "mmo",
+      "optimizationTier": "medium",
+      "cpuWeight": 0.55,
+      "ramRequirement": 16,
+      "vramRequirement": 8,
+      "releaseYear": 2026,
+      "developer": "NCSoft",
+      "steamDeck": false,
+      "dlss": true,
+      "fsr": true,
+      "performanceCurve": [
+        {
+          "gpuScore": 10,
+          "fps": 12
+        },
+        {
+          "gpuScore": 25,
+          "fps": 30
+        },
+        {
+          "gpuScore": 50,
+          "fps": 50
+        },
+        {
+          "gpuScore": 75,
+          "fps": 85
+        },
+        {
+          "gpuScore": 100,
+          "fps": 130
+        }
+      ],
+      "settingsImpact": {
+        "shadows": {
+          "ultra_to_high": 4,
+          "high_to_medium": 6,
+          "medium_to_low": 9
+        },
+        "anti_aliasing": {
+          "ultra_to_high": 2,
+          "high_to_medium": 3,
+          "medium_to_low": 5
+        },
+        "texture_quality": {
+          "ultra_to_high": 1,
+          "high_to_medium": 2,
+          "medium_to_low": 4
+        },
+        "volumetric_clouds": {
+          "ultra_to_high": 5,
+          "high_to_medium": 8,
+          "medium_to_low": 12
+        },
+        "ray_tracing": {
+          "on_to_off": 0
+        },
+        "dlss": {
+          "off_to_quality": 20,
+          "off_to_performance": 40
+        }
+      }
+    },
+    {
       "id": "alan-wake-2",
       "title": "Alan Wake 2",
       "genre": "horror",
@@ -8642,6 +8707,71 @@
         "dlss": {
           "off_to_quality": 0,
           "off_to_performance": 0
+        }
+      }
+    },
+    {
+      "id": "gears-of-war-e-day",
+      "title": "Gears of War: E-Day",
+      "genre": "action",
+      "optimizationTier": "heavy",
+      "cpuWeight": 0.45,
+      "ramRequirement": 16,
+      "vramRequirement": 8,
+      "releaseYear": 2026,
+      "developer": "The Coalition",
+      "steamDeck": false,
+      "dlss": true,
+      "fsr": true,
+      "performanceCurve": [
+        {
+          "gpuScore": 10,
+          "fps": 6
+        },
+        {
+          "gpuScore": 25,
+          "fps": 14
+        },
+        {
+          "gpuScore": 50,
+          "fps": 36
+        },
+        {
+          "gpuScore": 75,
+          "fps": 80
+        },
+        {
+          "gpuScore": 100,
+          "fps": 150
+        }
+      ],
+      "settingsImpact": {
+        "shadows": {
+          "ultra_to_high": 5,
+          "high_to_medium": 7,
+          "medium_to_low": 10
+        },
+        "anti_aliasing": {
+          "ultra_to_high": 3,
+          "high_to_medium": 4,
+          "medium_to_low": 6
+        },
+        "texture_quality": {
+          "ultra_to_high": 1,
+          "high_to_medium": 2,
+          "medium_to_low": 3
+        },
+        "volumetric_clouds": {
+          "ultra_to_high": 5,
+          "high_to_medium": 8,
+          "medium_to_low": 12
+        },
+        "ray_tracing": {
+          "on_to_off": 0
+        },
+        "dlss": {
+          "off_to_quality": 25,
+          "off_to_performance": 50
         }
       }
     },
@@ -17677,6 +17807,71 @@
         "dlss": {
           "off_to_quality": 10,
           "off_to_performance": 20
+        }
+      }
+    },
+    {
+      "id": "star-wars-galactic-racer",
+      "title": "Star Wars: Galactic Racer",
+      "genre": "racing",
+      "optimizationTier": "medium",
+      "cpuWeight": 0.4,
+      "ramRequirement": 12,
+      "vramRequirement": 6,
+      "releaseYear": 2026,
+      "developer": "Fuse Games",
+      "steamDeck": false,
+      "dlss": true,
+      "fsr": true,
+      "performanceCurve": [
+        {
+          "gpuScore": 10,
+          "fps": 12
+        },
+        {
+          "gpuScore": 25,
+          "fps": 30
+        },
+        {
+          "gpuScore": 50,
+          "fps": 52
+        },
+        {
+          "gpuScore": 75,
+          "fps": 74
+        },
+        {
+          "gpuScore": 100,
+          "fps": 140
+        }
+      ],
+      "settingsImpact": {
+        "shadows": {
+          "ultra_to_high": 4,
+          "high_to_medium": 6,
+          "medium_to_low": 10
+        },
+        "anti_aliasing": {
+          "ultra_to_high": 2,
+          "high_to_medium": 3,
+          "medium_to_low": 5
+        },
+        "texture_quality": {
+          "ultra_to_high": 1,
+          "high_to_medium": 2,
+          "medium_to_low": 3
+        },
+        "volumetric_clouds": {
+          "ultra_to_high": 5,
+          "high_to_medium": 8,
+          "medium_to_low": 12
+        },
+        "ray_tracing": {
+          "on_to_off": 25
+        },
+        "dlss": {
+          "off_to_quality": 25,
+          "off_to_performance": 50
         }
       }
     },
