@@ -321,7 +321,7 @@ export const profiles = {
       { text: "Shadows: High — ray-traced shadows are among the costliest settings", impact: "+5-7%" },
       { text: "Textures: Ultra is safe at 8GB VRAM — VRAM is not a bottleneck here", impact: "Stability" },
       { text: "DLSS 4.5 / FSR 4 Quality at 1080p, Balanced at 1440p", impact: "+20-40%" },
-      { text: "Arc GPUs: expect a large regression until a driver fix lands", impact: "Stability" }
+      { text: "Arc GPUs: driver support is new and Intel's own release notes list the game as a known issue", impact: "Stability" }
     ]
   }
 };
