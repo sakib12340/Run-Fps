@@ -1,4 +1,4 @@
-const CACHE_NAME = 'runfps-v10';
+const CACHE_NAME = 'runfps-v11';
 
 const PRECACHE_URLS = [
   '/en/',

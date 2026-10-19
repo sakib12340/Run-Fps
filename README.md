@@ -34,7 +34,8 @@ src/
 public/
   engine.js     FPS calculation engine (ES module)
   sw.js         Service worker (offline cache)
-  favicon/      Site icons
+  favicon.ico   Browser favicon (16/32/48) + SVG favicon
+  favicon*.png  PNG favicons, Apple touch icon, PWA manifest icons
   fonts/        Self-hosted webfonts
 ```
 
