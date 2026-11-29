@@ -40,9 +40,6 @@ const ui = {
 
 <Layout title={t('compare.title')} description={t('compare.description')}>
 
-<script type="application/json" id="compare-gpus" set:html={JSON.stringify(sortedGpus)}></script>
-<script type="application/json" id="compare-cpus" set:html={JSON.stringify(sortedCpus)}></script>
-<script type="application/json" id="compare-games" set:html={JSON.stringify(topGames)}></script>
 <script type="application/json" id="compare-refs" set:html={JSON.stringify({ refCpu, refGpu })}></script>
 <script type="application/json" id="compare-i18n" set:html={JSON.stringify(ui)}></script>
 
@@ -134,13 +131,14 @@ const ui = {
 </div>
 
 <script type="module">
+  import { clientGames, clientGpus, clientCpus } from '../../../lib/client-data.js';
   import { calculateFPS } from '../../../lib/engine.js';
   import { esc } from '../../../lib/dom.js';
 const i18n = JSON.parse(document.getElementById('compare-i18n').textContent);
 
-const gpus = JSON.parse(document.getElementById('compare-gpus').textContent);
-const cpus = JSON.parse(document.getElementById('compare-cpus').textContent);
-const topGames = JSON.parse(document.getElementById('compare-games').textContent);
+const gpus = clientGpus;
+const cpus = clientCpus;
+const topGames = clientGames;
 const refs = JSON.parse(document.getElementById('compare-refs').textContent);
 
 const $ = id => document.getElementById(id);

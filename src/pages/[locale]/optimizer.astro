@@ -129,12 +129,10 @@ const ui = {
   </div>
 </div>
 
-<script type="application/json" id="opt-gpus-data" set:html={JSON.stringify(gpusData.gpus)}></script>
-<script type="application/json" id="opt-cpus-data" set:html={JSON.stringify(cpusData.cpus)}></script>
-<script type="application/json" id="opt-games-data" set:html={JSON.stringify(gamesData.games)}></script>
 <script type="application/json" id="opt-i18n" set:html={JSON.stringify(ui)}></script>
 
 <script type="module">
+  import { clientGames, clientGpus, clientCpus } from '../../lib/client-data.js';
   import { calculateFPS } from '../../lib/engine.js';
   import { esc } from '../../lib/dom.js';
 function fuzzyMatch(text, query) {
@@ -184,9 +182,9 @@ const $ = (id) => document.getElementById(id);
 let gpus = [], cpus = [], games = [];
 
 async function loadData() {
-  gpus = JSON.parse(document.getElementById('opt-gpus-data').textContent);
-  cpus = JSON.parse(document.getElementById('opt-cpus-data').textContent);
-  games = JSON.parse(document.getElementById('opt-games-data').textContent);
+  gpus = clientGpus;
+  cpus = clientCpus;
+  games = clientGames;
 }
 
 (async () => {
