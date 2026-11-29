@@ -20,7 +20,7 @@
     "similarity": "node scripts/similarity.mjs"
   },
   "dependencies": {
-    "@iconify-json/lucide": "^1.2.123",
+    "@iconify-json/lucide": "^1.2.160",
     "@tailwindcss/vite": "^4.3.2",
     "astro": "^7.0.7",
     "astro-icon": "^1.1.5",
