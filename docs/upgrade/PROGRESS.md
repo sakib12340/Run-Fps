@@ -26,6 +26,16 @@ Gate results:
 - `git status --short` empty -> PASS after final commit
 - Lighthouse -> NOT MEASURED (manual step in BASELINE.md)
 
+## 2026-11-29 — Phase 2: technical SEO and crawlability — DONE
+
+Steps 2.1-2.10 complete. Commits: `fd2a36a` (2.1), `841ad5e` (2.2), `13be5e1` (2.3), `62cadac` (2.4), `133e4c9` (2.5), `291d345` (2.6), `b23de8d` (2.7), `243ad83` (2.9), `b48dfce` (2.10). Step 2.8 deferred: no sharp, see HUMAN-TODO.md.
+
+Gate: audit `[a] structure: 0 pages have non-slash-terminated internal page links`; 4 distinct sitemap lastmod dates; JSON-LD `Organization=2752` (one per page), `FAQPage=5` (FAQ page only), no SearchAction; duplicate-title errors 30 -> 0; inbound detail links min 4 / median 4; build 0 errors, check 0 errors.
+
+Ruling: step 2.2 asked the noindex root chooser to canonical to `/en/`, but that collided with the real English home canonical and made the sitemap report `loc is noindex`. The chooser now self-canonicals to `https://runfps.com/`; cost: the canonical points at a noindex URL, which is legal but means the root URL carries no ranking signal (it is a 301 to /en/ anyway).
+
+Ruling: step 2.8's og:image fallback keeps the existing 512x512 manifest icon rather than removing og:image entirely; cost: social previews are square, not 1200x630, until the human generates the PNG.
+
 ## 2026-11-29 — Phase 1: zero-backend and security hardening
 
 Steps 1.1-1.4, 1.6 done; 1.5 kept old CSP (browser verification impossible here — see HUMAN-TODO.md).

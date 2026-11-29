@@ -16,7 +16,7 @@ Manual verification, on a machine with Chrome:
 
 ## Phase 2.8 — social preview image (NOT VERIFIED here)
 
-`npm ls sharp` is empty, so no PNG was generated and `og:image` was left unset. Generate a 1200x630 `public/og/default.png` with a wordmark and tagline using a local image tool, then add `og:image`, `og:image:width=1200`, `og:image:height=630`, `og:image:alt` and `twitter:card=summary_large_image` to `src/layouts/Layout.astro`.
+`npm ls sharp` is empty, so no 1200x630 PNG was generated and the existing 512x512 manifest icon remains as `og:image`. Generate a 1200x630 `public/og/default.png` with a wordmark and tagline using a local image tool, then update `og:image`, `og:image:width=1200`, `og:image:height=630`, `og:image:alt` and `twitter:card=summary_large_image` in `src/layouts/Layout.astro`.
 
 ## Phase 5.1 — font subsetting (NOT VERIFIED here)
 
