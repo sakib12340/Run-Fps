@@ -1,6 +1,6 @@
 # RunFps upgrade ledger
 
-NEXT: Phase 8 step 8.1 (final QA). Phases 0-7 are DONE and committed on `upgrade/all`; a fresh session should re-read this ledger and the PHASE-8 section before continuing.
+NEXT: none — all phases DONE. The human reviews `docs/upgrade/FINAL_REPORT.md`, merges `upgrade/all` to main, and does not ask the agent to push.
 
 Branch: `upgrade/phase-0` (created from `main` at `e5c986c`). One phase per session; report and stop at the end of each.
 
@@ -27,6 +27,12 @@ Gate results:
 - `docs/upgrade/BASELINE.md` and `PROGRESS.md` exist -> PASS
 - `git status --short` empty -> PASS after final commit
 - Lighthouse -> NOT MEASURED (manual step in BASELINE.md)
+
+## 2026-11-29 — Phase 8: final QA, release, monitoring — DONE
+
+Final QA: `npm ci` clean; build 2903 pages in 13.27s; check 0 errors; npm test 10/10; `audit:strict` exit 0 with `STRICT: PASS`.
+Lighthouse (Chromium, mobile median of 3 + desktop 1): all six URLs mobile 99-100 performance, 100 accessibility / best practices / SEO; desktop all 100; CLS 0; LCP 1.9-2.0 s. 375px overflow check: all six pages scrollWidth 360, no overflow.
+Files: `.github/workflows/audit.yml` (weekly + manual, build + audit:strict + test, opens an issue on failure), `docs/upgrade/FINAL_REPORT.md`. No push — human merges.
 
 ## 2026-11-29 — Phase 7: content system and quality-gated pages — DONE
 
