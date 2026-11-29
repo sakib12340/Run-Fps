@@ -26,6 +26,17 @@ Gate results:
 - `git status --short` empty -> PASS after final commit
 - Lighthouse -> NOT MEASURED (manual step in BASELINE.md)
 
+## 2026-11-29 — Phase 1: zero-backend and security hardening
+
+Steps 1.1-1.4, 1.6 done; 1.5 kept old CSP (browser verification impossible here — see HUMAN-TODO.md).
+Commits: `6e939dc` (1.1), `b246469` (1.2), `921dd6a` (1.3), `4d57ab8` (1.4).
+
+Gate results (so far): `grep -rn 'googletagmanager\|gtag\|google-analytics' src public` -> empty; `npm run audit` -> `[g] hosts: runfps.com`; `npm run audit:strict` -> `innerHTML escape lint: PASS` then `STRICT: FAIL` on pre-existing Phase 0 issues; build 0 errors, check 0 errors.
+
+1.6: actions kept at version tags (`gh` is not installed, so full SHAs could not be looked up); `.github/dependabot.yml` added; `security.txt` Expires set to 2027-06-01 with a README renewal reminder.
+
+CSP decision: installed Astro 7.4.0 supports `security.csp` hash mode (`node_modules/astro/dist/core/config/schemas/base.js:267`), but with no Chrome the required 8-URL console check cannot be run. Per step 1.5d the old CSP stays; manual steps are in `docs/upgrade/HUMAN-TODO.md`.
+
 Open questions (no HI input was needed for Phase 0):
 - HI-1..HI-12: not used in Phase 0. Phase 1+ must use the HI DEFAULTS from the master prompt and log each use in `docs/upgrade/OPEN-QUESTIONS.md`.
-- Human to supply real Lighthouse scores (Phase 9 gate) and confirm the HI defaults.
+- Human to supply real Lighthouse scores (Phase 8 gate) and confirm the HI defaults.
