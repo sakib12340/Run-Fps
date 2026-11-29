@@ -115,7 +115,7 @@ const ui = {
 <script type="module">
   const ui = JSON.parse(document.getElementById('gpu-i18n').textContent);
   const cards = [...document.querySelectorAll('#gpu-grid a[data-brand]')];
-  const sections = [...document.querySelectorAll('#gpu-grid section[data-brand-section]')];
+  const sections = [...document.querySelectorAll('#gpu-grid section[data-brand-section], #gpu-grid [data-tier-section]')];
   const countEl = document.getElementById('gpu-result-count');
   let brand = 'all', tier = 'all', query = '', sort = 'score-desc';
 

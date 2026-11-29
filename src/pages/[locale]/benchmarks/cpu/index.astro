@@ -108,7 +108,7 @@ const ui = {
 <script type="module">
   const ui = JSON.parse(document.getElementById('cpu-i18n').textContent);
   const cards = [...document.querySelectorAll('#cpu-grid a[data-brand]')];
-  const sections = [...document.querySelectorAll('#cpu-grid section[data-brand-section]')];
+  const sections = [...document.querySelectorAll('#cpu-grid section[data-brand-section], #cpu-grid [data-tier-section]')];
   const countEl = document.getElementById('cpu-result-count');
   let brand = 'all', tier = 'all', query = '', sort = 'score-desc';
 
