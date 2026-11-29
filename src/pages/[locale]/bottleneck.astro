@@ -131,6 +131,7 @@ const ui = {
 <script type="application/json" id="bn-i18n" set:html={JSON.stringify(ui)}></script>
 
 <script type="module">
+  import { esc } from '../../lib/dom.js';
 function fuzzyMatch(text, query) {
   text = text.toLowerCase();
   query = query.toLowerCase().trim();
@@ -153,7 +154,7 @@ function setupFilteredSelect(inputId, selectId, items, labelKey) {
 
     select.innerHTML = items.reduce((acc, item, index) => {
       if (fuzzyMatch(item[labelKey], query)) {
-        return acc + `<option value="${index}">${item[labelKey]}</option>`;
+        return acc + `<option value="${esc(index)}">${esc(item[labelKey])}</option>`;
       }
       return acc;
     }, '')
@@ -204,7 +205,7 @@ async function loadData() {
 function populateSelect(selectId, items, labelKey, placeholder) {
   const sel = $(selectId);
   if (!sel) return;
-  sel.innerHTML = `<option value="">${placeholder}</option>` + items.map((item, i) => `<option value="${i}">${item[labelKey]}</option>`).join('');
+  sel.innerHTML = `<option value="">${esc(placeholder)}</option>` + items.map((item, i) => `<option value="${esc(i)}">${esc(item[labelKey])}</option>`).join('');
 }
 
 function getSelectedValue(selectId, items) {

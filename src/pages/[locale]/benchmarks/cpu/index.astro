@@ -95,7 +95,8 @@ const ui = {
 
 <script type="application/json" id="cpus-data" set:html={JSON.stringify(sorted)}></script>
 <script type="application/json" id="cpu-i18n" set:html={JSON.stringify(ui)}></script>
-<script is:inline>
+<script type="module">
+  import { esc } from '../../../../lib/dom.js';
 const ui = JSON.parse(document.getElementById('cpu-i18n').textContent);
 const cpus = JSON.parse(document.getElementById('cpus-data').textContent);
 const cpuGrid = document.getElementById('cpu-grid');
@@ -133,29 +134,29 @@ function render() {
 
   const show = filtered.slice(0, visibleCount);
   cpuGrid.innerHTML = show.map(c => {
-    const brandBadge = `badge text-xs badge-brand-${c.brand === 'intel' ? 'intel' : 'amd'}`;
+    const brandBadge = `badge text-xs badge-brand-${esc(c.brand === 'intel' ? 'intel' : 'amd')}`;
     const barColor = c.score >= 80 ? 'bg-emerald-500' : c.score >= 60 ? 'bg-amber-500' : c.score >= 40 ? 'bg-orange-500' : 'bg-red-500';
-    return `<a href="${window.location.pathname.replace(/\/benchmarks\/cpu\/?$/, '/benchmarks/cpu')}/${c.id}" class="card flex flex-col gap-3 no-underline group">
+    return `<a href="${esc(window.location.pathname.replace(/\/benchmarks\/cpu\/?$/, '/benchmarks/cpu'))}/${esc(c.id)}" class="card flex flex-col gap-3 no-underline group">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="font-display text-base font-medium text-ink dark:text-dark-ink">${c.name}</h2>
-          <span class="text-xs text-mid-gray dark:text-dark-mid-gray">${c.brand} &middot; ${c.generation}</span>
+          <h2 class="font-display text-base font-medium text-ink dark:text-dark-ink">${esc(c.name)}</h2>
+          <span class="text-xs text-mid-gray dark:text-dark-mid-gray">${esc(c.brand)} &middot; ${esc(c.generation)}</span>
         </div>
-        <span class="${brandBadge}">${c.brand}</span>
+        <span class="${esc(brandBadge)}">${esc(c.brand)}</span>
       </div>
       <div>
         <div class="flex justify-between text-xs font-mono mb-1">
-          <span class="text-mid-gray dark:text-dark-mid-gray">${c.score}</span>
-          <span class="text-ink dark:text-dark-ink font-semibold">${c.score}/100</span>
+          <span class="text-mid-gray dark:text-dark-mid-gray">${esc(c.score)}</span>
+          <span class="text-ink dark:text-dark-ink font-semibold">${esc(c.score)}/100</span>
         </div>
         <div class="h-2 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-          <div class="h-full rounded-full ${barColor}" style="width:${c.score}%"></div>
+          <div class="h-full rounded-full ${esc(barColor)}" style="width:${esc(c.score)}%"></div>
         </div>
       </div>
       <div class="flex items-center gap-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
-        <span>${c.cores}C / ${c.threads}T</span>
-        <span>${c.tdp}W</span>
-        <span>${c.launchYear}</span>
+        <span>${esc(c.cores)}C / ${esc(c.threads)}T</span>
+        <span>${esc(c.tdp)}W</span>
+        <span>${esc(c.launchYear)}</span>
       </div>
     </a>`;
   }).join('');

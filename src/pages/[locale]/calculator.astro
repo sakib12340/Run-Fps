@@ -281,6 +281,7 @@ const ui = {
 <script type="application/json" id="calc-i18n" set:html={JSON.stringify(ui)}></script>
 
 <script type="module">
+  import { esc } from '../../lib/dom.js';
 function fuzzyMatch(text, query) {
   text = text.toLowerCase();
   query = query.toLowerCase().trim();
@@ -303,7 +304,7 @@ function setupFilteredSelect(inputId, selectId, items, labelKey) {
 
     select.innerHTML = items.reduce((acc, item, index) => {
       if (fuzzyMatch(item[labelKey], query)) {
-        return acc + `<option value="${index}">${item[labelKey]}</option>`;
+        return acc + `<option value="${esc(index)}">${esc(item[labelKey])}</option>`;
       }
       return acc;
     }, '')
@@ -365,9 +366,9 @@ async function loadData() {
 function populateSelect(selectId, items, labelKey, placeholder) {
   const sel = $(selectId);
   if (!sel) return;
-  sel.innerHTML = `<option value="">${placeholder}</option>` +
+  sel.innerHTML = `<option value="">${esc(placeholder)}</option>` +
     items.map((item, i) =>
-    `<option value="${i}">${item[labelKey]}</option>`
+    `<option value="${esc(i)}">${esc(item[labelKey])}</option>`
   ).join('');
 }
 
@@ -560,11 +561,11 @@ function showResults(result, gpu, cpu, game, config) {
     presetBreakdown.innerHTML += `
       <div>
         <div class="flex justify-between text-xs font-mono mb-0.5">
-          <span class="text-mid-gray dark:text-dark-mid-gray">${p.label}</span>
-          <span class="text-ink dark:text-dark-ink font-medium">${fps} ${i18n.fps}</span>
+          <span class="text-mid-gray dark:text-dark-mid-gray">${esc(p.label)}</span>
+          <span class="text-ink dark:text-dark-ink font-medium">${esc(fps)} ${esc(i18n.fps)}</span>
         </div>
         <div class="h-1.5 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-          <div class="h-full bg-ink dark:bg-dark-primary rounded-full transition-all duration-500" style="width:${barWidth}%"></div>
+          <div class="h-full bg-ink dark:bg-dark-primary rounded-full transition-all duration-500" style="width:${esc(barWidth)}%"></div>
         </div>
       </div>`;
   }
@@ -585,13 +586,13 @@ function showResults(result, gpu, cpu, game, config) {
     const barWidth = (r.scale / 1.25) * 100;
     const isSelected = r.label.toLowerCase() === config.resolution.toLowerCase();
     resBreakdown.innerHTML += `
-      <div class="${isSelected ? 'opacity-100' : 'opacity-60'}">
+      <div class="${esc(isSelected ? 'opacity-100' : 'opacity-60')}">
         <div class="flex justify-between text-xs font-mono mb-0.5">
-          <span class="text-mid-gray dark:text-dark-mid-gray">${r.label}</span>
-          <span class="text-ink dark:text-dark-ink font-medium">${fps} ${i18n.fps}</span>
+          <span class="text-mid-gray dark:text-dark-mid-gray">${esc(r.label)}</span>
+          <span class="text-ink dark:text-dark-ink font-medium">${esc(fps)} ${esc(i18n.fps)}</span>
         </div>
         <div class="h-1.5 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-          <div class="h-full bg-mid-gray dark:bg-dark-mid-gray rounded-full transition-all duration-500" style="width:${barWidth}%"></div>
+          <div class="h-full bg-mid-gray dark:bg-dark-mid-gray rounded-full transition-all duration-500" style="width:${esc(barWidth)}%"></div>
         </div>
       </div>`;
   }
@@ -605,31 +606,31 @@ function showResults(result, gpu, cpu, game, config) {
     const gainPct = Math.round((upgResult.avgFps / result.avgFps - 1) * 100);
     const gainFps = Math.round(upgResult.avgFps - result.avgFps);
     const sub = isCpu
-      ? `${upg.generation} &middot; ${upg.cores}C/${upg.threads}T`
-      : `${upg.generation} &middot; ${upg.vram}GB VRAM`;
+      ? `${esc(upg.generation)} &middot; ${esc(upg.cores)}C/${esc(upg.threads)}T`
+      : `${esc(upg.generation)} &middot; ${esc(upg.vram)}GB VRAM`;
     return `<div>
       <div class="flex justify-between text-xs font-mono mb-0.5">
-        <span class="text-ink dark:text-dark-ink">${upg.name}</span>
-        <span class="text-mid-gray dark:text-dark-mid-gray">+${gainPct}% <span class="font-medium text-ink dark:text-dark-ink">${gainFps} ${i18n.fps}</span></span>
+        <span class="text-ink dark:text-dark-ink">${esc(upg.name)}</span>
+        <span class="text-mid-gray dark:text-dark-mid-gray">+${esc(gainPct)}% <span class="font-medium text-ink dark:text-dark-ink">${esc(gainFps)} ${esc(i18n.fps)}</span></span>
       </div>
-      <div class="text-[11px] text-mid-gray dark:text-dark-mid-gray font-mono mb-1">${sub}</div>
+      <div class="text-[11px] text-mid-gray dark:text-dark-mid-gray font-mono mb-1">${esc(sub)}</div>
       <div class="h-1.5 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-        <div class="h-full bg-ink-soft dark:bg-dark-ink-soft rounded-full transition-all duration-500" style="width:${barWidth}%"></div>
+        <div class="h-full bg-ink-soft dark:bg-dark-ink-soft rounded-full transition-all duration-500" style="width:${esc(barWidth)}%"></div>
       </div>
     </div>`;
   };
 
   const renderUpgradeSection = (label, items, isCpu) => {
     if (items.length === 0) {
-      return `<h3 class="text-xs font-semibold uppercase tracking-wide text-mid-gray dark:text-dark-mid-gray mb-2">${label}</h3>
-        <p class="text-xs text-mid-gray dark:text-dark-mid-gray">${isCpu ? i18n.topTierCpu : i18n.topTierGpu}</p>`;
+      return `<h3 class="text-xs font-semibold uppercase tracking-wide text-mid-gray dark:text-dark-mid-gray mb-2">${esc(label)}</h3>
+        <p class="text-xs text-mid-gray dark:text-dark-mid-gray">${esc(isCpu ? i18n.topTierCpu : i18n.topTierGpu)}</p>`;
     }
     const gains = items.map(u => {
       const r = window.RunFpsEngine.calculateFPS(config, game, isCpu ? gpu : u, isCpu ? u : cpu);
       return Math.round(r.avgFps - result.avgFps);
     });
     const maxGain = Math.max(...gains, 1);
-    return `<h3 class="text-xs font-semibold uppercase tracking-wide text-mid-gray dark:text-dark-mid-gray mb-2">${label}</h3>` +
+    return `<h3 class="text-xs font-semibold uppercase tracking-wide text-mid-gray dark:text-dark-mid-gray mb-2">${esc(label)}</h3>` +
       items.map((u, i) => renderUpgradeRow(u, isCpu, (gains[i] / maxGain) * 100)).join('');
   };
 
@@ -649,7 +650,7 @@ function showResults(result, gpu, cpu, game, config) {
   if (tipList.length === 0) {
     tipList.push(i18n.noTips);
   }
-  tipList.forEach(t => { tips.innerHTML += `<p>${t}</p>`; });
+  tipList.forEach(t => { tips.innerHTML += `<p>${esc(t)}</p>`; });
 }
 
 function animateCounter(el, target, duration) {
@@ -725,13 +726,13 @@ $('res-slider')?.addEventListener('input', function() {
       const barWidth = ((resScales[r2] || 1.0) / 1.25) * 100;
       const isSelected = r2 === res;
       resBreakdown.innerHTML += `
-        <div class="${isSelected ? 'opacity-100' : 'opacity-60'}">
+        <div class="${esc(isSelected ? 'opacity-100' : 'opacity-60')}">
           <div class="flex justify-between text-xs font-mono mb-0.5">
-            <span class="text-mid-gray dark:text-dark-mid-gray">${r2}</span>
-            <span class="text-ink dark:text-dark-ink font-medium">${fps} ${i18n.fps}</span>
+            <span class="text-mid-gray dark:text-dark-mid-gray">${esc(r2)}</span>
+            <span class="text-ink dark:text-dark-ink font-medium">${esc(fps)} ${esc(i18n.fps)}</span>
           </div>
           <div class="h-1.5 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-            <div class="h-full bg-mid-gray dark:bg-dark-mid-gray rounded-full transition-all duration-500" style="width:${barWidth}%"></div>
+            <div class="h-full bg-mid-gray dark:bg-dark-mid-gray rounded-full transition-all duration-500" style="width:${esc(barWidth)}%"></div>
           </div>
         </div>`;
     }

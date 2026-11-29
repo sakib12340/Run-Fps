@@ -97,7 +97,8 @@ const ui = {
 
 <script type="application/json" id="gpus-data" set:html={JSON.stringify(sorted)}></script>
 <script type="application/json" id="gpu-i18n" set:html={JSON.stringify(ui)}></script>
-<script is:inline>
+<script type="module">
+  import { esc } from '../../../../lib/dom.js';
 const ui = JSON.parse(document.getElementById('gpu-i18n').textContent);
 const gpus = JSON.parse(document.getElementById('gpus-data').textContent);
 const gpuGrid = document.getElementById('gpu-grid');
@@ -135,7 +136,7 @@ function render() {
 
   const show = filtered.slice(0, visibleCount);
   gpuGrid.innerHTML = show.map(g => {
-    const brandBadge = `badge text-xs badge-brand-${g.brand === 'nvidia' ? 'nvidia' : g.brand === 'amd' ? 'amd' : 'intel'}`;
+    const brandBadge = `badge text-xs badge-brand-${esc(g.brand === 'nvidia' ? 'nvidia' : g.brand === 'amd' ? 'amd' : 'intel')}`;
     const barColor = g.score >= 80 ? 'bg-emerald-500' : g.score >= 60 ? 'bg-amber-500' : g.score >= 40 ? 'bg-orange-500' : 'bg-red-500';
     const bestForLabel = (score) => {
       if (score >= 85) return ui.bestFor.replace('{res}', '4K');
@@ -146,25 +147,25 @@ function render() {
     return `<div class="card flex flex-col gap-3">
       <div class="flex items-center justify-between">
         <div>
-          <h2 class="font-display text-base font-medium text-ink dark:text-dark-ink">${g.name}</h2>
-          <span class="text-xs text-mid-gray dark:text-dark-mid-gray">${g.brand} &middot; ${g.generation}</span>
+          <h2 class="font-display text-base font-medium text-ink dark:text-dark-ink">${esc(g.name)}</h2>
+          <span class="text-xs text-mid-gray dark:text-dark-mid-gray">${esc(g.brand)} &middot; ${esc(g.generation)}</span>
         </div>
-        <span class="${brandBadge}">${g.brand}</span>
+        <span class="${esc(brandBadge)}">${esc(g.brand)}</span>
       </div>
       <div>
         <div class="flex justify-between text-xs font-mono mb-1">
-          <span class="text-mid-gray dark:text-dark-mid-gray">${g.score}</span>
-          <span class="text-ink dark:text-dark-ink font-semibold">${g.score}/100</span>
+          <span class="text-mid-gray dark:text-dark-mid-gray">${esc(g.score)}</span>
+          <span class="text-ink dark:text-dark-ink font-semibold">${esc(g.score)}/100</span>
         </div>
         <div class="h-2 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-          <div class="h-full rounded-full ${barColor}" style="width:${g.score}%"></div>
+          <div class="h-full rounded-full ${esc(barColor)}" style="width:${esc(g.score)}%"></div>
         </div>
       </div>
-      <div class="text-xs font-medium text-ember dark:text-ember">${bestForLabel(g.score)}</div>
+      <div class="text-xs font-medium text-ember dark:text-ember">${esc(bestForLabel(g.score))}</div>
       <div class="flex items-center gap-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
-        <span>${g.vram}GB VRAM</span>
-        <span>${g.tdp}W</span>
-        <span>${g.launchYear}</span>
+        <span>${esc(g.vram)}GB VRAM</span>
+        <span>${esc(g.tdp)}W</span>
+        <span>${esc(g.launchYear)}</span>
       </div>
     </div>`;
   }).join('');

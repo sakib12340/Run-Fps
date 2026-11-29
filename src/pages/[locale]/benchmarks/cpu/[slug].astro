@@ -174,23 +174,24 @@ const faqSchema = {
   </div>
 </div>
 
-<script>
+<script type="module">
+  import { esc } from '../../../../lib/dom.js';
 (async function() {
-  const cpu = JSON.parse(document.getElementById('cpu-data')!.textContent ?? '');
-  const gpus: any[] = JSON.parse(document.getElementById('gpus-data')!.textContent ?? '');
-  const games: any[] = JSON.parse(document.getElementById('games-data')!.textContent ?? '');
+  const cpu = JSON.parse(document.getElementById('cpu-data')?.textContent ?? '');
+  const gpus = JSON.parse(document.getElementById('gpus-data')?.textContent ?? '');
+  const games = JSON.parse(document.getElementById('games-data')?.textContent ?? '');
   const engine = window.RunFpsEngine;
   if (!engine) return;
   const config = { ramCapacity: 16, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual', storage: 'nvme', resolution: '1080p', preset: 'high', rtEnabled: false, upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144, vramLimit: 0, os: 'windows' };
-  const body = document.getElementById('fps-body')!;
+  const body = document.getElementById('fps-body');
   body.innerHTML = games.map(game => {
     const f = gpus.map(g => {
       const result = engine.calculateFPS(config, game, g, cpu);
       return result.avgFps;
     });
     return `<tr class="border-b border-hairline dark:border-dark-hairline">
-      <td class="py-2 pr-4 text-ink dark:text-dark-ink font-medium">${game.title}</td>
-      ${f.map(v => `<td class="text-right px-2 py-2 font-mono text-ink dark:text-dark-ink">${v}</td>`).join('')}
+      <td class="py-2 pr-4 text-ink dark:text-dark-ink font-medium">${esc(game.title)}</td>
+      ${f.map(v => `<td class="text-right px-2 py-2 font-mono text-ink dark:text-dark-ink">${esc(v)}</td>`).join('')}
     </tr>`;
   }).join('');
 })();

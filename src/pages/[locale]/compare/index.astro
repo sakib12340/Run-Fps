@@ -135,6 +135,7 @@ const ui = {
 </div>
 
 <script type="module">
+  import { esc } from '../../../lib/dom.js';
 const i18n = JSON.parse(document.getElementById('compare-i18n').textContent);
 
 const gpus = JSON.parse(document.getElementById('compare-gpus').textContent);
@@ -182,7 +183,7 @@ document.querySelectorAll('.trigger-btn').forEach(btn => {
     const title = isGpu ? (activeSlot === 'gpu-1' ? 'GPU 1' : 'GPU 2') : (activeSlot === 'cpu-1' ? 'CPU 1' : 'CPU 2');
     $('selector-panel-title').textContent = title;
     const list = $('selector-list');
-    list.innerHTML = items.map((item, i) => `<button data-index="${i}" class="selector-item w-full text-left px-3 py-2 text-sm rounded-lg text-ink dark:text-dark-ink hover:bg-hairline/50 dark:hover:bg-dark-hairline/50 cursor-pointer border-0 bg-transparent transition-colors duration-120">${item.name}</button>`).join('');
+    list.innerHTML = items.map((item, i) => `<button data-index="${esc(i)}" class="selector-item w-full text-left px-3 py-2 text-sm rounded-lg text-ink dark:text-dark-ink hover:bg-hairline/50 dark:hover:bg-dark-hairline/50 cursor-pointer border-0 bg-transparent transition-colors duration-120">${esc(item.name)}</button>`).join('');
     $('selector-search').value = '';
     $('selector-search').focus();
     $('selector-panel').classList.remove('hidden');
@@ -243,33 +244,33 @@ function updateResults() {
   const isGpu = activeTab === 'gpu';
   const specsHtml = isGpu ? `
     <div class="grid grid-cols-3 gap-4">
-      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${i18n.performance}</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item1.score}/100</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item2.score}/100</div>
-      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${i18n.score}</div>
-      <div class="h-2 rounded-full bg-canvas dark:bg-dark-canvas overflow-hidden"><div class="h-full rounded-full ${item1.score >= 80 ? 'bg-emerald-500' : item1.score >= 60 ? 'bg-amber-500' : 'bg-red-500'}" style="width:${item1.score}%"></div></div>
-      <div class="h-2 rounded-full bg-canvas dark:bg-dark-canvas overflow-hidden"><div class="h-full rounded-full ${item2.score >= 80 ? 'bg-emerald-500' : item2.score >= 60 ? 'bg-amber-500' : 'bg-red-500'}" style="width:${item2.score}%"></div></div>
-      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${i18n.vram}</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item1.vram} GB</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item2.vram} GB</div>
+      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${esc(i18n.performance)}</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item1.score)}/100</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item2.score)}/100</div>
+      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${esc(i18n.score)}</div>
+      <div class="h-2 rounded-full bg-canvas dark:bg-dark-canvas overflow-hidden"><div class="h-full rounded-full ${esc(item1.score >= 80 ? 'bg-emerald-500' : item1.score >= 60 ? 'bg-amber-500' : 'bg-red-500')}" style="width:${esc(item1.score)}%"></div></div>
+      <div class="h-2 rounded-full bg-canvas dark:bg-dark-canvas overflow-hidden"><div class="h-full rounded-full ${esc(item2.score >= 80 ? 'bg-emerald-500' : item2.score >= 60 ? 'bg-amber-500' : 'bg-red-500')}" style="width:${esc(item2.score)}%"></div></div>
+      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${esc(i18n.vram)}</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item1.vram)} GB</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item2.vram)} GB</div>
       <div class="text-mid-gray dark:text-dark-mid-gray font-mono">TDP</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item1.tdp}W</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item2.tdp}W</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item1.tdp)}W</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item2.tdp)}W</div>
     </div>
   ` : `
     <div class="grid grid-cols-3 gap-4">
-      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${i18n.performance}</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item1.score}/100</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item2.score}/100</div>
-      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${i18n.score}</div>
-      <div class="h-2 rounded-full bg-canvas dark:bg-dark-canvas overflow-hidden"><div class="h-full rounded-full ${item1.score >= 80 ? 'bg-emerald-500' : item1.score >= 60 ? 'bg-amber-500' : 'bg-red-500'}" style="width:${item1.score}%"></div></div>
-      <div class="h-2 rounded-full bg-canvas dark:bg-dark-canvas overflow-hidden"><div class="h-full rounded-full ${item2.score >= 80 ? 'bg-emerald-500' : item2.score >= 60 ? 'bg-amber-500' : 'bg-red-500'}" style="width:${item2.score}%"></div></div>
-      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${i18n.cores}</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item1.cores}</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item2.cores}</div>
-      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${i18n.threads}</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item1.threads}</div>
-      <div class="text-right font-mono text-ink dark:text-dark-ink">${item2.threads}</div>
+      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${esc(i18n.performance)}</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item1.score)}/100</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item2.score)}/100</div>
+      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${esc(i18n.score)}</div>
+      <div class="h-2 rounded-full bg-canvas dark:bg-dark-canvas overflow-hidden"><div class="h-full rounded-full ${esc(item1.score >= 80 ? 'bg-emerald-500' : item1.score >= 60 ? 'bg-amber-500' : 'bg-red-500')}" style="width:${esc(item1.score)}%"></div></div>
+      <div class="h-2 rounded-full bg-canvas dark:bg-dark-canvas overflow-hidden"><div class="h-full rounded-full ${esc(item2.score >= 80 ? 'bg-emerald-500' : item2.score >= 60 ? 'bg-amber-500' : 'bg-red-500')}" style="width:${esc(item2.score)}%"></div></div>
+      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${esc(i18n.cores)}</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item1.cores)}</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item2.cores)}</div>
+      <div class="text-mid-gray dark:text-dark-mid-gray font-mono">${esc(i18n.threads)}</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item1.threads)}</div>
+      <div class="text-right font-mono text-ink dark:text-dark-ink">${esc(item2.threads)}</div>
     </div>
   `;
   $('specs-table').innerHTML = specsHtml;
@@ -284,10 +285,10 @@ function updateResults() {
     const diff = res1.avgFps - res2.avgFps;
     const diffClass = diff > 0 ? 'text-emerald-600 dark:text-emerald-400' : diff < 0 ? 'text-red-600 dark:text-red-400' : '';
     return `<tr class="border-b border-hairline dark:border-dark-hairline">
-      <td class="py-2 pr-4 text-ink dark:text-dark-ink font-medium">${game.title}</td>
-      <td class="text-right px-2 py-2 font-mono text-ink dark:text-dark-ink">${res1.avgFps}</td>
-      <td class="text-right px-2 py-2 font-mono text-ink dark:text-dark-ink">${res2.avgFps}</td>
-      <td class="text-right pl-2 py-2 font-mono ${diffClass}">${diff > 0 ? '+' : ''}${diff}</td>
+      <td class="py-2 pr-4 text-ink dark:text-dark-ink font-medium">${esc(game.title)}</td>
+      <td class="text-right px-2 py-2 font-mono text-ink dark:text-dark-ink">${esc(res1.avgFps)}</td>
+      <td class="text-right px-2 py-2 font-mono text-ink dark:text-dark-ink">${esc(res2.avgFps)}</td>
+      <td class="text-right pl-2 py-2 font-mono ${esc(diffClass)}">${esc(diff > 0 ? '+' : '')}${esc(diff)}</td>
     </tr>`;
   }).join('');
 }
