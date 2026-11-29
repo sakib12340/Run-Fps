@@ -18,18 +18,18 @@ const pathWithoutLocale = Astro.url.pathname.replace(/^\/[^\/]+/, '') || '/';
       <div>
         <h2 class="font-display font-semibold text-sm text-ink dark:text-dark-ink mb-3 tracking-tight">{t('footer.tools')}</h2>
         <ul class="space-y-0">
-          <li><a href={p('/calculator')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.fpsCalculator')}</a></li>
-          <li><a href={p('/compare')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.compare')}</a></li>
-          <li><a href={p('/optimizer')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.settingsOptimizer')}</a></li>
-          <li><a href={p('/bottleneck')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.bottleneckCalculator')}</a></li>
+          <li><a href={p('/calculator/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.fpsCalculator')}</a></li>
+          <li><a href={p('/compare/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.compare')}</a></li>
+          <li><a href={p('/optimizer/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.settingsOptimizer')}</a></li>
+          <li><a href={p('/bottleneck/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.bottleneckCalculator')}</a></li>
         </ul>
       </div>
       <div>
         <h2 class="font-display font-semibold text-sm text-ink dark:text-dark-ink mb-3 tracking-tight">{t('footer.benchmarks')}</h2>
         <ul class="space-y-0">
-          <li><a href={p('/benchmarks/gpu')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.gpuBenchmarks')}</a></li>
-          <li><a href={p('/benchmarks/cpu')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.cpuBenchmarks')}</a></li>
-          <li><a href={p('/games')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.gamesLibrary')}</a></li>
+          <li><a href={p('/benchmarks/gpu/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.gpuBenchmarks')}</a></li>
+          <li><a href={p('/benchmarks/cpu/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.cpuBenchmarks')}</a></li>
+          <li><a href={p('/games/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.gamesLibrary')}</a></li>
         </ul>
       </div>
 
@@ -49,13 +49,13 @@ const pathWithoutLocale = Astro.url.pathname.replace(/^\/[^\/]+/, '') || '/';
       <div>
         <h2 class="font-display font-semibold text-sm text-ink dark:text-dark-ink mb-3 tracking-tight">{t('footer.company')}</h2>
         <ul class="space-y-0">
-          <li><a href={p('/faq')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.faq')}</a></li>
-          <li><a href={p('/blog')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('nav.blog')}</a></li>
-          <li><a href={p('/about')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.about')}</a></li>
-          <li><a href={p('/methodology')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('methodology.heading')}</a></li>
-          <li><a href={p('/privacy')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.privacyPolicy')}</a></li>
-          <li><a href={p('/terms')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.termsOfService')}</a></li>
-          <li><a href={p('/contact')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.contactUs')}</a></li>
+          <li><a href={p('/faq/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.faq')}</a></li>
+          <li><a href={p('/blog/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('nav.blog')}</a></li>
+          <li><a href={p('/about/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.about')}</a></li>
+          <li><a href={p('/methodology/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('methodology.heading')}</a></li>
+          <li><a href={p('/privacy/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.privacyPolicy')}</a></li>
+          <li><a href={p('/terms/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.termsOfService')}</a></li>
+          <li><a href={p('/contact/')} class="flex items-center min-h-12 py-2 text-sm text-mid-gray dark:text-dark-mid-gray hover:text-ink dark:hover:text-dark-ink no-underline transition-colors duration-120">{t('footer.contactUs')}</a></li>
         </ul>
       </div>
     </div>
@@ -64,7 +64,7 @@ const pathWithoutLocale = Astro.url.pathname.replace(/^\/[^\/]+/, '') || '/';
         {t('footer.disclaimer', { year: new Date().getFullYear() })}
       </p>
       <p class="text-xs font-mono text-mid-gray dark:text-dark-mid-gray">
-        Updated monthly <span aria-hidden="true">·</span> August 2026 refresh <span aria-hidden="true">·</span> <a href={p('/methodology')} class="underline underline-offset-2 hover:text-ink dark:hover:text-dark-ink">How we calculate</a>
+        Updated monthly <span aria-hidden="true">·</span> August 2026 refresh <span aria-hidden="true">·</span> <a href={p('/methodology/')} class="underline underline-offset-2 hover:text-ink dark:hover:text-dark-ink">How we calculate</a>
       </p>
     </div>
   </div>

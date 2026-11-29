@@ -52,13 +52,13 @@ const p = (path: string) => `/${locale}${path}`;
   <section class="py-12 sm:py-16 lg:py-24">
     <div class="flex items-center justify-between mb-4">
       <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink">{t('home.popularGames')}</h2>
-      <a href={p('/games')} class="text-sm text-mid-gray dark:text-dark-mid-gray font-mono hover:text-ink dark:hover:text-dark-ink transition-colors duration-120 no-underline">{t('home.viewAll', { count: gameCount })} &rarr;</a>
+      <a href={p('/games/')} class="text-sm text-mid-gray dark:text-dark-mid-gray font-mono hover:text-ink dark:hover:text-dark-ink transition-colors duration-120 no-underline">{t('home.viewAll', { count: gameCount })} &rarr;</a>
     </div>
     <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
       {popularGames.map(game => {
         const fps = Math.round(catmullRomInterpolate(midGpuScore, game.performanceCurve));
         return (
-          <a href={p('/games/' + game.id)} class="card no-underline block" aria-label={`${game.title} — estimated ${fps} FPS on ${t('home.midRange')}`}>
+          <a href={p('/games/' + game.id + '/')} class="card no-underline block" aria-label={`${game.title} — estimated ${fps} FPS on ${t('home.midRange')}`}>
             <div class="text-center">
               <div class="font-display font-medium text-sm text-ink dark:text-dark-ink truncate" aria-hidden="true">{game.title}</div>
               <div class="mt-1" aria-hidden="true">
