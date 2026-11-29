@@ -2,6 +2,7 @@
 import { catmullRomInterpolate, calculateFPS } from '../../../../lib/engine.js';
 import Layout from '../../../../layouts/Layout.astro';
 import { useTranslations, locales } from '../../../../i18n/utils.js';
+import meta from '../../../../data/meta.json';
 import { cpus } from '../../../../data/cpus.json';
 import { gpus } from '../../../../data/gpus.json';
 import { games } from '../../../../data/games.json';
@@ -65,6 +66,8 @@ const breadcrumbSchema = {
       </div>
       <span class={`badge text-xs badge-brand-${cpu.brand === 'intel' ? 'intel' : 'amd'}`}>{cpu.brand}</span>
     </div>
+
+    <p class="mt-2 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">{t('footer.dataDate', { date: meta.dataUpdated })}</p>
 
     <div class="mb-4">
       <div class="flex justify-between text-sm font-mono mb-1">

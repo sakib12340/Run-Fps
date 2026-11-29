@@ -1,6 +1,7 @@
 ---
 import { catmullRomInterpolate, calculateFPS } from '../../../../lib/engine.js';
 import Layout from '../../../../layouts/Layout.astro';
+import meta from '../../../../data/meta.json';
 import { useTranslations, locales } from '../../../../i18n/utils.js';
 import { gpus } from '../../../../data/gpus.json';
 import { cpus } from '../../../../data/cpus.json';
@@ -19,8 +20,13 @@ export async function getStaticPaths() {
 const { locale } = Astro.params;
 const { gpu } = Astro.props;
 const { t } = useTranslations(locale);
+const rankedGpus = [...gpus].sort((a, b) => b.score - a.score);
+const gpuPosition = rankedGpus.findIndex(item => item.id === gpu.id);
+const similarGpus = [gpuPosition - 2, gpuPosition - 1, gpuPosition + 1, gpuPosition + 2].filter(index => index >= 0 && index < rankedGpus.length).map(index => rankedGpus[index]);
+const betterGpus = [1, 2, 3, 4].map(offset => rankedGpus[gpuPosition + offset]).filter(Boolean);
 const topCpus = [...cpus].sort((a, b) => b.score - a.score).slice(0, 4);
 const topGames = games.slice(0, 8);
+const gamesAt60 = topGames.filter(game => catmullRomInterpolate(gpu.score, game.performanceCurve) >= 60).slice(0, 4);
 const refCpu = cpus.find(c => c.id === 'ryzen-7-7800x3d') ?? topCpus[0];
 
 const breadcrumbSchema = {
@@ -68,6 +74,7 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
       </div>
       <span class={`badge text-xs badge-brand-${gpu.brand === 'nvidia' ? 'nvidia' : gpu.brand === 'amd' ? 'amd' : 'intel'}`}>{gpu.brand}</span>
     </div>
+  <p class="mt-2 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">{t('footer.dataDate', { date: meta.dataUpdated })}</p>
     <div id="on-your-pc" class="mt-2 min-h-6 text-xs text-mid-gray dark:text-dark-mid-gray font-mono" aria-live="polite">{t('misc.profileMissing')}</div>
     <script type="application/json" id="onpc-i18n" set:html={JSON.stringify({ onYourPc: t('misc.onYourPc', { fps: '{fps}' }), profileMissing: t('misc.profileMissing') })}></script>
 
@@ -192,6 +199,21 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
       <a href={item.href} class="card no-underline px-4 py-3 min-h-12 text-sm font-medium text-ink dark:text-dark-ink hover:text-ember transition-colors duration-120">{item.title}</a>
     ))}
   </div>
+</section>
+
+<section class="mt-8">
+  <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-3">Similar GPUs</h2>
+  <div class="flex flex-wrap gap-2">{similarGpus.map(item => <a href={`/${locale}/benchmarks/gpu/${item.id}/`} class="card no-underline px-4 py-3 min-h-12 text-sm">{item.name}</a>)}</div>
+</section>
+
+<section class="mt-8">
+  <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-3">Better upgrades</h2>
+  <div class="flex flex-wrap gap-2">{betterGpus.map(item => <a href={`/${locale}/benchmarks/gpu/${item.id}/`} class="card no-underline px-4 py-3 min-h-12 text-sm">{item.name}</a>)}</div>
+</section>
+
+<section class="mt-8">
+  <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-3">Games this GPU runs at 60+ FPS (modeled)</h2>
+  <div class="flex flex-wrap gap-2">{gamesAt60.map(game => <a href={`/${locale}/games/${game.id}/`} class="card no-underline px-4 py-3 min-h-12 text-sm">{game.title}</a>)}</div>
 </section>
 
 </Layout>
