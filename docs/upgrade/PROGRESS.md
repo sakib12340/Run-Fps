@@ -1,6 +1,9 @@
 # RunFps upgrade ledger
 
-NEXT: none — all phases DONE. The human reviews `docs/upgrade/FINAL_REPORT.md`, merges `upgrade/all` to main, and does not ask the agent to push.
+## 2026-11-30 — final review fixes
+Fresh code review found two important issues, both fixed and verified: `scripts/golden.mjs` imported the deleted `public/engine.js` (now uses `src/lib/engine.js`, golden output byte-identical); GPU/CPU detail SSR tables duplicated a partial FPS formula and disagreed with the client table (now one `calculateFPS` + shared `DEFAULT_CONFIG`, 32/32 cells verified). Minor fixes: shared `fuzzyMatch` and benchmark filter logic, dead-code removal, article OG type, readable answer link labels, root dark-mode init, blog-date drift test. Final QA: build 2903 pages, check 0 errors/60 hints, tests 11/11, `audit:strict` PASS, similarity PASS, Lighthouse unchanged at 99-100 mobile / 100 desktop, 375px no overflow. User asked to push to main.
+
+NEXT: none — all phases DONE. The human asked the agent to push `upgrade/all` to `main` on 2026-11-30.
 
 Branch: `upgrade/phase-0` (created from `main` at `e5c986c`). One phase per session; report and stop at the end of each.
 

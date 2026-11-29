@@ -1,6 +1,6 @@
 # RunFps upgrade — final report
 
-Branch: `upgrade/all`. Nothing was pushed; the human reviews and merges. Date: 2026-11-29.
+Branch: `upgrade/all`. Nothing was pushed; the human reviews and merges. Date: 2026-11-30 (final QA pass).
 
 ## What changed
 
@@ -34,7 +34,7 @@ Branch: `upgrade/all`. Nothing was pushed; the human reviews and merges. Date: 2
 | GPU words min/median | 176 / 176 | 218 / 254 |
 | CPU words min/median | 164 / 170 | 176 / 186 |
 | Blog words min/median | 333 / 406 | 385 / 477 |
-| Generated answer pages | none | 150, similarity 0.368, min 365 words, gate PASS |
+| Generated answer pages | none | 150, similarity 0.367, min 368 words, gate PASS |
 | Lighthouse (mobile perf) | NOT MEASURED in Phase 0; brief reference home 98 / calc 99 / game 99 / gpu 99 / blog 97 | see table below |
 | Lighthouse (desktop home) | NOT MEASURED; brief reference 100 | 100 |
 
@@ -62,7 +62,15 @@ Order: Performance / Accessibility / Best Practices / SEO.
 - `npm run check` -> `0 errors, 0 warnings, 63 hints`
 - `npm test` -> `tests 10 / pass 10 / fail 0`
 - `npm run audit:strict` -> `innerHTML escape lint: PASS`, `Summary: 0 error(s), 26 warning(s)`, `STRICT: PASS` (exit 0)
-- `npm run similarity` -> `answer pages=150 words min/med=365/404 similarity=0.368 thin=0 generic=0 PASS`
+- `npm run similarity` -> `answer pages=150 words min/med=368/409 similarity=0.367 thin=0 generic=0 PASS`
+
+## Post-review fixes (final pass)
+
+- `scripts/golden.mjs` still imported the deleted `public/engine.js`; now imports `src/lib/engine.js`. Regenerating `tests/golden.json` produced a byte-identical file.
+- GPU/CPU detail SSR tables used a partial copy of the FPS formula and disagreed with the client table in 528/3,040 cells. Both now call `calculateFPS` with one shared `DEFAULT_CONFIG`; verified all 32 cells on `/en/benchmarks/gpu/rtx-4070/` match the engine.
+- Extracted duplicated `fuzzyMatch()` (3 copies) to `src/lib/ui.js`, and duplicated GPU/CPU filter-and-sort logic to `src/lib/benchmark-filter.js`. Browser check: GPU 95→5 (Intel)→0 (Intel+Ultra)→95; CPU 104→39 (AMD)→8 (AMD+legacy)→104, no console errors.
+- Removed dead `localeLabels` import and `getLocaleFromUrl()` from `i18n/utils.js`; removed the identity `tierName()` helper.
+- Article pages now emit `og:type="article"`; answer hub links use readable labels; root chooser honors dark preference; `INDEXING.md` noindex count corrected; blog date mirror is now guarded by a test.
 
 ## Decisions and flags
 
