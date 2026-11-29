@@ -1,6 +1,6 @@
 # RunFps upgrade — final report
 
-Branch: `upgrade/all`. Nothing was pushed; the human reviews and merges. Date: 2026-11-30 (final QA pass).
+Branch: `upgrade/all`, fast-forwarded to `main` and pushed to `origin/main` on 2026-11-30 at the human's request (no force push). Date: 2026-11-30 (final QA pass).
 
 ## What changed
 
