@@ -113,65 +113,13 @@ const ui = {
 
 <script type="application/json" id="gpu-i18n" set:html={JSON.stringify(ui)}></script>
 <script type="module">
-  const ui = JSON.parse(document.getElementById('gpu-i18n').textContent);
-  const cards = [...document.querySelectorAll('#gpu-grid a[data-brand]')];
-  const sections = [...document.querySelectorAll('#gpu-grid section[data-brand-section], #gpu-grid [data-tier-section]')];
-  const countEl = document.getElementById('gpu-result-count');
-  let brand = 'all', tier = 'all', query = '', sort = 'score-desc';
-
-  function apply() {
-    let visible = 0;
-    for (const card of cards) {
-      const show = (brand === 'all' || card.dataset.brand === brand) &&
-        (tier === 'all' || card.dataset.tier === tier) &&
-        (!query || card.dataset.name.includes(query));
-      card.hidden = !show;
-      if (show) visible++;
-    }
-    for (const section of sections) {
-      section.hidden = ![...section.querySelectorAll('a[data-brand]')].some(card => !card.hidden);
-    }
-    countEl.textContent = visible === cards.length
-      ? ui.count.replace('{n}', cards.length)
-      : ui.countOf.replace('{f}', visible).replace('{t}', cards.length);
-  }
-
-  function applySort() {
-    const key = { 'score-desc': 'score', 'score-asc': 'score', 'vram-desc': 'vram', 'tdp-asc': 'tdp', 'year-desc': 'year', 'name-asc': 'name' }[sort];
-    const descending = sort === 'score-desc' || sort === 'vram-desc' || sort === 'year-desc';
-    for (const container of document.querySelectorAll('#gpu-grid [data-tier-section] > div.grid')) {
-      const items = [...container.children];
-      items.sort((a, b) => {
-        const av = key === 'name' ? a.dataset.name : Number(a.dataset[key]);
-        const bv = key === 'name' ? b.dataset.name : Number(b.dataset[key]);
-        if (av < bv) return descending ? 1 : -1;
-        if (av > bv) return descending ? -1 : 1;
-        return 0;
-      });
-      for (const item of items) container.appendChild(item);
-    }
-  }
-
-  document.getElementById('gpu-search')?.addEventListener('input', event => {
-    query = event.target.value.trim().toLowerCase();
-    apply();
+  import { setupBenchmarkFilter } from '../../../../lib/benchmark-filter.js';
+  setupBenchmarkFilter({
+    prefix: 'gpu',
+    sortKeys: {'score-desc': 'score', 'score-asc': 'score', 'vram-desc': 'vram', 'tdp-asc': 'tdp', 'year-desc': 'year', 'name-asc': 'name'},
+    descending: ['score-desc', 'vram-desc', 'year-desc']
   });
-  document.getElementById('gpu-sort')?.addEventListener('change', event => {
-    sort = event.target.value;
-    applySort();
-  });
-  for (const type of ['brand', 'tier']) {
-    document.getElementById('gpu-grid').parentElement.addEventListener('click', event => {
-      const btn = event.target.closest(`button[data-${type}]`);
-      if (!btn) return;
-      if (type === 'brand') brand = btn.dataset.brand; else tier = btn.dataset.tier;
-      for (const other of document.querySelectorAll(`.${type}-filter`)) {
-        const active = other === btn;
-        other.setAttribute('aria-pressed', String(active));
-      }
-      apply();
-    });
-  }
 </script>
+
 
 </Layout>
