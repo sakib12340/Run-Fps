@@ -40,16 +40,16 @@ const ui = {
   </div>
 
   <div class="flex flex-wrap gap-2">
-    <button data-brand="all" class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.gpu.allBrands')}</button>
+    <button data-brand="all" class="brand-filter px-2.5 py-1 text-xs font-medium min-h-11 inline-flex items-center rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.gpu.allBrands')}</button>
     {brands.map(brand => (
-      <button data-brand={brand} class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{brand.charAt(0).toUpperCase() + brand.slice(1)}</button>
+      <button data-brand={brand} class="brand-filter px-2.5 py-1 text-xs font-medium min-h-11 inline-flex items-center rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{brand.charAt(0).toUpperCase() + brand.slice(1)}</button>
     ))}
   </div>
 
   <div class="flex flex-wrap gap-2">
-    <button data-tier="all" class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.gpu.allTiers')}</button>
+    <button data-tier="all" class="tier-filter px-2.5 py-1 text-xs font-medium min-h-11 inline-flex items-center rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.gpu.allTiers')}</button>
     {tiers.map(tier => (
-      <button data-tier={tier} class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{tier.charAt(0).toUpperCase() + tier.slice(1)}</button>
+      <button data-tier={tier} class="tier-filter px-2.5 py-1 text-xs font-medium min-h-11 inline-flex items-center rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{tier.charAt(0).toUpperCase() + tier.slice(1)}</button>
     ))}
   </div>
 
