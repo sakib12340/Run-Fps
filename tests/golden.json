@@ -1,0 +1,2984 @@
+[
+  {
+    "game": "7-days-to-die",
+    "gpu": "rtx-5090",
+    "cpu": "core-ultra-9-385",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 140,
+      "p1Low": 112,
+      "p01Low": 91,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 28,
+      "gpuLoad": 73,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 35
+    },
+    "bottleneck": {
+      "cpuLoad": 28,
+      "gpuLoad": 73,
+      "bottleneckPercent": 35,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 4
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 7
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 12
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 5
+        }
+      ],
+      "finalFps": 171,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "7-days-to-die",
+    "gpu": "rx-6900-xt",
+    "cpu": "core-ultra-5-345",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1440p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 67,
+      "p1Low": 53,
+      "p01Low": 43,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 24,
+      "gpuLoad": 76,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 42
+    },
+    "bottleneck": {
+      "cpuLoad": 24,
+      "gpuLoad": 76,
+      "bottleneckPercent": 42,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 3
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 6
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 2
+        }
+      ],
+      "finalFps": 80,
+      "qualityImpact": 68
+    }
+  },
+  {
+    "game": "7-days-to-die",
+    "gpu": "rx-7700-xt",
+    "cpu": "ryzen-5-7600x",
+    "config": {
+      "ramCapacity": 8,
+      "ramType": "ddr4",
+      "ramSpeed": 3200,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "4K",
+      "preset": "medium",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 80,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "linux"
+    },
+    "fps": {
+      "avgFps": 20,
+      "p1Low": 16,
+      "p01Low": 13,
+      "fpsCapped": false,
+      "rating": "Unplayable",
+      "cpuLoad": 21,
+      "gpuLoad": 79,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 46
+    },
+    "bottleneck": {
+      "cpuLoad": 21,
+      "gpuLoad": 79,
+      "bottleneckPercent": 46,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 2
+        }
+      ],
+      "finalFps": 24,
+      "qualityImpact": 76
+    }
+  },
+  {
+    "game": "7-days-to-die",
+    "gpu": "rx-5600-xt",
+    "cpu": "ryzen-5-3500",
+    "config": {
+      "ramCapacity": 32,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "single",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "ultra",
+      "rtEnabled": false,
+      "upscaling": "dlss_quality",
+      "resolutionScale": 100,
+      "frameCap": 120,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 45,
+      "p1Low": 36,
+      "p01Low": 29,
+      "fpsCapped": false,
+      "rating": "Playable",
+      "cpuLoad": 32,
+      "gpuLoad": 68,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 29
+    },
+    "bottleneck": {
+      "cpuLoad": 32,
+      "gpuLoad": 68,
+      "bottleneckPercent": 29,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 4
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        }
+      ],
+      "finalFps": 55,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "7-days-to-die",
+    "gpu": "gt-710",
+    "cpu": "phenom-ii-x2-555",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "ssd",
+      "resolution": "720p",
+      "preset": "low",
+      "rtEnabled": true,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 10,
+      "p1Low": 8,
+      "p01Low": 6,
+      "fpsCapped": false,
+      "rating": "Unplayable",
+      "cpuLoad": 60,
+      "gpuLoad": 40,
+      "bottleneck": "CPU",
+      "bottleneckPercent": 16
+    },
+    "bottleneck": {
+      "cpuLoad": 60,
+      "gpuLoad": 40,
+      "bottleneckPercent": 16,
+      "bottleneckType": "CPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        }
+      ],
+      "finalFps": 12,
+      "qualityImpact": 100
+    }
+  },
+  {
+    "game": "age-of-empires-ii-definitive",
+    "gpu": "rtx-5090",
+    "cpu": "core-ultra-9-385",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 450,
+      "p1Low": 383,
+      "p01Low": 315,
+      "fpsCapped": false,
+      "rating": "Elite",
+      "cpuLoad": 25,
+      "gpuLoad": 75,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 40
+    },
+    "bottleneck": {
+      "cpuLoad": 25,
+      "gpuLoad": 75,
+      "bottleneckPercent": 40,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 14
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 23
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 39
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 11
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 16
+        }
+      ],
+      "finalFps": 553,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "age-of-empires-ii-definitive",
+    "gpu": "rx-6900-xt",
+    "cpu": "core-ultra-5-345",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1440p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 243,
+      "p1Low": 207,
+      "p01Low": 170,
+      "fpsCapped": false,
+      "rating": "Elite",
+      "cpuLoad": 22,
+      "gpuLoad": 78,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 45
+    },
+    "bottleneck": {
+      "cpuLoad": 22,
+      "gpuLoad": 78,
+      "bottleneckPercent": 45,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 7
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 13
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 21
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 6
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 9
+        }
+      ],
+      "finalFps": 299,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "age-of-empires-ii-definitive",
+    "gpu": "rx-7700-xt",
+    "cpu": "ryzen-5-7600x",
+    "config": {
+      "ramCapacity": 8,
+      "ramType": "ddr4",
+      "ramSpeed": 3200,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "4K",
+      "preset": "medium",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 80,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "linux"
+    },
+    "fps": {
+      "avgFps": 109,
+      "p1Low": 92,
+      "p01Low": 76,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 19,
+      "gpuLoad": 81,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 50
+    },
+    "bottleneck": {
+      "cpuLoad": 19,
+      "gpuLoad": 81,
+      "bottleneckPercent": 50,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 6
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 9
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 4
+        }
+      ],
+      "finalFps": 134,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "age-of-empires-ii-definitive",
+    "gpu": "rx-5600-xt",
+    "cpu": "ryzen-5-3500",
+    "config": {
+      "ramCapacity": 32,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "single",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "ultra",
+      "rtEnabled": false,
+      "upscaling": "dlss_quality",
+      "resolutionScale": 100,
+      "frameCap": 120,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 120,
+      "p1Low": 102,
+      "p01Low": 84,
+      "fpsCapped": true,
+      "rating": "Smooth",
+      "cpuLoad": 29,
+      "gpuLoad": 71,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 34
+    },
+    "bottleneck": {
+      "cpuLoad": 29,
+      "gpuLoad": 71,
+      "bottleneckPercent": 34,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 4
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 6
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 10
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 4
+        }
+      ],
+      "finalFps": 147,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "age-of-empires-ii-definitive",
+    "gpu": "gt-710",
+    "cpu": "phenom-ii-x2-555",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "ssd",
+      "resolution": "720p",
+      "preset": "low",
+      "rtEnabled": true,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 34,
+      "p1Low": 29,
+      "p01Low": 24,
+      "fpsCapped": false,
+      "rating": "Playable",
+      "cpuLoad": 54,
+      "gpuLoad": 46,
+      "bottleneck": "Balanced",
+      "bottleneckPercent": 6
+    },
+    "bottleneck": {
+      "cpuLoad": 54,
+      "gpuLoad": 46,
+      "bottleneckPercent": 6,
+      "bottleneckType": "Balanced"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        }
+      ],
+      "finalFps": 41,
+      "qualityImpact": 68
+    }
+  },
+  {
+    "game": "age-of-empires-iv",
+    "gpu": "rtx-5090",
+    "cpu": "core-ultra-9-385",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 300,
+      "p1Low": 255,
+      "p01Low": 210,
+      "fpsCapped": false,
+      "rating": "Elite",
+      "cpuLoad": 30,
+      "gpuLoad": 70,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 32
+    },
+    "bottleneck": {
+      "cpuLoad": 30,
+      "gpuLoad": 70,
+      "bottleneckPercent": 32,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 6
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 12
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 19
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 7
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "medium",
+          "to": "low",
+          "gain": 10
+        },
+        {
+          "setting": "texture_quality",
+          "from": "ultra",
+          "to": "high",
+          "gain": 4
+        }
+      ],
+      "finalFps": 361,
+      "qualityImpact": 44
+    }
+  },
+  {
+    "game": "age-of-empires-iv",
+    "gpu": "rx-6900-xt",
+    "cpu": "core-ultra-5-345",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1440p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 155,
+      "p1Low": 132,
+      "p01Low": 109,
+      "fpsCapped": false,
+      "rating": "High Refresh",
+      "cpuLoad": 27,
+      "gpuLoad": 73,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 37
+    },
+    "bottleneck": {
+      "cpuLoad": 27,
+      "gpuLoad": 73,
+      "bottleneckPercent": 37,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 6
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 10
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 2
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 4
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "medium",
+          "to": "low",
+          "gain": 5
+        },
+        {
+          "setting": "texture_quality",
+          "from": "ultra",
+          "to": "high",
+          "gain": 2
+        }
+      ],
+      "finalFps": 187,
+      "qualityImpact": 44
+    }
+  },
+  {
+    "game": "age-of-empires-iv",
+    "gpu": "rx-7700-xt",
+    "cpu": "ryzen-5-7600x",
+    "config": {
+      "ramCapacity": 8,
+      "ramType": "ddr4",
+      "ramSpeed": 3200,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "4K",
+      "preset": "medium",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 80,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "linux"
+    },
+    "fps": {
+      "avgFps": 67,
+      "p1Low": 57,
+      "p01Low": 47,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 23,
+      "gpuLoad": 77,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 43
+    },
+    "bottleneck": {
+      "cpuLoad": 23,
+      "gpuLoad": 77,
+      "bottleneckPercent": 43,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 3
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 4
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "medium",
+          "to": "low",
+          "gain": 2
+        }
+      ],
+      "finalFps": 80,
+      "qualityImpact": 52
+    }
+  },
+  {
+    "game": "age-of-empires-iv",
+    "gpu": "rx-5600-xt",
+    "cpu": "ryzen-5-3500",
+    "config": {
+      "ramCapacity": 32,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "single",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "ultra",
+      "rtEnabled": false,
+      "upscaling": "dlss_quality",
+      "resolutionScale": 100,
+      "frameCap": 120,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 77,
+      "p1Low": 65,
+      "p01Low": 54,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 35,
+      "gpuLoad": 65,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 24
+    },
+    "bottleneck": {
+      "cpuLoad": 35,
+      "gpuLoad": 65,
+      "bottleneckPercent": 24,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 3
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 5
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "medium",
+          "to": "low",
+          "gain": 3
+        }
+      ],
+      "finalFps": 93,
+      "qualityImpact": 52
+    }
+  },
+  {
+    "game": "age-of-empires-iv",
+    "gpu": "gt-710",
+    "cpu": "phenom-ii-x2-555",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "ssd",
+      "resolution": "720p",
+      "preset": "low",
+      "rtEnabled": true,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 22,
+      "p1Low": 19,
+      "p01Low": 16,
+      "fpsCapped": false,
+      "rating": "Unplayable",
+      "cpuLoad": 65,
+      "gpuLoad": 35,
+      "bottleneck": "CPU",
+      "bottleneckPercent": 24
+    },
+    "bottleneck": {
+      "cpuLoad": 65,
+      "gpuLoad": 35,
+      "bottleneckPercent": 24,
+      "bottleneckType": "CPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        },
+        {
+          "setting": "texture_quality",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        }
+      ],
+      "finalFps": 26,
+      "qualityImpact": 68
+    }
+  },
+  {
+    "game": "age-of-mythology-retold",
+    "gpu": "rtx-5090",
+    "cpu": "core-ultra-9-385",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 450,
+      "p1Low": 383,
+      "p01Low": 315,
+      "fpsCapped": false,
+      "rating": "Elite",
+      "cpuLoad": 23,
+      "gpuLoad": 78,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 43
+    },
+    "bottleneck": {
+      "cpuLoad": 23,
+      "gpuLoad": 78,
+      "bottleneckPercent": 43,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 14
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 23
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 39
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 11
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 16
+        }
+      ],
+      "finalFps": 553,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "age-of-mythology-retold",
+    "gpu": "rx-6900-xt",
+    "cpu": "core-ultra-5-345",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1440p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 244,
+      "p1Low": 208,
+      "p01Low": 171,
+      "fpsCapped": false,
+      "rating": "Elite",
+      "cpuLoad": 20,
+      "gpuLoad": 80,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 48
+    },
+    "bottleneck": {
+      "cpuLoad": 20,
+      "gpuLoad": 80,
+      "bottleneckPercent": 48,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 7
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 13
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 21
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 6
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 9
+        }
+      ],
+      "finalFps": 300,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "age-of-mythology-retold",
+    "gpu": "rx-7700-xt",
+    "cpu": "ryzen-5-7600x",
+    "config": {
+      "ramCapacity": 8,
+      "ramType": "ddr4",
+      "ramSpeed": 3200,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "4K",
+      "preset": "medium",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 80,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "linux"
+    },
+    "fps": {
+      "avgFps": 110,
+      "p1Low": 93,
+      "p01Low": 77,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 17,
+      "gpuLoad": 83,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 53
+    },
+    "bottleneck": {
+      "cpuLoad": 17,
+      "gpuLoad": 83,
+      "bottleneckPercent": 53,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 6
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 10
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        }
+      ],
+      "finalFps": 132,
+      "qualityImpact": 68
+    }
+  },
+  {
+    "game": "age-of-mythology-retold",
+    "gpu": "rx-5600-xt",
+    "cpu": "ryzen-5-3500",
+    "config": {
+      "ramCapacity": 32,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "single",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "ultra",
+      "rtEnabled": false,
+      "upscaling": "dlss_quality",
+      "resolutionScale": 100,
+      "frameCap": 120,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 120,
+      "p1Low": 102,
+      "p01Low": 84,
+      "fpsCapped": true,
+      "rating": "Smooth",
+      "cpuLoad": 26,
+      "gpuLoad": 74,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 38
+    },
+    "bottleneck": {
+      "cpuLoad": 26,
+      "gpuLoad": 74,
+      "bottleneckPercent": 38,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 4
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 6
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 10
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 4
+        }
+      ],
+      "finalFps": 147,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "age-of-mythology-retold",
+    "gpu": "gt-710",
+    "cpu": "phenom-ii-x2-555",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "ssd",
+      "resolution": "720p",
+      "preset": "low",
+      "rtEnabled": true,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 36,
+      "p1Low": 31,
+      "p01Low": 25,
+      "fpsCapped": false,
+      "rating": "Playable",
+      "cpuLoad": 49,
+      "gpuLoad": 51,
+      "bottleneck": "Balanced",
+      "bottleneckPercent": 2
+    },
+    "bottleneck": {
+      "cpuLoad": 49,
+      "gpuLoad": 51,
+      "bottleneckPercent": 2,
+      "bottleneckType": "Balanced"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        }
+      ],
+      "finalFps": 43,
+      "qualityImpact": 68
+    }
+  },
+  {
+    "game": "aion-2",
+    "gpu": "rtx-5090",
+    "cpu": "core-ultra-9-385",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 130,
+      "p1Low": 104,
+      "p01Low": 85,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 28,
+      "gpuLoad": 73,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 35
+    },
+    "bottleneck": {
+      "cpuLoad": 28,
+      "gpuLoad": 73,
+      "bottleneckPercent": 35,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 5
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 8
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 13
+        }
+      ],
+      "finalFps": 156,
+      "qualityImpact": 76
+    }
+  },
+  {
+    "game": "aion-2",
+    "gpu": "rx-6900-xt",
+    "cpu": "core-ultra-5-345",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1440p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 67,
+      "p1Low": 53,
+      "p01Low": 43,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 24,
+      "gpuLoad": 76,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 42
+    },
+    "bottleneck": {
+      "cpuLoad": 24,
+      "gpuLoad": 76,
+      "bottleneckPercent": 42,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 4
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 7
+        }
+      ],
+      "finalFps": 81,
+      "qualityImpact": 76
+    }
+  },
+  {
+    "game": "aion-2",
+    "gpu": "rx-7700-xt",
+    "cpu": "ryzen-5-7600x",
+    "config": {
+      "ramCapacity": 8,
+      "ramType": "ddr4",
+      "ramSpeed": 3200,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "4K",
+      "preset": "medium",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 80,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "linux"
+    },
+    "fps": {
+      "avgFps": 14,
+      "p1Low": 11,
+      "p01Low": 9,
+      "fpsCapped": false,
+      "rating": "Unplayable",
+      "cpuLoad": 21,
+      "gpuLoad": 79,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 46
+    },
+    "bottleneck": {
+      "cpuLoad": 21,
+      "gpuLoad": 79,
+      "bottleneckPercent": 46,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        }
+      ],
+      "finalFps": 17,
+      "qualityImpact": 76
+    }
+  },
+  {
+    "game": "aion-2",
+    "gpu": "rx-5600-xt",
+    "cpu": "ryzen-5-3500",
+    "config": {
+      "ramCapacity": 32,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "single",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "ultra",
+      "rtEnabled": false,
+      "upscaling": "dlss_quality",
+      "resolutionScale": 100,
+      "frameCap": 120,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 28,
+      "p1Low": 22,
+      "p01Low": 18,
+      "fpsCapped": false,
+      "rating": "Unplayable",
+      "cpuLoad": 32,
+      "gpuLoad": 68,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 29
+    },
+    "bottleneck": {
+      "cpuLoad": 32,
+      "gpuLoad": 68,
+      "bottleneckPercent": 29,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 3
+        }
+      ],
+      "finalFps": 34,
+      "qualityImpact": 76
+    }
+  },
+  {
+    "game": "aion-2",
+    "gpu": "gt-710",
+    "cpu": "phenom-ii-x2-555",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "ssd",
+      "resolution": "720p",
+      "preset": "low",
+      "rtEnabled": true,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 7,
+      "p1Low": 6,
+      "p01Low": 5,
+      "fpsCapped": false,
+      "rating": "Unplayable",
+      "cpuLoad": 60,
+      "gpuLoad": 40,
+      "bottleneck": "CPU",
+      "bottleneckPercent": 16
+    },
+    "bottleneck": {
+      "cpuLoad": 60,
+      "gpuLoad": 40,
+      "bottleneckPercent": 16,
+      "bottleneckType": "CPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        }
+      ],
+      "finalFps": 8,
+      "qualityImpact": 100
+    }
+  },
+  {
+    "game": "alan-wake-2",
+    "gpu": "rtx-5090",
+    "cpu": "core-ultra-9-385",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 110,
+      "p1Low": 72,
+      "p01Low": 55,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 18,
+      "gpuLoad": 83,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 51
+    },
+    "bottleneck": {
+      "cpuLoad": 18,
+      "gpuLoad": 83,
+      "bottleneckPercent": 51,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 6
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 9
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 15
+        }
+      ],
+      "finalFps": 140,
+      "qualityImpact": 76
+    }
+  },
+  {
+    "game": "alan-wake-2",
+    "gpu": "rx-6900-xt",
+    "cpu": "core-ultra-5-345",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1440p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 54,
+      "p1Low": 35,
+      "p01Low": 27,
+      "fpsCapped": false,
+      "rating": "Playable",
+      "cpuLoad": 16,
+      "gpuLoad": 84,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 54
+    },
+    "bottleneck": {
+      "cpuLoad": 16,
+      "gpuLoad": 84,
+      "bottleneckPercent": 54,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 5
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 7
+        }
+      ],
+      "finalFps": 69,
+      "qualityImpact": 76
+    }
+  },
+  {
+    "game": "alan-wake-2",
+    "gpu": "rx-7700-xt",
+    "cpu": "ryzen-5-7600x",
+    "config": {
+      "ramCapacity": 8,
+      "ramType": "ddr4",
+      "ramSpeed": 3200,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "4K",
+      "preset": "medium",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 80,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "linux"
+    },
+    "fps": {
+      "avgFps": 11,
+      "p1Low": 7,
+      "p01Low": 6,
+      "fpsCapped": false,
+      "rating": "Unplayable",
+      "cpuLoad": 13,
+      "gpuLoad": 87,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 59
+    },
+    "bottleneck": {
+      "cpuLoad": 13,
+      "gpuLoad": 87,
+      "bottleneckPercent": 59,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        }
+      ],
+      "finalFps": 13,
+      "qualityImpact": 100
+    }
+  },
+  {
+    "game": "alan-wake-2",
+    "gpu": "rx-5600-xt",
+    "cpu": "ryzen-5-3500",
+    "config": {
+      "ramCapacity": 32,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "single",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "ultra",
+      "rtEnabled": false,
+      "upscaling": "dlss_quality",
+      "resolutionScale": 100,
+      "frameCap": 120,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 24,
+      "p1Low": 15,
+      "p01Low": 12,
+      "fpsCapped": false,
+      "rating": "Unplayable",
+      "cpuLoad": 20,
+      "gpuLoad": 80,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 48
+    },
+    "bottleneck": {
+      "cpuLoad": 20,
+      "gpuLoad": 80,
+      "bottleneckPercent": 48,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 3
+        }
+      ],
+      "finalFps": 30,
+      "qualityImpact": 76
+    }
+  },
+  {
+    "game": "alan-wake-2",
+    "gpu": "gt-710",
+    "cpu": "phenom-ii-x2-555",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "ssd",
+      "resolution": "720p",
+      "preset": "low",
+      "rtEnabled": true,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 8,
+      "p1Low": 5,
+      "p01Low": 4,
+      "fpsCapped": false,
+      "rating": "Unplayable",
+      "cpuLoad": 38,
+      "gpuLoad": 62,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 19
+    },
+    "bottleneck": {
+      "cpuLoad": 38,
+      "gpuLoad": 62,
+      "bottleneckPercent": 19,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        }
+      ],
+      "finalFps": 10,
+      "qualityImpact": 100
+    }
+  },
+  {
+    "game": "albion-online",
+    "gpu": "rtx-5090",
+    "cpu": "core-ultra-9-385",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 450,
+      "p1Low": 383,
+      "p01Low": 315,
+      "fpsCapped": false,
+      "rating": "Elite",
+      "cpuLoad": 20,
+      "gpuLoad": 80,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 48
+    },
+    "bottleneck": {
+      "cpuLoad": 20,
+      "gpuLoad": 80,
+      "bottleneckPercent": 48,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 5
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 9
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 14
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 5
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 5
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "medium",
+          "to": "low",
+          "gain": 10
+        },
+        {
+          "setting": "texture_quality",
+          "from": "ultra",
+          "to": "high",
+          "gain": 5
+        },
+        {
+          "setting": "texture_quality",
+          "from": "high",
+          "to": "medium",
+          "gain": 5
+        },
+        {
+          "setting": "texture_quality",
+          "from": "medium",
+          "to": "low",
+          "gain": 5
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "ultra",
+          "to": "high",
+          "gain": 5
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "high",
+          "to": "medium",
+          "gain": 10
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "medium",
+          "to": "low",
+          "gain": 16
+        }
+      ],
+      "finalFps": 544,
+      "qualityImpact": 4
+    }
+  },
+  {
+    "game": "albion-online",
+    "gpu": "rx-6900-xt",
+    "cpu": "core-ultra-5-345",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1440p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 246,
+      "p1Low": 209,
+      "p01Low": 172,
+      "fpsCapped": false,
+      "rating": "Elite",
+      "cpuLoad": 18,
+      "gpuLoad": 82,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 51
+    },
+    "bottleneck": {
+      "cpuLoad": 18,
+      "gpuLoad": 82,
+      "bottleneckPercent": 51,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 5
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 8
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "medium",
+          "to": "low",
+          "gain": 5
+        },
+        {
+          "setting": "texture_quality",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "texture_quality",
+          "from": "high",
+          "to": "medium",
+          "gain": 3
+        },
+        {
+          "setting": "texture_quality",
+          "from": "medium",
+          "to": "low",
+          "gain": 3
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "high",
+          "to": "medium",
+          "gain": 6
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "medium",
+          "to": "low",
+          "gain": 9
+        }
+      ],
+      "finalFps": 299,
+      "qualityImpact": 4
+    }
+  },
+  {
+    "game": "albion-online",
+    "gpu": "rx-7700-xt",
+    "cpu": "ryzen-5-7600x",
+    "config": {
+      "ramCapacity": 8,
+      "ramType": "ddr4",
+      "ramSpeed": 3200,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "4K",
+      "preset": "medium",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 80,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "linux"
+    },
+    "fps": {
+      "avgFps": 111,
+      "p1Low": 94,
+      "p01Low": 77,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 15,
+      "gpuLoad": 85,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 56
+    },
+    "bottleneck": {
+      "cpuLoad": 15,
+      "gpuLoad": 85,
+      "bottleneckPercent": 56,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": false,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "medium",
+          "to": "low",
+          "gain": 2
+        },
+        {
+          "setting": "texture_quality",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "texture_quality",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "texture_quality",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "high",
+          "to": "medium",
+          "gain": 3
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "medium",
+          "to": "low",
+          "gain": 4
+        }
+      ],
+      "finalFps": 132,
+      "qualityImpact": 4
+    }
+  },
+  {
+    "game": "albion-online",
+    "gpu": "rx-5600-xt",
+    "cpu": "ryzen-5-3500",
+    "config": {
+      "ramCapacity": 32,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "single",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "ultra",
+      "rtEnabled": false,
+      "upscaling": "dlss_quality",
+      "resolutionScale": 100,
+      "frameCap": 120,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 120,
+      "p1Low": 102,
+      "p01Low": 84,
+      "fpsCapped": true,
+      "rating": "Smooth",
+      "cpuLoad": 23,
+      "gpuLoad": 77,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 43
+    },
+    "bottleneck": {
+      "cpuLoad": 23,
+      "gpuLoad": 77,
+      "bottleneckPercent": 43,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": false,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 4
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "medium",
+          "to": "low",
+          "gain": 3
+        },
+        {
+          "setting": "texture_quality",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "texture_quality",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "texture_quality",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "high",
+          "to": "medium",
+          "gain": 3
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "medium",
+          "to": "low",
+          "gain": 4
+        }
+      ],
+      "finalFps": 143,
+      "qualityImpact": 4
+    }
+  },
+  {
+    "game": "albion-online",
+    "gpu": "gt-710",
+    "cpu": "phenom-ii-x2-555",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "ssd",
+      "resolution": "720p",
+      "preset": "low",
+      "rtEnabled": true,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 38,
+      "p1Low": 32,
+      "p01Low": 27,
+      "fpsCapped": false,
+      "rating": "Playable",
+      "cpuLoad": 43,
+      "gpuLoad": 57,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 11
+    },
+    "bottleneck": {
+      "cpuLoad": 43,
+      "gpuLoad": 57,
+      "bottleneckPercent": 11,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": false,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "volumetric_clouds",
+          "from": "medium",
+          "to": "low",
+          "gain": 1
+        }
+      ],
+      "finalFps": 43,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "alien-isolation",
+    "gpu": "rtx-5090",
+    "cpu": "core-ultra-9-385",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 180,
+      "p1Low": 144,
+      "p01Low": 117,
+      "fpsCapped": false,
+      "rating": "High Refresh",
+      "cpuLoad": 18,
+      "gpuLoad": 83,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 51
+    },
+    "bottleneck": {
+      "cpuLoad": 18,
+      "gpuLoad": 83,
+      "bottleneckPercent": 51,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 5
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 9
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 16
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 4
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 6
+        }
+      ],
+      "finalFps": 220,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "alien-isolation",
+    "gpu": "rx-6900-xt",
+    "cpu": "core-ultra-5-345",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "1440p",
+      "preset": "high",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 88,
+      "p1Low": 70,
+      "p01Low": 57,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 16,
+      "gpuLoad": 84,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 54
+    },
+    "bottleneck": {
+      "cpuLoad": 16,
+      "gpuLoad": 84,
+      "bottleneckPercent": 54,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 3
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 5
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 8
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 2
+        }
+      ],
+      "finalFps": 106,
+      "qualityImpact": 68
+    }
+  },
+  {
+    "game": "alien-isolation",
+    "gpu": "rx-7700-xt",
+    "cpu": "ryzen-5-7600x",
+    "config": {
+      "ramCapacity": 8,
+      "ramType": "ddr4",
+      "ramSpeed": 3200,
+      "ramChannel": "dual",
+      "storage": "nvme",
+      "resolution": "4K",
+      "preset": "medium",
+      "rtEnabled": false,
+      "upscaling": "none",
+      "resolutionScale": 80,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "linux"
+    },
+    "fps": {
+      "avgFps": 39,
+      "p1Low": 31,
+      "p01Low": 25,
+      "fpsCapped": false,
+      "rating": "Playable",
+      "cpuLoad": 13,
+      "gpuLoad": 87,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 59
+    },
+    "bottleneck": {
+      "cpuLoad": 13,
+      "gpuLoad": 87,
+      "bottleneckPercent": 59,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 3
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        }
+      ],
+      "finalFps": 47,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "alien-isolation",
+    "gpu": "rx-5600-xt",
+    "cpu": "ryzen-5-3500",
+    "config": {
+      "ramCapacity": 32,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "single",
+      "storage": "nvme",
+      "resolution": "1080p",
+      "preset": "ultra",
+      "rtEnabled": false,
+      "upscaling": "dlss_quality",
+      "resolutionScale": 100,
+      "frameCap": 120,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 63,
+      "p1Low": 50,
+      "p01Low": 41,
+      "fpsCapped": false,
+      "rating": "Smooth",
+      "cpuLoad": 20,
+      "gpuLoad": 80,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 48
+    },
+    "bottleneck": {
+      "cpuLoad": 20,
+      "gpuLoad": 80,
+      "bottleneckPercent": 48,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 2
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 3
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 5
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "anti_aliasing",
+          "from": "high",
+          "to": "medium",
+          "gain": 2
+        }
+      ],
+      "finalFps": 76,
+      "qualityImpact": 60
+    }
+  },
+  {
+    "game": "alien-isolation",
+    "gpu": "gt-710",
+    "cpu": "phenom-ii-x2-555",
+    "config": {
+      "ramCapacity": 16,
+      "ramType": "ddr5",
+      "ramSpeed": 6000,
+      "ramChannel": "dual",
+      "storage": "ssd",
+      "resolution": "720p",
+      "preset": "low",
+      "rtEnabled": true,
+      "upscaling": "none",
+      "resolutionScale": 100,
+      "frameCap": 0,
+      "monitorHz": 144,
+      "vramLimit": 0,
+      "os": "windows"
+    },
+    "fps": {
+      "avgFps": 20,
+      "p1Low": 16,
+      "p01Low": 13,
+      "fpsCapped": false,
+      "rating": "Unplayable",
+      "cpuLoad": 38,
+      "gpuLoad": 62,
+      "bottleneck": "GPU",
+      "bottleneckPercent": 19
+    },
+    "bottleneck": {
+      "cpuLoad": 38,
+      "gpuLoad": 62,
+      "bottleneckPercent": 19,
+      "bottleneckType": "GPU"
+    },
+    "optimize": {
+      "canReach": true,
+      "changes": [
+        {
+          "setting": "shadows",
+          "from": "ultra",
+          "to": "high",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "high",
+          "to": "medium",
+          "gain": 1
+        },
+        {
+          "setting": "shadows",
+          "from": "medium",
+          "to": "low",
+          "gain": 2
+        }
+      ],
+      "finalFps": 24,
+      "qualityImpact": 76
+    }
+  }
+]
