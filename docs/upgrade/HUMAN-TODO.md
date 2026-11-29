@@ -12,7 +12,21 @@ Manual verification, on a machine with Chrome:
 2. Open `/en/`, `/en/calculator/`, `/en/optimizer/`, `/en/bottleneck/`, `/en/compare/`, `/en/games/`, `/en/benchmarks/gpu/`, and one `/en/games/<slug>/` in Chrome DevTools.
 3. Check the Console shows **zero** CSP violations and that every tool still works.
 4. If clean, enable `security.csp: { script: 'inline' }` (hash mode) in `astro.config.mjs`, rebuild, and repeat the check before removing `'unsafe-inline'` from `script-src` in `public/_headers`.
-5. Turn off Cloudflare's "JavaScript Detections" setting in the dashboard; its injected inline script would be blocked by a hash-only policy.
+5. Turn off Cloudflare's bot JavaScript injection in the dashboard; its injected inline script would be blocked by a hash-only policy. On the Free plan this means switching off **Bot Fight Mode** — "JavaScript Detections" has no separate toggle there. See the section below.
+
+## Cloudflare Bot Fight Mode — pending human decision (2026-11-30)
+
+Live Lighthouse on `https://runfps.com/en/` scored Best Practices **81** because Lighthouse 13.5.0 flags a deprecation in Cloudflare's injected `/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=...` (`StorageType.persistent`). The script is edge-injected by Bot Fight Mode; it is not in this repo, and our CSP allows it because it is same-origin.
+
+Confirmed by the human: `runfps.com` is on Cloudflare **Free Website**. Per Cloudflare docs, JavaScript Detections is automatically enabled with Bot Fight Mode and cannot be disabled separately on Free (the independent toggle exists only with Super Bot Fight Mode on Pro/Business or Bot Management on Enterprise). The zone has no custom WAF or rate-limiting rules injecting the script.
+
+Recommendation: switch Bot Fight Mode off. The site is 100% static — no backend, API, login, forms, user data or paid actions — so the free bot challenges protect very little here, while the injected JS is the only reason Best Practices is below 100 and conflicts with the no-third-party-scripts goal. Search engine crawlers are unaffected. If bandwidth abuse from scrapers appears later, revisit with a paid plan that permits JavaScript Detections to stay off.
+
+Manual step (human, dashboard): **Security → Settings → filter "Bot traffic" → Bot Fight Mode → Off.** The credentials available to this agent lack Bot Management read/write permission, so this cannot be done from the repo.
+
+After the switch: wait for the edge change to propagate, then re-run Lighthouse on `https://runfps.com/en/` and confirm Best Practices is 100 and the `deprecations` audit no longer lists `main.js?ray=...`. Also check DevTools → Network has no `/cdn-cgi/challenge-platform/` request.
+
+Trade-off if left on: Best Practices stays 81 and the deprecation warning remains, but free bot mitigation stays active. This is acceptable — it does not affect Performance, Accessibility or SEO.
 
 ## Phase 5.7 — CSS delivery experiment (NOT VERIFIED)
 
