@@ -132,19 +132,10 @@ const ui = {
 <script type="application/json" id="opt-i18n" set:html={JSON.stringify(ui)}></script>
 
 <script type="module">
+  import { fuzzyMatch } from '../../lib/ui.js';
   import { clientGames, clientGpus, clientCpus } from '../../lib/client-data.js';
   import { calculateFPS } from '../../lib/engine.js';
   import { esc } from '../../lib/dom.js';
-function fuzzyMatch(text, query) {
-  text = text.toLowerCase();
-  query = query.toLowerCase().trim();
-  if (!query) return true;
-  let qi = 0;
-  for (let ti = 0; ti < text.length && qi < query.length; ti++) {
-    if (text[ti] === query[qi]) qi++;
-  }
-  return qi === query.length;
-}
 
 function setupFilteredSelect(inputId, selectId, items, labelKey) {
   const input = document.getElementById(inputId);

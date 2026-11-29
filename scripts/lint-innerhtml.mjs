@@ -5,9 +5,9 @@ import fs from 'node:fs';
 // Line ranges of the HTML template literals that feed innerHTML in the 9 tool pages.
 // Keep this in sync with the templates when they move.
 const RANGES = {
-  'src/pages/[locale]/optimizer.astro': [[159, 162], [217, 217], [268, 276]],
-  'src/pages/[locale]/calculator.astro': [[351, 353], [416, 423], [619, 627], [646, 654], [667, 697], [711, 711], [786, 795]],
-  'src/pages/[locale]/bottleneck.astro': [[154, 157], [207, 207]],
+  'src/pages/[locale]/optimizer.astro': [[149, 152], [207, 207], [258, 266]],
+  'src/pages/[locale]/calculator.astro': [[345, 347], [410, 417], [613, 621], [640, 648], [661, 691], [705, 705], [780, 789]],
+  'src/pages/[locale]/bottleneck.astro': [[144, 147], [197, 197]],
   'src/pages/[locale]/compare/index.astro': [[185, 186], [240, 273], [278, 291]],
   // These pages now render static cards and only toggle hidden; no innerHTML templates.
   'src/pages/[locale]/games/index.astro': [],
