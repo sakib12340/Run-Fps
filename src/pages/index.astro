@@ -1,79 +1,34 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+const languages = [
+  { code: 'en', label: 'English' },
+  { code: 'de', label: 'Deutsch' },
+  { code: 'fr', label: 'Français' },
+  { code: 'es', label: 'Español' },
+  { code: 'pt', label: 'Português' },
+];
 ---
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>RunFps - Check Your FPS in Any Game</title>
-  <meta name="description" content="Free PC gaming performance calculator and bottleneck analyzer."/>
-  <meta name="robots" content="index, follow" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choose a language | RunFps</title>
+  <meta name="description" content="Choose your language to continue to RunFps." />
+  <meta name="robots" content="noindex, follow" />
   <meta name="author" content="RunFps" />
-  <link rel="canonical" href="https://runfps.com/en/"/>
-  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96"/>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
-  <link rel="shortcut icon" href="/favicon.ico"/>
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
-  <meta name="apple-mobile-web-app-title" content="RunFps"/>
-  <link rel="manifest" href="/site.webmanifest"/>
-  <meta property="og:title" content="RunFps - Check Your FPS in Any Game" />
-  <meta property="og:description" content="Free PC gaming performance calculator and bottleneck analyzer." />
-  <meta property="og:url" content="https://runfps.com/en/" />
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="RunFps" />
-  <meta property="og:locale" content="en" />
-  <meta property="og:locale:alternate" content="de" />
-  <meta property="og:locale:alternate" content="fr" />
-  <meta property="og:locale:alternate" content="es" />
-  <meta property="og:locale:alternate" content="pt" />
-  <meta property="og:image" content="https://runfps.com/web-app-manifest-512x512.png" />
-  <meta property="og:image:width" content="512" />
-  <meta property="og:image:height" content="512" />
-  <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="RunFps - Check Your FPS in Any Game" />
-  <meta name="twitter:description" content="Free PC gaming performance calculator and bottleneck analyzer." />
-  <meta name="twitter:image" content="https://runfps.com/web-app-manifest-512x512.png" />
+  <link rel="canonical" href="https://runfps.com/" />
+  <link rel="icon" type="image/png" href="/favicon-96x96.png" sizes="96x96" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="shortcut icon" href="/favicon.ico" />
   <meta name="theme-color" content="#FFFEFB" />
   <meta name="theme-color" content="#0A0F0E" media="(prefers-color-scheme: dark)" />
-  <link rel="sitemap" type="application/xml" href="/sitemap-index.xml" />
-  <link rel="alternate" hreflang="en" href="https://runfps.com/en/"/>
-  <link rel="alternate" hreflang="de" href="https://runfps.com/de/"/>
-  <link rel="alternate" hreflang="fr" href="https://runfps.com/fr/"/>
-  <link rel="alternate" hreflang="es" href="https://runfps.com/es/"/>
-  <link rel="alternate" hreflang="pt" href="https://runfps.com/pt/"/>
-  <link rel="alternate" hreflang="x-default" href="https://runfps.com/en/"/>
-  <meta http-equiv="refresh" content="0; url=/en/"/>
-  <script>
-    var locales = { en: 'en', de: 'de', fr: 'fr', es: 'es', pt: 'pt' };
-    var lang = (navigator.language || 'en').split('-')[0];
-    var target = locales[lang as keyof typeof locales] || 'en';
-    var langs = navigator.languages || [navigator.language || 'en'];
-    for (var i = 0; i < langs.length; i++) {
-      var code = langs[i].split('-')[0];
-      if (locales[code as keyof typeof locales]) { target = code; break; }
-    }
-    window.location.replace('/' + target + '/');
-  </script>
 </head>
-<body>
-  <Header currentLocale="en" />
-  <main class="max-w-[1280px] mx-auto px-4 py-12 sm:py-16 lg:py-24">
-    <h1>RunFps - Check Your FPS in Any Game</h1>
-    <p>Free PC gaming performance calculator and bottleneck analyzer.</p>
-    <p>Redirecting to <a href="/en/">RunFps</a>...</p>
-    <ul>
-      <li><a href="/en/">English</a></li>
-      <li><a href="/de/">Deutsch</a></li>
-      <li><a href="/fr/">Français</a></li>
-      <li><a href="/es/">Español</a></li>
-      <li><a href="/pt/">Português</a></li>
-      <li><a href="/en/calculator/">FPS Calculator</a></li>
-      <li><a href="/en/games/">Games Library</a></li>
-      <li><a href="/en/benchmarks/gpu/">GPU Benchmarks</a></li>
-    </ul>
-  </main>
+<body class="min-h-screen flex flex-col items-center justify-center gap-6 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink p-6">
+  <h1 class="font-display display-lg">Choose a language</h1>
+  <nav class="flex flex-wrap justify-center gap-3" aria-label="Languages">
+    {languages.map(l => (
+      <a href={`/${l.code}/`} class="card no-underline px-5 py-3 min-h-12 font-medium hover:text-ember transition-colors duration-120">{l.label}</a>
+    ))}
+  </nav>
 </body>
 </html>
-
