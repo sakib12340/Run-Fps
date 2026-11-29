@@ -16,6 +16,13 @@
   Cross-Origin-Opener-Policy: same-origin
   X-Permitted-Cross-Domain-Policies: none
 
+# Preview deployments must never be indexed (replaces functions/_middleware.js)
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
+
 /.git/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
