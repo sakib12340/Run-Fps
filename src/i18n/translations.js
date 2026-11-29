@@ -331,6 +331,8 @@ export const translations = {
       }
     },
     about: {
+    authorTitle: 'Who runs it',
+    authorText: 'One person runs RunFps: the RunFps editor. No team and no invented credentials.',
       title: 'About RunFps - Free PC Gaming Performance Tool',
       description: 'RunFps is a free, privacy-first PC gaming performance tool. No signup, no tracking — just accurate FPS estimates and hardware comparisons.',
       heading: 'About RunFps',
@@ -342,7 +344,7 @@ export const translations = {
       privacyText: 'Your hardware stays on your device. No analytics, no accounts, no tracking. More in our {privacy}.',
       builtForGamersText: 'Building a new PC, squeezing more FPS from your current one, or just checking before you buy — RunFps gives you plain numbers to decide with.',
       privacyLink: 'Privacy Policy',
-      regularUpdates: 'Updated every month',
+      regularUpdates: 'Data updates',
       regularUpdatesText: 'Hardware and game data changes are recorded in the source data. No update cadence is promised.'
     },
     methodology: {
@@ -839,6 +841,8 @@ export const translations = {
       }
     },
     about: {
+    authorTitle: 'Wer dahintersteht',
+    authorText: 'Eine Person betreibt RunFps: der RunFps-Editor. Kein Team und keine erfundenen Referenzen.',
       title: 'Über RunFps - Kostenloses PC-Gaming-Tool',
       description: 'RunFps ist ein kostenloses, datenschutzorientiertes PC-Gaming-Tool. Keine Anmeldung, kein Tracking — nur präzise FPS-Schätzungen und Hardware-Vergleiche.',
       heading: 'Über RunFps',
@@ -850,7 +854,7 @@ export const translations = {
       privacyText: 'Jede Berechnung läuft in deinem Browser. Wir sammeln keine personenbezogenen Daten, verwenden kein Tracking und haben keine Konten. Details in unserer {privacy}.',
       builtForGamersText: 'Egal ob du einen neuen PC baust, deinen aktuellen aufrüstest oder einfach wissen willst, wie ein Spiel läuft — RunFps liefert die Daten für fundierte Entscheidungen.',
       privacyLink: 'Datenschutzerklärung',
-      regularUpdates: 'Monatlich aktualisiert',
+      regularUpdates: 'Datenaktualisierungen',
       regularUpdatesText: 'Änderungen an Hardware- und Spieldaten werden in den Quelldaten festgehalten. Ein Aktualisierungsrhythmus wird nicht versprochen.'
     },
     methodology: {
@@ -1341,6 +1345,8 @@ export const translations = {
       }
     },
     about: {
+    authorTitle: 'Qui gère le site',
+    authorText: 'Une seule personne gère RunFps : la rédaction RunFps. Pas d’équipe ni de références inventées.',
       title: 'À propos de RunFps - Outil de performance PC gratuit',
       description: 'RunFps est un outil de performance PC gratuit et respectueux de la vie privée. Sans inscription, sans pistage — juste des estimations FPS précises et des comparaisons matérielles.',
       heading: 'À propos de RunFps',
@@ -1352,7 +1358,7 @@ export const translations = {
       privacyText: 'Chaque calcul s\'exécute dans ton navigateur. Nous ne collectons aucune donnée personnelle, n\'utilisons aucun outil d\'analyse et n\'avons pas de comptes. Vois notre {privacy} pour plus de détails.',
       builtForGamersText: 'Que tu construises un nouveau PC, que tu mettes à niveau ton actuel ou que tu sois simplement curieux de savoir comment un jeu fonctionnera — RunFps te donne les données nécessaires pour prendre des décisions éclairées.',
       privacyLink: 'Politique de confidentialité',
-      regularUpdates: 'Mis à jour chaque mois',
+      regularUpdates: 'Mises à jour des données',
       regularUpdatesText: 'Les modifications des données matérielles et des jeux sont consignées dans les données source. Aucune fréquence de mise à jour n’est promise.'
     },
     methodology: {
@@ -1843,6 +1849,8 @@ export const translations = {
       }
     },
     about: {
+    authorTitle: 'Quién lo dirige',
+    authorText: 'Una persona dirige RunFps: el editor de RunFps. Sin equipo ni credenciales inventadas.',
       title: 'Sobre RunFps - Herramienta gratuita de rendimiento gaming',
       description: 'RunFps es una herramienta gratuita de rendimiento gaming centrada en la privacidad. Sin registro, sin seguimiento — solo estimaciones precisas de FPS y comparativas de hardware.',
       heading: 'Sobre RunFps',
@@ -1854,7 +1862,7 @@ export const translations = {
       privacyText: 'Cada cálculo se ejecuta en tu navegador. No recopilamos datos personales, no usamos análisis y no tenemos cuentas. Consulta nuestra {privacy} para más detalles.',
       builtForGamersText: 'Ya sea que estés construyendo un nuevo PC, actualizando el actual o simplemente tengas curiosidad sobre cómo funcionará un juego — RunFps te da los datos que necesitas para tomar decisiones informadas.',
       privacyLink: 'Política de privacidad',
-      regularUpdates: 'Actualizado cada mes',
+      regularUpdates: 'Actualizaciones de datos',
       regularUpdatesText: 'Los cambios en los datos de hardware y juegos se registran en los datos de origen. No se promete ninguna frecuencia de actualización.'
     },
     methodology: {
@@ -2344,6 +2352,8 @@ export const translations = {
       }
     },
     about: {
+    authorTitle: 'Quem gere',
+    authorText: 'Uma pessoa gere o RunFps: o editor RunFps. Sem equipa e sem credenciais inventadas.',
       title: 'Sobre o RunFps - Ferramenta Gratuita para PC Gamer',
       description: 'RunFps é ferramenta gratuita e privada para desempenho em jogos. Sem cadastro, sem rastreio — só FPS real e comparativos.',
       heading: 'Sobre o RunFps',
@@ -2355,7 +2365,7 @@ export const translations = {
       privacyText: 'Seu hardware fica no seu aparelho. Sem analytics, sem contas, sem rastreio. Mais em {privacy}.',
       builtForGamersText: 'Montando PC novo, espremendo mais FPS do atual ou só conferindo antes de comprar — o RunFps te dá números diretos para decidir.',
       privacyLink: 'Política de Privacidade',
-      regularUpdates: 'Atualizado todo mês',
+      regularUpdates: 'Atualizações de dados',
       regularUpdatesText: 'As alterações nos dados de hardware e jogos ficam registadas nos dados de origem. Nenhuma frequência de atualização é prometida.'
     },
     methodology: {

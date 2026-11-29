@@ -8,3 +8,6 @@ Per the master prompt's DRIVER, human input items are never asked during this ru
 | HI-9 | no — Google Analytics and the consent banner removed | If GA must stay, revert Phase 1 step 1.3 and add its hosts back to the CSP. |
 | HI-2 | `2026-10-19` from `git log -1 --format=%cs -- src/data`; labeled "data last changed", never "reviewed" | Confirm this is the date you want shown as the last data change. |
 | HI-8 | keep both duplicate games with distinct titles and self-canonicals | If you prefer a merge, say so; the old slugs can then 301 to the kept pages. |
+| HI-3 | no cadence — `meta.json.cadence = "none"`; all "monthly / next update" promises removed | Confirm you do not want a published update schedule. |
+| HI-5 | exact text: "The per-game reference points are modeled estimates maintained by the site owner. Their individual sources are not published yet." | If you can publish the sources, replace this paragraph with a sourced one. |
+| HI-6 | "The RunFps editor"; one person runs the site; no Person JSON-LD, no invented bio or email | If you want a named byline or bio, supply the exact wording. |
