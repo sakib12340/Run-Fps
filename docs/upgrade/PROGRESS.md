@@ -1,6 +1,6 @@
 # RunFps upgrade ledger
 
-NEXT: Phase 5 step 5.0 (golden file), then 5.1 fonts. Phases 0-4 are DONE and committed on `upgrade/all`; a fresh session should re-read this ledger and the PHASE-5 section before continuing.
+NEXT: Phase 6 step 6.1 (Detect my PC). Phases 0-5 are DONE and committed on `upgrade/all`; a fresh session should re-read this ledger and the PHASE-6 section before continuing.
 
 Branch: `upgrade/phase-0` (created from `main` at `e5c986c`). One phase per session; report and stop at the end of each.
 
@@ -27,6 +27,14 @@ Gate results:
 - `docs/upgrade/BASELINE.md` and `PROGRESS.md` exist -> PASS
 - `git status --short` empty -> PASS after final commit
 - Lighthouse -> NOT MEASURED (manual step in BASELINE.md)
+
+## 2026-11-29 — Phase 5: performance and engine consolidation — DONE
+
+Commits: `534f65e` (5.0 golden), `8269551` (5.1 fonts), `9b429b3`, `2a0ce5d`, `3f5c9cf`, `d3b5e50`, `1d32fde` (5.6), `phase-5.report`.
+Gate: `npm test` 4/4 pass including `golden.json outputs are unchanged`; build 0 errors, check 0 errors; `npm run audit` 10 errors (only pre-existing 404/500 hreflang). `/en/calculator/` HTML 392,918 -> 101,034 bytes. Static element count ~374.
+5.7: CSS delivery experiment NOT VERIFIED (no Chrome for 3-run Lighthouse); `inlineStylesheets: 'always'` kept. 5.9: Lighthouse before/after NOT MEASURED. Both recorded in HUMAN-TODO.md.
+Ruling: `npm test` uses `node --test tests/*.test.mjs` because Node 24 treats `node --test tests/` as a module path here.
+Known engine observations recorded for the human, not changed: none found that break golden equality; the frame-cap and bottleneck invariants pass.
 
 ## 2026-11-29 — Phase 4: data honesty and trust layer — DONE
 

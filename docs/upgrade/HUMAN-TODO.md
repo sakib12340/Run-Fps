@@ -14,6 +14,18 @@ Manual verification, on a machine with Chrome:
 4. If clean, enable `security.csp: { script: 'inline' }` (hash mode) in `astro.config.mjs`, rebuild, and repeat the check before removing `'unsafe-inline'` from `script-src` in `public/_headers`.
 5. Turn off Cloudflare's "JavaScript Detections" setting in the dashboard; its injected inline script would be blocked by a hash-only policy.
 
+## Phase 5.7 — CSS delivery experiment (NOT VERIFIED)
+
+No Chrome, so the 3-run mobile comparison of `inlineStylesheets: 'always'` vs `'auto'` could not be run. On a machine with Chrome: set `inlineStylesheets: 'auto'` in `astro.config.mjs`, build, run Lighthouse mobile 3 times on `/en/`, `/en/calculator/`, `/en/games/cyberpunk-2077/`, record scores plus repeat-view transfer size, and keep the better setting. The current file keeps `'always'`.
+
+## Phase 5.9 — Lighthouse before/after (NOT MEASURED)
+
+Run the Phase 0 protocol (mobile median of 3, desktop 1) on the six URLs and paste the scores into `docs/upgrade/reports/PHASE-5.md`. Also check CLS is 0 and DOM size under 700 for `/en/calculator/`.
+
+## Phase 5.1 — font subsetting (NOT VERIFIED)
+
+See the Phase 5.1 note below; pyftsubset is absent and was not installed.
+
 ## Phase 3 — after deploy
 
 Resubmit `/sitemap-index.xml` in Google Search Console. Do NOT use the Removals tool; Google needs weeks to recrawl. Watch English detail pages for impressions before considering `INDEX_NON_EN_DETAIL = true`.
