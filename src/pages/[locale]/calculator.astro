@@ -2,6 +2,7 @@
 import Layout from '../../layouts/Layout.astro';
 import { Icon } from 'astro-icon/components';
 import { useTranslations, locales } from '../../i18n/utils.js';
+import meta from '../../data/meta.json';
 import gpusData from '../../data/gpus.json';
 import cpusData from '../../data/cpus.json';
 import gamesData from '../../data/games.json';
@@ -41,6 +42,11 @@ const ui = {
   exportPc: t('misc.exportPc'),
   importPc: t('misc.importPc'),
   profileError: t('misc.profileError'),
+  copyLink: t('misc.copyLink'),
+  linkCopied: t('misc.linkCopied'),
+  downloadImage: t('misc.downloadImage'),
+  estimateLabel: t('misc.estimateLabel'),
+  dataDate: meta.dataUpdated,
   estimateType: t('games.detail.estimateType', { type: '{type}' }),
   classBased: t('games.detail.classBased'),
   gameSpecific: t('games.detail.gameSpecific'),
@@ -251,6 +257,11 @@ const ui = {
       </div>
     </div>
     <div id="results" class="hidden space-y-4" aria-live="polite" tabindex="-1">
+      <div class="flex flex-wrap gap-2">
+        <button type="button" id="copy-link" class="inline-flex items-center min-h-12 px-4 py-2 bg-transparent text-mid-gray dark:text-dark-mid-gray rounded-md border border-hairline dark:border-dark-hairline text-sm cursor-pointer transition-colors duration-120">{ui.copyLink}</button>
+        <button type="button" id="download-image" class="inline-flex items-center min-h-12 px-4 py-2 bg-transparent text-mid-gray dark:text-dark-mid-gray rounded-md border border-hairline dark:border-dark-hairline text-sm cursor-pointer transition-colors duration-120">{ui.downloadImage}</button>
+        <span id="share-status" class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono self-center" aria-live="polite"></span>
+      </div>
       <p id="estimate-note" class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono"></p>
       <div class="card text-center">
         <div class="flex items-center justify-center gap-4">
@@ -788,6 +799,44 @@ $('res-slider')?.addEventListener('input', function() {
       sp.className = i === parseInt(slider.value, 10) ? 'text-ink dark:text-dark-ink font-medium' : '';
     });
   }, 75);
+});
+
+// Shareable results: the URL query is updated by updateUrl() on calculate.
+const shareStatus = document.getElementById('share-status');
+document.getElementById('copy-link')?.addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(location.href);
+    shareStatus.textContent = i18n.linkCopied;
+  } catch {
+    shareStatus.textContent = location.href;
+  }
+});
+document.getElementById('download-image')?.addEventListener('click', () => {
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = 1200;
+    canvas.height = 630;
+    const ctx = canvas.getContext('2d');
+    const styles = getComputedStyle(document.body);
+    ctx.fillStyle = styles.backgroundColor;
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = styles.color;
+    ctx.font = '600 64px sans-serif';
+    ctx.fillText('RunFps', 80, 120);
+    ctx.font = '32px sans-serif';
+    ctx.fillText(i18n.estimateLabel, 80, 185);
+    ctx.font = '700 120px sans-serif';
+    ctx.fillText(`${$('fps-number').textContent} FPS`, 80, 350);
+    ctx.font = '28px sans-serif';
+    ctx.fillText(`${_lastGame?.title ?? ''} · ${_lastGpu?.name ?? ''} · ${_lastCpu?.name ?? ''}`, 80, 450);
+    ctx.fillText(`${i18n.estimateLabel} · data last changed: ${i18n.dataDate}`, 80, 515);
+    const link = document.createElement('a');
+    link.download = 'runfps-estimate.png';
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+  } catch {
+    shareStatus.textContent = i18n.profileError;
+  }
 });
 
 // My PC profile: local-only, storage-blocked safe.

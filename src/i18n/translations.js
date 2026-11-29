@@ -499,6 +499,10 @@ export const translations = {
       checkFps: 'Check Your FPS'
     },
     misc: {
+    copyLink: 'Copy link',
+    linkCopied: 'Link copied.',
+    downloadImage: 'Download result image',
+    estimateLabel: 'Estimate',
     savePc: 'Save my PC',
     profileSaved: 'Saved. Your selections stay on this device.',
     resetPc: 'Reset',
@@ -1015,6 +1019,10 @@ export const translations = {
       checkFps: 'FPS prüfen'
     },
     misc: {
+    copyLink: 'Link kopieren',
+    linkCopied: 'Link kopiert.',
+    downloadImage: 'Ergebnisbild herunterladen',
+    estimateLabel: 'Schätzung',
     savePc: 'Meinen PC speichern',
     profileSaved: 'Gespeichert. Deine Auswahl bleibt auf diesem Gerät.',
     resetPc: 'Zurücksetzen',
@@ -1531,6 +1539,10 @@ export const translations = {
       checkFps: 'Vérifie tes FPS'
     },
     misc: {
+    copyLink: 'Copier le lien',
+    linkCopied: 'Lien copié.',
+    downloadImage: 'Télécharger l’image du résultat',
+    estimateLabel: 'Estimation',
     savePc: 'Enregistrer mon PC',
     profileSaved: 'Enregistré. Vos sélections restent sur cet appareil.',
     resetPc: 'Réinitialiser',
@@ -2047,6 +2059,10 @@ export const translations = {
       checkFps: 'Comprueba tus FPS'
     },
     misc: {
+    copyLink: 'Copiar enlace',
+    linkCopied: 'Enlace copiado.',
+    downloadImage: 'Descargar imagen del resultado',
+    estimateLabel: 'Estimación',
     savePc: 'Guardar mi PC',
     profileSaved: 'Guardado. Tus selecciones permanecen en este dispositivo.',
     resetPc: 'Restablecer',
@@ -2562,6 +2578,10 @@ export const translations = {
       checkFps: 'Ver meu FPS'
     },
     misc: {
+    copyLink: 'Copiar ligação',
+    linkCopied: 'Ligação copiada.',
+    downloadImage: 'Descarregar imagem do resultado',
+    estimateLabel: 'Estimativa',
     savePc: 'Guardar o meu PC',
     profileSaved: 'Guardado. As suas seleções ficam neste dispositivo.',
     resetPc: 'Repor',
