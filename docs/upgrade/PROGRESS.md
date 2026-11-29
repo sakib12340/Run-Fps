@@ -1,6 +1,6 @@
 # RunFps upgrade ledger
 
-NEXT: Phase 4 step 4.1 (vocabulary: stop calling modeled output "benchmarks"). Phases 0-3 are DONE and committed on `upgrade/all`; a fresh session should re-read this ledger and the PHASE-4 section before continuing.
+NEXT: Phase 5 step 5.0 (golden file), then 5.1 fonts. Phases 0-4 are DONE and committed on `upgrade/all`; a fresh session should re-read this ledger and the PHASE-5 section before continuing.
 
 Branch: `upgrade/phase-0` (created from `main` at `e5c986c`). One phase per session; report and stop at the end of each.
 
@@ -27,6 +27,12 @@ Gate results:
 - `docs/upgrade/BASELINE.md` and `PROGRESS.md` exist -> PASS
 - `git status --short` empty -> PASS after final commit
 - Lighthouse -> NOT MEASURED (manual step in BASELINE.md)
+
+## 2026-11-29 — Phase 4: data honesty and trust layer — DONE
+
+Commits: `c214605` (4.1), `0e40235` (4.2), `3a54d38` (4.3), `148d02f` (4.4), `9f89717` (4.5), `b9d3be6` (4.6-4.7).
+Gate: audit `Summary: 10 error(s), 26 warning(s)` (only pre-existing 404/500 hreflang); `measured.json: PASS (0 rows)`; build 0 errors, check 0 errors. Accessibility label fix and screenshots NOT VERIFIED (no Chrome).
+Ruling: audit rule h skips `/blog/` pages because real post titles contain month-year literals; it still scans translations.js for cadence strings. Cost: a cadence promise placed directly inside a blog post body would not be flagged.
 
 ## 2026-11-29 — Phase 3: index diet and locale policy — DONE
 
