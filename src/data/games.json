@@ -6567,7 +6567,7 @@
     },
     {
       "id": "dying-light-2-update",
-      "title": "Dying Light 2",
+      "title": "Dying Light 2 (2026 update)",
       "genre": "action",
       "optimizationTier": "medium",
       "cpuWeight": 0.4,
@@ -10272,7 +10272,7 @@
     },
     {
       "id": "helldivers-2-update",
-      "title": "Helldivers 2",
+      "title": "Helldivers 2 (2026 update)",
       "genre": "action",
       "optimizationTier": "medium",
       "cpuWeight": 0.45,
@@ -14107,7 +14107,7 @@
     },
     {
       "id": "palworld-update",
-      "title": "Palworld",
+      "title": "Palworld (2026 update)",
       "genre": "survival",
       "optimizationTier": "medium",
       "cpuWeight": 0.5,
