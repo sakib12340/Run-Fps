@@ -16,7 +16,8 @@
     "astro": "astro",
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name=run-fps",
     "test": "node --test tests/*.test.mjs",
-    "import:measured": "node scripts/import-measured.mjs"
+    "import:measured": "node scripts/import-measured.mjs",
+    "similarity": "node scripts/similarity.mjs"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.123",
