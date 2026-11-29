@@ -26,6 +26,11 @@ Gate results:
 - `git status --short` empty -> PASS after final commit
 - Lighthouse -> NOT MEASURED (manual step in BASELINE.md)
 
+## 2026-11-29 — Phase 3: index diet and locale policy — DONE
+
+Commits: `d0c40fd` (3.1-3.3), `c35d32a` (3.5). Step 3.4 needed no change (language switcher already links all locales).
+Gate: sitemap 2,751 -> 627 locs; `hreflang links to noindex pages: 0`; build 0 errors, check 0 errors. Manual Search Console step added to HUMAN-TODO.md.
+
 ## 2026-11-29 — Phase 2: technical SEO and crawlability — DONE
 
 Steps 2.1-2.10 complete. Commits: `fd2a36a` (2.1), `841ad5e` (2.2), `13be5e1` (2.3), `62cadac` (2.4), `133e4c9` (2.5), `291d345` (2.6), `b23de8d` (2.7), `243ad83` (2.9), `b48dfce` (2.10). Step 2.8 deferred: no sharp, see HUMAN-TODO.md.
