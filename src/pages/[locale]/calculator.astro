@@ -35,6 +35,12 @@ const ui = {
   detectResult: t('calculator.detectResult', { gpu: '{gpu}', cores: '{cores}', ram: '{ram}' }),
   detectUnknown: t('calculator.detectUnknown'),
   detectUnavailable: t('calculator.detectUnavailable'),
+  savePc: t('misc.savePc'),
+  profileSaved: t('misc.profileSaved'),
+  resetPc: t('misc.resetPc'),
+  exportPc: t('misc.exportPc'),
+  importPc: t('misc.importPc'),
+  profileError: t('misc.profileError'),
   estimateType: t('games.detail.estimateType', { type: '{type}' }),
   classBased: t('games.detail.classBased'),
   gameSpecific: t('games.detail.gameSpecific'),
@@ -95,6 +101,15 @@ const ui = {
       <div class="flex flex-wrap items-center gap-3 mt-3">
         <button type="button" id="detect-pc" class="inline-flex items-center min-h-12 px-4 py-2 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink rounded-md border border-hairline dark:border-dark-hairline text-sm font-medium cursor-pointer transition-colors duration-120 hover:bg-hairline dark:hover:bg-dark-hairline">{ui.detectPc}</button>
         <p id="detect-status" class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono" aria-live="polite"></p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 mt-2">
+        <button type="button" id="save-pc" class="inline-flex items-center min-h-12 px-4 py-2 bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary rounded-md text-sm font-medium cursor-pointer border-0 transition-colors duration-120">{ui.savePc}</button>
+        <button type="button" id="reset-pc" class="inline-flex items-center min-h-12 px-4 py-2 bg-transparent text-mid-gray dark:text-dark-mid-gray rounded-md border border-hairline dark:border-dark-hairline text-sm cursor-pointer transition-colors duration-120">{ui.resetPc}</button>
+        <button type="button" id="export-pc" class="inline-flex items-center min-h-12 px-4 py-2 bg-transparent text-mid-gray dark:text-dark-mid-gray rounded-md border border-hairline dark:border-dark-hairline text-sm cursor-pointer transition-colors duration-120">{ui.exportPc}</button>
+        <label class="inline-flex items-center min-h-12 px-4 py-2 bg-transparent text-mid-gray dark:text-dark-mid-gray rounded-md border border-hairline dark:border-dark-hairline text-sm cursor-pointer transition-colors duration-120">
+          {ui.importPc}<input type="file" id="import-pc" accept="application/json" class="sr-only" />
+        </label>
+        <p id="profile-status" class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono" aria-live="polite"></p>
       </div>
 
       <div id="full-fields" class="space-y-3">
@@ -300,6 +315,7 @@ const ui = {
   import { clientGames, clientGpus, clientCpus } from '../../lib/client-data.js';
   import { calculateFPS } from '../../lib/engine.js';
   import { detectProfile, isMasked } from '../../lib/detect.js';
+  import { loadProfile, saveProfile, clearProfile, exportProfile, importProfile } from '../../lib/profile.js';
   import { esc } from '../../lib/dom.js';
 function fuzzyMatch(text, query) {
   text = text.toLowerCase();
@@ -772,6 +788,75 @@ $('res-slider')?.addEventListener('input', function() {
       sp.className = i === parseInt(slider.value, 10) ? 'text-ink dark:text-dark-ink font-medium' : '';
     });
   }, 75);
+});
+
+// My PC profile: local-only, storage-blocked safe.
+function currentProfile() {
+  const gpu = clientGpus[Number($('gpu').value)]?.id ?? null;
+  const cpu = clientCpus[Number($('cpu').value)]?.id ?? null;
+  const ramGb = Number($('ram-capacity').value) || null;
+  const resolution = $('resolution')?.value ?? null;
+  return { gpu, cpu, ramGb, resolution };
+}
+
+function applyProfile(profile) {
+  for (const [selectId, pool, id] of [['gpu', clientGpus, profile.gpu], ['cpu', clientCpus, profile.cpu]]) {
+    const select = $(selectId);
+    if (!select || !id) continue;
+    const index = pool.findIndex(item => item.id === id);
+    if (index < 0) continue;
+    select.dispatchEvent(new Event('focus'));
+    select.value = String(index);
+    if (!select.dataset.populated) select.dataset.pendingValue = String(index);
+  }
+  if (profile.ramGb) {
+    const ram = $('ram-capacity');
+    const option = ram && [...ram.options].find(o => Number(o.value) === profile.ramGb);
+    if (option) ram.value = option.value;
+  }
+  if (profile.resolution) {
+    const resolution = $('resolution');
+    if (resolution && [...resolution.options].some(o => o.value === profile.resolution)) resolution.value = profile.resolution;
+  }
+}
+
+const profileStatus = document.getElementById('profile-status');
+const savedProfile = loadProfile();
+if (savedProfile) applyProfile(savedProfile);
+
+document.getElementById('save-pc')?.addEventListener('click', () => {
+  const ok = saveProfile(currentProfile());
+  profileStatus.textContent = ok ? i18n.profileSaved : i18n.profileError;
+});
+document.getElementById('reset-pc')?.addEventListener('click', () => {
+  clearProfile();
+  profileStatus.textContent = i18n.profileSaved;
+});
+document.getElementById('export-pc')?.addEventListener('click', () => {
+  try {
+    const blob = new Blob([exportProfile(currentProfile())], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'runfps-my-pc.json';
+    link.click();
+    URL.revokeObjectURL(url);
+  } catch {
+    profileStatus.textContent = i18n.profileError;
+  }
+});
+document.getElementById('import-pc')?.addEventListener('change', async (event) => {
+  const file = event.target.files?.[0];
+  if (!file) return;
+  try {
+    const profile = importProfile(await file.text());
+    if (!profile) throw new Error('invalid profile');
+    applyProfile(profile);
+    saveProfile(profile);
+    profileStatus.textContent = i18n.profileSaved;
+  } catch {
+    profileStatus.textContent = i18n.profileError;
+  }
 });
 
 // Opt-in detection: nothing runs until the visitor clicks the button.

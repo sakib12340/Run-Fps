@@ -499,6 +499,14 @@ export const translations = {
       checkFps: 'Check Your FPS'
     },
     misc: {
+    savePc: 'Save my PC',
+    profileSaved: 'Saved. Your selections stay on this device.',
+    resetPc: 'Reset',
+    exportPc: 'Export profile',
+    importPc: 'Import profile',
+    profileError: 'Storage is unavailable — the site still works.',
+    onYourPc: 'On your PC: about {fps} FPS',
+    profileMissing: 'Set up My PC in the calculator to see a personalized estimate.',
       skipToContent: 'Skip to main content',
       scrollToTop: 'Scroll to top',
       search: 'Search',
@@ -1007,6 +1015,14 @@ export const translations = {
       checkFps: 'FPS prüfen'
     },
     misc: {
+    savePc: 'Meinen PC speichern',
+    profileSaved: 'Gespeichert. Deine Auswahl bleibt auf diesem Gerät.',
+    resetPc: 'Zurücksetzen',
+    exportPc: 'Profil exportieren',
+    importPc: 'Profil importieren',
+    profileError: 'Speicher ist nicht verfügbar — die Website funktioniert trotzdem.',
+    onYourPc: 'Auf deinem PC: etwa {fps} FPS',
+    profileMissing: 'Richte Meinen PC im Rechner ein, um eine persönliche Schätzung zu sehen.',
       skipToContent: 'Zum Inhalt springen',
       scrollToTop: 'Nach oben scrollen',
       search: 'Suche',
@@ -1515,6 +1531,14 @@ export const translations = {
       checkFps: 'Vérifie tes FPS'
     },
     misc: {
+    savePc: 'Enregistrer mon PC',
+    profileSaved: 'Enregistré. Vos sélections restent sur cet appareil.',
+    resetPc: 'Réinitialiser',
+    exportPc: 'Exporter le profil',
+    importPc: 'Importer le profil',
+    profileError: 'Le stockage est indisponible — le site fonctionne quand même.',
+    onYourPc: 'Sur ton PC : environ {fps} FPS',
+    profileMissing: 'Configure Mon PC dans le calculateur pour voir une estimation personnalisée.',
       skipToContent: 'Aller au contenu',
       scrollToTop: 'Retour en haut',
       search: 'Rechercher',
@@ -2023,6 +2047,14 @@ export const translations = {
       checkFps: 'Comprueba tus FPS'
     },
     misc: {
+    savePc: 'Guardar mi PC',
+    profileSaved: 'Guardado. Tus selecciones permanecen en este dispositivo.',
+    resetPc: 'Restablecer',
+    exportPc: 'Exportar perfil',
+    importPc: 'Importar perfil',
+    profileError: 'El almacenamiento no está disponible — el sitio sigue funcionando.',
+    onYourPc: 'En tu PC: unos {fps} FPS',
+    profileMissing: 'Configura Mi PC en la calculadora para ver una estimación personalizada.',
       skipToContent: 'Saltar al contenido',
       scrollToTop: 'Volver arriba',
       search: 'Buscar',
@@ -2530,6 +2562,14 @@ export const translations = {
       checkFps: 'Ver meu FPS'
     },
     misc: {
+    savePc: 'Guardar o meu PC',
+    profileSaved: 'Guardado. As suas seleções ficam neste dispositivo.',
+    resetPc: 'Repor',
+    exportPc: 'Exportar perfil',
+    importPc: 'Importar perfil',
+    profileError: 'O armazenamento está indisponível — o site continua a funcionar.',
+    onYourPc: 'No seu PC: cerca de {fps} FPS',
+    profileMissing: 'Configure o Meu PC na calculadora para ver uma estimativa personalizada.',
       skipToContent: 'Pular para o conteúdo',
       scrollToTop: 'Voltar ao topo',
       search: 'Buscar',

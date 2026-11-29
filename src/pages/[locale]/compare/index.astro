@@ -275,7 +275,6 @@ function updateResults() {
 
   const fpsBody = $('fps-table-body');
   fpsBody.innerHTML = topGames.map(game => {
-    const engine = window.RunFpsEngine;
     if (!engine) return '';
     const config = { ramCapacity: 16, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual', storage: 'nvme', resolution: '1080p', preset: 'high', rtEnabled: false, upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144, vramLimit: 0, os: 'windows' };
     const res1 = calculateFPS(config, game, isGpu ? item1 : refs.refGpu, isGpu ? refs.refCpu : item1);

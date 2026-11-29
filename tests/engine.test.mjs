@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
 import test from 'node:test';
 import { calculateFPS, calculateBottleneck, optimizeSettings, catmullRomInterpolate } from '../src/lib/engine.js';
 
@@ -46,6 +47,16 @@ test('frame cap is applied last', () => {
   assert.ok(uncapped > 60, 'expected an uncapped result above 60 for this pair');
   assert.equal(capped.avgFps, 60);
   assert.equal(capped.fpsCapped, true);
+});
+
+test('no source still uses the removed browser global', () => {
+  let output;
+  try {
+    output = execFileSync('grep', ['-rl', 'window.RunFpsEngine', 'src'], { encoding: 'utf8' });
+  } catch {
+    output = '';
+  }
+  assert.equal(output.trim(), '', 'window.RunFpsEngine must not remain in src/');
 });
 
 test('there is exactly one bottleneck formula implementation', () => {

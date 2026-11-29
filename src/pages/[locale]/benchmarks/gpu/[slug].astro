@@ -148,14 +148,12 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
   const gpu = JSON.parse(document.getElementById('gpu-data')?.textContent ?? '');
   const cpus = JSON.parse(document.getElementById('cpus-data')?.textContent ?? '');
   const games = JSON.parse(document.getElementById('games-data')?.textContent ?? '');
-  const engine = window.RunFpsEngine;
-  if (!engine) return;
   const config = { ramCapacity: 16, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual', storage: 'nvme', resolution: '1080p', preset: 'high', rtEnabled: false, upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144, vramLimit: 0, os: 'windows' };
   const body = document.getElementById('fps-body');
   if (!body) return;
   body.innerHTML = games.map((game) => {
     const f = cpus.map((c) => {
-      const result = engine.calculateFPS(config, game, gpu, c);
+      const result = calculateFPS(config, game, gpu, c);
       return result.avgFps;
     });
     return `<tr class="border-b border-hairline dark:border-dark-hairline">

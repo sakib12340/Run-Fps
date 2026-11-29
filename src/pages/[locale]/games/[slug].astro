@@ -118,6 +118,10 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
 
   <p class="mt-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono max-w-2xl">{t('games.detail.estimateType', { type: estimateType })} {estimateType === 'class-based' ? t('games.detail.classBased') : t('games.detail.gameSpecific')}</p>
 
+  <div id="on-your-pc" class="mt-3 min-h-6 text-xs text-mid-gray dark:text-dark-mid-gray font-mono max-w-2xl" aria-live="polite">{t('misc.profileMissing')}</div>
+  <script type="application/json" id="games-data" set:html={JSON.stringify(game)}></script>
+  <script type="application/json" id="onpc-i18n" set:html={JSON.stringify({ onYourPc: t('misc.onYourPc', { fps: '{fps}' }), profileMissing: t('misc.profileMissing') })}></script>
+
   {measuredRows.length > 0 && (
     <>
       <script is:inline type="application/json" id="measured-data" set:html={JSON.stringify(measuredRows)}></script>
@@ -266,6 +270,24 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
 
 <script type="module">
   import { calculateFPS } from '../../../lib/engine.js';
+  import { loadProfile } from '../../../lib/profile.js';
+  import { clientGpus, clientCpus } from '../../../lib/client-data.js';
+
+  const onPc = document.getElementById('on-your-pc');
+  const profileCopy = JSON.parse(document.getElementById('onpc-i18n').textContent);
+  const profile = loadProfile();
+  const profileGpu = profile?.gpu ? clientGpus.find(g => g.id === profile.gpu) : null;
+  const profileCpu = profile?.cpu ? clientCpus.find(c => c.id === profile.cpu) : null;
+  if (onPc && profileGpu && profileCpu) {
+    const gameForProfile = JSON.parse(document.getElementById('games-data')?.textContent || 'null') || null;
+    if (gameForProfile) {
+      const result = calculateFPS(
+        { ramCapacity: profile.ramGb || 16, resolution: profile.resolution || '1080p', preset: 'high' },
+        gameForProfile, profileGpu, profileCpu
+      );
+      onPc.textContent = profileCopy.onYourPc.replace('{fps}', String(result.avgFps));
+    }
+  }
   const dataEl = document.getElementById('measured-data');
   if (dataEl) {
     const rows = JSON.parse(dataEl.textContent);
@@ -278,7 +300,7 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
       const gpu = gpuMap[row.gpu], cpu = cpuMap[row.cpu];
       if (!gpu || !cpu) continue;
       const config = { ramCapacity: row.ramGb, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual', storage: 'nvme', resolution: row.resolution, preset: row.preset, rtEnabled: false, upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144, vramLimit: 0, os: row.os };
-      const estimate = window.RunFpsEngine?.calculateFPS(config, game, gpu, cpu)?.avgFps;
+      const estimate = calculateFPS(config, game, gpu, cpu)?.avgFps;
       const diff = estimate ? Math.round((row.avgFps / estimate - 1) * 100) : null;
       parts.push(`Measured ${row.date} with ${row.tool}: ${row.avgFps} FPS` + (diff === null ? '' : ` (${diff >= 0 ? '+' : ''}${diff}% vs estimate)`));
     }
