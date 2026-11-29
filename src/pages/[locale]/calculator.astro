@@ -39,6 +39,7 @@ const ui = {
   savePc: t('misc.savePc'),
   profileSaved: t('misc.profileSaved'),
   resetPc: t('misc.resetPc'),
+  resetConfirm: t('misc.resetConfirm'),
   exportPc: t('misc.exportPc'),
   importPc: t('misc.importPc'),
   profileError: t('misc.profileError'),
@@ -46,7 +47,7 @@ const ui = {
   linkCopied: t('misc.linkCopied'),
   downloadImage: t('misc.downloadImage'),
   estimateLabel: t('misc.estimateLabel'),
-  dataDate: meta.dataUpdated,
+  dataDate: new Date(`${meta.dataUpdated}T00:00:00Z`).toLocaleDateString(locale, { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' }),
   derivedGpu: t('misc.derivedGpu'),
   estimateType: t('games.detail.estimateType', { type: '{type}' }),
   classBased: t('games.detail.classBased'),
@@ -574,10 +575,16 @@ function showResults(result, gpu, cpu, game, config) {
 
   const fpsEl = $('fps-number');
   const targetFps = result.avgFps;
-  fpsEl.style.animation = 'none';
-  fpsEl.offsetHeight;
-  fpsEl.style.animation = 'count-up 300ms ease-out';
-  animateCounter(fpsEl, targetFps, 300);
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    fpsEl.textContent = String(targetFps);
+  } else {
+    fpsEl.style.animation = 'none';
+    requestAnimationFrame(() => {
+      fpsEl.style.animation = 'count-up 300ms ease-out';
+      animateCounter(fpsEl, targetFps, 300);
+    });
+  }
 
   $('fps-label').textContent = i18n.averageFps;
   const estimateType = i18n.estimateTypes[game.id] || 'class-based';
@@ -888,6 +895,7 @@ document.getElementById('save-pc')?.addEventListener('click', () => {
   profileStatus.textContent = ok ? i18n.profileSaved : i18n.profileError;
 });
 document.getElementById('reset-pc')?.addEventListener('click', () => {
+  if (!window.confirm(i18n.resetConfirm)) return;
   clearProfile();
   profileStatus.textContent = i18n.profileSaved;
 });

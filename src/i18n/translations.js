@@ -499,6 +499,7 @@ export const translations = {
       checkFps: 'Check Your FPS'
     },
     misc: {
+    resetConfirm: 'Reset your saved PC profile? You can save it again after resetting.',
     derivedGpu: 'Estimated from CPU data.',
     copyLink: 'Copy link',
     linkCopied: 'Link copied.',
@@ -1020,6 +1021,7 @@ export const translations = {
       checkFps: 'FPS prüfen'
     },
     misc: {
+    resetConfirm: 'Gespeichertes PC-Profil zurücksetzen? Du kannst es danach erneut speichern.',
     derivedGpu: 'Aus CPU-Daten geschätzt.',
     copyLink: 'Link kopieren',
     linkCopied: 'Link kopiert.',
@@ -1541,6 +1543,7 @@ export const translations = {
       checkFps: 'Vérifie tes FPS'
     },
     misc: {
+    resetConfirm: 'Réinitialiser votre profil PC enregistré ? Vous pourrez l’enregistrer à nouveau.',
     derivedGpu: 'Estimé à partir des données CPU.',
     copyLink: 'Copier le lien',
     linkCopied: 'Lien copié.',
@@ -2062,6 +2065,7 @@ export const translations = {
       checkFps: 'Comprueba tus FPS'
     },
     misc: {
+    resetConfirm: '¿Restablecer tu perfil de PC guardado? Puedes guardarlo de nuevo después.',
     derivedGpu: 'Estimado a partir de datos de CPU.',
     copyLink: 'Copiar enlace',
     linkCopied: 'Enlace copiado.',
@@ -2582,6 +2586,7 @@ export const translations = {
       checkFps: 'Ver meu FPS'
     },
     misc: {
+    resetConfirm: 'Repor o perfil do PC guardado? Pode voltar a guardá-lo depois.',
     derivedGpu: 'Estimado a partir de dados da CPU.',
     copyLink: 'Copiar ligação',
     linkCopied: 'Ligação copiada.',
