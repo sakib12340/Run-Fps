@@ -234,6 +234,8 @@ export const translations = {
       gpu: {
         title: 'GPU Benchmarks - Performance Rankings',
         description: 'Compare {count} GPUs ranked by gaming performance.',
+        detailTitle: '{name} FPS Estimates and Gaming Performance',
+        detailDescription: '{name} gaming performance: estimated FPS in {n} popular games, best GPU pairings and upgrade options.',
         heading: 'GPU Benchmarks',
         subtitle: 'See how {count} GPUs rank for gaming — scores, specs, and what each card is best suited for.',
         allBrands: 'All',
@@ -259,6 +261,8 @@ export const translations = {
       cpu: {
         title: 'CPU Benchmarks - Performance Rankings',
         description: 'Compare CPUs ranked by gaming performance.',
+        detailTitle: '{name} FPS Estimates and Gaming Performance',
+        detailDescription: '{name} gaming performance: estimated FPS in {n} popular games, best GPU pairings and upgrade options.',
         heading: 'CPU Benchmarks',
         subtitle: 'See how {count} CPUs rank for gaming — scores, specs, and how they perform in real games.',
         allBrands: 'All',
@@ -298,7 +302,7 @@ export const translations = {
       },
       detail: {
         title: '{game}: How Many FPS? Estimates & System Requirements',
-        description: 'How many FPS will you get in {game}? Estimates across 5 hardware tiers at 1080p and 1440p. Requirements: {ram}GB RAM, {vram}GB VRAM.',
+        description: 'How many FPS will you get in {game}? Estimates across 5 hardware tiers at 1080p. Requirements: {ram}GB RAM, {vram}GB VRAM.',
         fpsEstimates: 'FPS Estimates',
         estimatedFps: 'Estimated frames per second across presets',
         tier: 'Tier',
@@ -733,6 +737,8 @@ export const translations = {
       gpu: {
         title: 'GPU-Benchmarks - Leistungsrangliste',
         description: 'Vergleiche {count} GPUs nach Spieleleistung geordnet.',
+        detailTitle: '{name} FPS-Schätzungen und Gaming-Leistung',
+        detailDescription: '{name} Gaming-Leistung: geschätzte FPS in {n} beliebten Spielen, beste GPU-Paarungen und Upgrade-Optionen.',
         heading: 'GPU-Benchmarks',
         subtitle: 'Sieh, wie {count} GPUs für Spiele abschneiden — Werte, Spezifikationen und wofür jede Karte am besten geeignet ist.',
         allBrands: 'Alle',
@@ -758,6 +764,8 @@ export const translations = {
       cpu: {
         title: 'CPU-Benchmarks - Leistungsrangliste',
         description: 'Vergleiche CPUs nach Spieleleistung geordnet.',
+        detailTitle: '{name} FPS-Schätzungen und Gaming-Leistung',
+        detailDescription: '{name} Gaming-Leistung: geschätzte FPS in {n} beliebten Spielen, beste GPU-Paarungen und Upgrade-Optionen.',
         heading: 'CPU-Benchmarks',
         subtitle: 'Sieh, wie {count} CPUs für Spiele abschneiden — Werte, Spezifikationen und echte Spieleleistung.',
         allBrands: 'Alle',
@@ -797,7 +805,7 @@ export const translations = {
       },
       detail: {
         title: '{game} - FPS-Schätzungen & Systemanforderungen',
-        description: 'Prüfe FPS-Schätzungen für {game} auf 5 Hardware-Stufen bei 1080p und 1440p. Systemanforderungen: {ram}GB RAM, {vram}GB VRAM.',
+        description: 'Prüfe FPS-Schätzungen für {game} auf 5 Hardware-Stufen bei 1080p. Systemanforderungen: {ram}GB RAM, {vram}GB VRAM.',
         fpsEstimates: 'FPS-Schätzungen',
         estimatedFps: 'Geschätzte Bilder pro Sekunde nach Qualität',
         tier: 'Stufe',
@@ -1226,6 +1234,8 @@ export const translations = {
       gpu: {
         title: 'Benchmarks GPU - Classement des performances',
         description: 'Compare {count} GPUs classés par performances de jeu.',
+        detailTitle: '{name} estimations FPS et performances de jeu',
+        detailDescription: '{name} performances de jeu : FPS estimés dans {n} jeux populaires, meilleures associations GPU et options de mise à niveau.',
         heading: 'Benchmarks GPU',
         subtitle: 'Vois comment {count} GPUs se classent pour le jeu — scores, spécifications et à quoi chaque carte convient le mieux.',
         allBrands: 'Toutes',
@@ -1251,6 +1261,8 @@ export const translations = {
       cpu: {
         title: 'Benchmarks CPU - Classement des performances',
         description: 'Compare les CPUs classés par performances de jeu.',
+        detailTitle: '{name} estimations FPS et performances de jeu',
+        detailDescription: '{name} performances de jeu : FPS estimés dans {n} jeux populaires, meilleures associations GPU et options de mise à niveau.',
         heading: 'Benchmarks CPU',
         subtitle: 'Vois comment {count} CPUs se classent pour le jeu — scores, spécifications et performances réelles.',
         allBrands: 'Toutes',
@@ -1290,7 +1302,7 @@ export const translations = {
       },
       detail: {
         title: '{game} - Estimations FPS et configuration requise',
-        description: 'Vérifie les estimations FPS pour {game} sur 5 niveaux matériels en 1080p et 1440p. Configuration requise : {ram}Go RAM, {vram}Go VRAM.',
+        description: 'Vérifie les estimations FPS pour {game} sur 5 niveaux matériels en 1080p. Configuration requise : {ram}Go RAM, {vram}Go VRAM.',
         fpsEstimates: 'Estimations FPS',
         estimatedFps: 'Images par seconde estimées par qualité',
         tier: 'Niveau',
@@ -1719,6 +1731,8 @@ export const translations = {
       gpu: {
         title: 'Benchmarks GPU - Ranking de rendimiento',
         description: 'Compara {count} GPUs clasificadas por rendimiento gaming.',
+        detailTitle: '{name} estimaciones de FPS y rendimiento en juegos',
+        detailDescription: '{name} rendimiento en juegos: FPS estimados en {n} juegos populares, mejores combinaciones de GPU y opciones de mejora.',
         heading: 'Benchmarks GPU',
         subtitle: 'Mira cómo {count} GPUs se clasifican para gaming — puntuaciones, especificaciones y para qué es mejor cada tarjeta.',
         allBrands: 'Todas',
@@ -1744,6 +1758,8 @@ export const translations = {
       cpu: {
         title: 'Benchmarks CPU - Ranking de rendimiento',
         description: 'Compara CPUs clasificadas por rendimiento gaming.',
+        detailTitle: '{name} estimaciones de FPS y rendimiento en juegos',
+        detailDescription: '{name} rendimiento en juegos: FPS estimados en {n} juegos populares, mejores combinaciones de GPU y opciones de mejora.',
         heading: 'Benchmarks CPU',
         subtitle: 'Mira cómo {count} CPUs se clasifican para gaming — puntuaciones, especificaciones y rendimiento en juegos reales.',
         allBrands: 'Todas',
@@ -1783,7 +1799,7 @@ export const translations = {
       },
       detail: {
         title: '{game} - Estimaciones FPS y requisitos del sistema',
-        description: 'Consulta estimaciones FPS para {game} en 5 niveles de hardware a 1080p y 1440p. Requisitos: {ram}GB RAM, {vram}GB VRAM.',
+        description: 'Consulta estimaciones FPS para {game} en 5 niveles de hardware a 1080p. Requisitos: {ram}GB RAM, {vram}GB VRAM.',
         fpsEstimates: 'Estimaciones FPS',
         estimatedFps: 'Fotogramas por segundo estimados por calidad',
         tier: 'Nivel',
@@ -2212,6 +2228,8 @@ export const translations = {
       gpu: {
         title: 'Benchmarks de GPU - Ranking de Desempenho',
         description: 'Compare {count} GPUs ranqueadas por desempenho em jogos.',
+        detailTitle: '{name} estimativas de FPS e desempenho em jogos',
+        detailDescription: '{name} desempenho em jogos: FPS estimados em {n} jogos populares, melhores combinações de GPU e opções de atualização.',
         heading: 'Benchmarks de GPU',
         subtitle: 'Veja como {count} GPUs se saem em jogos — notas, ficha e para que cada placa é melhor.',
         allBrands: 'Todas',
@@ -2237,6 +2255,8 @@ export const translations = {
       cpu: {
         title: 'Benchmarks de CPU - Ranking de Desempenho',
         description: 'Compare CPUs ranqueadas por desempenho em jogos.',
+        detailTitle: '{name} estimativas de FPS e desempenho em jogos',
+        detailDescription: '{name} desempenho em jogos: FPS estimados em {n} jogos populares, melhores combinações de GPU e opções de atualização.',
         heading: 'Benchmarks de CPU',
         subtitle: 'Veja como {count} CPUs se saem — notas, ficha e desempenho real.',
         allBrands: 'Todas',
@@ -2276,7 +2296,7 @@ export const translations = {
       },
       detail: {
         title: '{game}: Quantos FPS? Estimativas e Requisitos',
-        description: 'Quantos FPS seu PC roda em {game}? Estimativas em 5 tiers em 1080p e 1440p. Requisitos: {ram}GB RAM, {vram}GB VRAM.',
+        description: 'Quantos FPS seu PC roda em {game}? Estimativas em 5 tiers em 1080p. Requisitos: {ram}GB RAM, {vram}GB VRAM.',
         fpsEstimates: 'Estimativas de FPS',
         estimatedFps: 'Frames por segundo estimados por preset',
         tier: 'Tier',

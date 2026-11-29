@@ -52,7 +52,7 @@ const breadcrumbSchema = {
 
 ---
 
-<Layout title={`${cpu.name} - ${t('benchmarks.cpu.title')}`} description={`${cpu.name} ${t('misc.estimatedFps')} ${topGames.length} games.`}>
+<Layout title={t('benchmarks.cpu.detailTitle', { name: cpu.name })} description={t('benchmarks.cpu.detailDescription', { name: cpu.name, n: topGames.length })}>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
 <script is:inline src="/engine.js" type="module"></script>
 

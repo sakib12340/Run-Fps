@@ -55,7 +55,7 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
 }
 ---
 
-<Layout title={`${gpu.name} - ${t('benchmarks.gpu.title')}`} description={`${gpu.name} ${gpu.vram}GB VRAM benchmark. Estimated FPS in ${topGames.length} games at 1080p High.`}>
+<Layout title={t('benchmarks.gpu.detailTitle', { name: gpu.name })} description={t('benchmarks.gpu.detailDescription', { name: gpu.name, n: topGames.length })}>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
 <script is:inline src="/engine.js" type="module"></script>
 
