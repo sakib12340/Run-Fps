@@ -6,10 +6,10 @@ import tailwindcss from '@tailwindcss/vite';
 import icon from 'astro-icon';
 import sitemap from '@astrojs/sitemap';
 import meta from './src/data/meta.json';
-import blog from './src/data/blog.json';
+import blogDatesFile from './src/data/blog-dates.json';
 import { isIndexable, templateFromPath } from './src/config/indexing.js';
 
-const blogPosts = /** @type {Array<{slug: string, date: string}>} */ ('posts' in blog ? blog.posts : blog);
+const blogPosts = Object.entries(blogDatesFile).map(([slug, date]) => ({ slug, date }));
 const blogDates = new Map(blogPosts.map(post => [post.slug, post.date]));
 
 export default defineConfig({

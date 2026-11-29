@@ -1,9 +1,7 @@
 import gamesData from '../data/games.json';
 import { gpus } from '../data/gpus.json';
 import { cpus } from '../data/cpus.json';
-import blog from '../data/blog.json';
-
-const posts = /** @type {Array<{slug: string, title: string}>} */ ("posts" in blog ? blog.posts : blog);
+import { getCollection } from 'astro:content';
 
 const lines = [
   '# RunFps',
@@ -22,8 +20,6 @@ const lines = [
   '',
   '## Guides',
   '',
-  ...posts.map(post => `- [${post.title}](https://runfps.com/en/blog/${post.slug}/)`),
-  '',
   '## About',
   '',
   '- [How We Calculate](https://runfps.com/en/methodology/): GPU/CPU scores, per-game performance curves, RAM, resolution, and preset modeling.',
@@ -33,8 +29,14 @@ const lines = [
   ''
 ];
 
-export function GET(): Response {
-  return new Response(lines.join('\n'), {
+export async function GET(): Promise<Response> {
+  const posts = (await getCollection('blog', entry => !entry.data.draft))
+    .sort((a, b) => b.data.dateModified.localeCompare(a.data.dateModified));
+  const guideLines = posts.map(post => `- [${post.data.title}](https://runfps.com/en/blog/${post.id}/)`);
+  const start = lines.findIndex(line => line === '## Guides');
+  const end = lines.findIndex(line => line === '## About');
+  const output = [...lines.slice(0, start + 1), '', ...guideLines, '', ...lines.slice(end)];
+  return new Response(output.join('\n'), {
     headers: { 'Content-Type': 'text/plain; charset=utf-8' }
   });
 }

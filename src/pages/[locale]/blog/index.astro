@@ -1,7 +1,7 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
+import { getCollection } from 'astro:content';
 import { useTranslations, locales } from '../../../i18n/utils.js';
-import blogData from '../../../data/blog.json';
 
 export async function getStaticPaths() {
   return locales.map(locale => ({ params: { locale } }));
@@ -9,7 +9,8 @@ export async function getStaticPaths() {
 
 const { locale } = Astro.params;
 const { t } = useTranslations(locale);
-const posts = [...blogData.posts].sort((a, b) => b.date.localeCompare(a.date));
+const posts = (await getCollection('blog', entry => !entry.data.draft))
+  .sort((a, b) => b.data.dateModified.localeCompare(a.data.dateModified));
 ---
 
 <Layout title={t('blog.title')} description={t('blog.description')}>
@@ -21,12 +22,12 @@ const posts = [...blogData.posts].sort((a, b) => b.date.localeCompare(a.date));
 
     <div class="space-y-3">
       {posts.map(post => (
-        <a href={`/${locale}/blog/${post.slug}/`} class="card no-underline block group">
+        <a href={`/${locale}/blog/${post.id}/`} class="card no-underline block group">
           <div class="flex items-start justify-between gap-2">
-            <h2 class="font-display font-medium text-base text-ink dark:text-dark-ink leading-snug group-hover:text-ember transition-colors duration-120">{post.title}</h2>
-            <span class="shrink-0 text-xs font-mono text-mid-gray dark:text-dark-mid-gray">{post.date}</span>
+            <h2 class="font-display font-medium text-base text-ink dark:text-dark-ink leading-snug group-hover:text-ember transition-colors duration-120">{post.data.title}</h2>
+            <span class="shrink-0 text-xs font-mono text-mid-gray dark:text-dark-mid-gray">{post.data.dateModified}</span>
           </div>
-          <p class="mt-1.5 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{post.description}</p>
+          <p class="mt-1.5 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{post.data.description}</p>
         </a>
       ))}
     </div>
