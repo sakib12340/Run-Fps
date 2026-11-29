@@ -5,6 +5,11 @@ import tailwindcss from '@tailwindcss/vite';
 
 import icon from 'astro-icon';
 import sitemap from '@astrojs/sitemap';
+import meta from './src/data/meta.json';
+import blog from './src/data/blog.json';
+
+const blogPosts = /** @type {Array<{slug: string, date: string}>} */ ('posts' in blog ? blog.posts : blog);
+const blogDates = new Map(blogPosts.map(post => [post.slug, post.date]));
 
 export default defineConfig({
   site: 'https://runfps.com',
@@ -33,14 +38,26 @@ export default defineConfig({
     icon(),
     sitemap({
       filter: (page) => page !== 'https://runfps.com/' && page !== 'https://runfps.com',
-      lastmod: new Date(),
       serialize(item) {
         const links = item.links ?? [];
         if (!links.some((l) => l.lang === 'x-default')) {
           const en = links.find((l) => l.lang === 'en');
           links.push({ lang: 'x-default', url: en?.url ?? item.url });
         }
-        return { ...item, links };
+        const path = new URL(item.url).pathname;
+        const blogMatch = path.match(/^\/[a-z]{2}\/blog\/([^/]+)\/$/);
+        /** @type {Date | undefined} */
+        let lastmod;
+        if (blogMatch && blogDates.has(blogMatch[1])) {
+          lastmod = new Date(String(blogDates.get(blogMatch[1])));
+        } else if (/^\/[a-z]{2}\/(games|benchmarks)(\/|$)/.test(path)) {
+          lastmod = new Date(meta.dataUpdated);
+        }
+        /** @type {import('@astrojs/sitemap').SitemapItem} */
+        const result = { ...item, links };
+        if (lastmod) result.lastmod = lastmod.toISOString();
+        else delete result.lastmod;
+        return result;
       },
       i18n: {
         defaultLocale: 'en',
