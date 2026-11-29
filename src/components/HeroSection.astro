@@ -20,7 +20,7 @@ const p = (path: string) => `/${locale}${path}`;
     <h1 class="font-display display-xl text-ink dark:text-dark-ink">
       {t('home.heroLine1')} <span class="text-ember">FPS</span>.<br />
       {t('home.heroLine2')}<br />
-      <span class="text-mid-gray dark:text-dark-mid-gray">{t('home.heroLine3')}</span><span aria-hidden="true" id="tw" class="text-ember tw-text"></span><span class="sr-only">{t('home.heroSrGame')}</span>
+      <span class="text-mid-gray dark:text-dark-mid-gray">{t('home.heroLine3')}</span><span class="text-ember">{t('home.heroSrGame')}</span>
     </h1>
     <p class="mt-6 sm:mt-3 text-base text-mid-gray dark:text-dark-mid-gray max-w-lg leading-relaxed">
       {t('home.heroDesc', { games: gameCount })}
@@ -60,45 +60,5 @@ const p = (path: string) => `/${locale}${path}`;
   </div>
 </div>
 
-<style>
-  .tw-text {
-    display: inline-block;
-    min-width: 7ch;
-    text-align: left;
-  }
 
-</style>
-
-<script>
-  (function() {
-    var el = document.getElementById('tw')!;
-    if (!el) return;
-    var words = ['CS2', 'Valorant', 'Fortnite', 'Warzone', 'Apex', 'Rust', 'Minecraft', 'GTA V', 'PUBG', 'Overwatch', 'R6', 'Dota 2', 'LoL', 'Rocket League', 'Genshin', 'Roblox', 'FIFA', 'Deadlock'];
-    var wordIdx = 0, charIdx = 0, isDeleting = false;
-    var speed = 80, deleteSpeed = 35, waitTime = 2000;
-    function tick() {
-      var word = words[wordIdx];
-      if (isDeleting) {
-        el.textContent = word.substring(0, charIdx);
-        charIdx--;
-        if (charIdx < 0) {
-          isDeleting = false;
-          wordIdx = (wordIdx + 1) % words.length;
-          setTimeout(tick, 120);
-          return;
-        }
-        setTimeout(tick, deleteSpeed);
-      } else {
-        el.textContent = word.substring(0, charIdx + 1);
-        charIdx++;
-        if (charIdx >= word.length) {
-          setTimeout(function() { isDeleting = true; tick(); }, waitTime);
-          return;
-        }
-        setTimeout(tick, speed);
-      }
-    }
-    setTimeout(tick, 800);
-  })();
-</script>
 
