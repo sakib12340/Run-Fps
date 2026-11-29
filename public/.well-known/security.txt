@@ -11,4 +11,4 @@ Canonical: https://runfps.com/.well-known/security.txt
 Policy: https://runfps.com/en/contact
 
 # Expiry
-Expires: 2027-01-01T00:00:00.000Z
+Expires: 2027-06-01T00:00:00.000Z

@@ -48,3 +48,9 @@ astro dev --background
 ```
 
 Manage it with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+
+## Security contact expiry
+
+`public/.well-known/security.txt` has an `Expires` field. Renew it at least every 12 months
+(current value: 2027-06-01). Add a calendar reminder before that date.
+
