@@ -18,9 +18,9 @@ Manual verification, on a machine with Chrome:
 
 No Chrome, so the 3-run mobile comparison of `inlineStylesheets: 'always'` vs `'auto'` could not be run. On a machine with Chrome: set `inlineStylesheets: 'auto'` in `astro.config.mjs`, build, run Lighthouse mobile 3 times on `/en/`, `/en/calculator/`, `/en/games/cyberpunk-2077/`, record scores plus repeat-view transfer size, and keep the better setting. The current file keeps `'always'`.
 
-## Phase 5.9 — Lighthouse before/after (NOT MEASURED)
+## Phase 5.9 / Phase 6 — Lighthouse (partially measured)
 
-Run the Phase 0 protocol (mobile median of 3, desktop 1) on the six URLs and paste the scores into `docs/upgrade/reports/PHASE-5.md`. Also check CLS is 0 and DOM size under 700 for `/en/calculator/`.
+Chromium is now available. Single mobile runs in Phase 6 measured home 100/100/100/100, calculator 99/100/100/100, game page 99/100/100/100; calculator CLS 0, DOM 342. The full Phase 0 protocol (mobile median of 3 plus desktop) over all six URLs is still required for the Phase 9 before/after table.
 
 ## Phase 5.1 — font subsetting (NOT VERIFIED)
 

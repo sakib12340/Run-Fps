@@ -1,6 +1,6 @@
 # RunFps upgrade ledger
 
-NEXT: Phase 6 step 6.1 (Detect my PC). Phases 0-5 are DONE and committed on `upgrade/all`; a fresh session should re-read this ledger and the PHASE-6 section before continuing.
+NEXT: Phase 7 step 7.1 (blog to content collection). Phases 0-6 are DONE and committed on `upgrade/all`; a fresh session should re-read this ledger and the PHASE-7 section before continuing.
 
 Branch: `upgrade/phase-0` (created from `main` at `e5c986c`). One phase per session; report and stop at the end of each.
 
@@ -27,6 +27,12 @@ Gate results:
 - `docs/upgrade/BASELINE.md` and `PROGRESS.md` exist -> PASS
 - `git status --short` empty -> PASS after final commit
 - Lighthouse -> NOT MEASURED (manual step in BASELINE.md)
+
+## 2026-11-29 — Phase 6: client-side features — DONE
+
+Commits: `03546c5` (6.1), `192124f` (6.2), `b81dfc1` (6.3), `d5b6a2a` (6.4), `6dbc802` (6.5), plus `4929a75` (bugfix found during 6.2).
+Gate: `npm test` 10/10; Lighthouse mobile (1 run each, Chromium now available) `/en/` 100/100/100/100, `/en/calculator/` 99/100/100/100, `/en/games/cyberpunk-2077/` 99/100/100/100 (perf/a11y/best-practices/seo); calculator CLS 0, DOM 342; network hosts for calculator = `localhost:4321` only; storage-blocked profile test passes.
+Ruling: Phase 5's codemod left four bare `window.RunFpsEngine` references that silently disabled client scripts. A failing regression test was added first, then the references were removed; golden outputs are unchanged. Cost: none known, but browser behavior of those four pages still needs a manual click-through.
 
 ## 2026-11-29 — Phase 5: performance and engine consolidation — DONE
 
