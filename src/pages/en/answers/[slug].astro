@@ -1,0 +1,53 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import { answerPages } from '../../../data/answers.js';
+import meta from '../../../data/meta.json';
+
+export async function getStaticPaths() {
+  return answerPages.map(answer => ({ params: { slug: answer.slug }, props: { answer } }));
+}
+
+const { answer } = Astro.props;
+const words = `${answer.verdict} ${answer.detail} ${answer.tierTable} ${answer.related} ${answer.subjectLine} ${answer.contextLine} ${answer.dataLine}`.split(/\s+/).filter(Boolean).length;
+const indexable = words >= 300;
+const robots = indexable ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, follow';
+const explainer = `Estimated with the site's model from static data; data last changed ${meta.dataUpdated}. This is not a measured benchmark.`;
+---
+
+<Layout title={answer.title} description={answer.description} robots={robots}>
+  <div class="max-w-2xl mx-auto space-y-6">
+    <nav aria-label="Breadcrumb">
+      <ol class="flex items-center gap-1.5 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
+        <li><a href="/en/" class="hover:text-ink dark:hover:text-dark-ink transition-colors">Home</a></li>
+        <li aria-hidden="true">/</li>
+        <li aria-current="page" class="text-ink dark:text-dark-ink truncate max-w-[240px]">{answer.title}</li>
+      </ol>
+    </nav>
+
+    <div>
+      <h1 class="font-display display-xl text-ink dark:text-dark-ink">{answer.title}</h1>
+      <p class="mt-1 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">Data last changed: {meta.dataUpdated} · Estimate, not a measurement</p>
+    </div>
+
+    <article class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed space-y-4">
+      <p>{answer.verdict}</p>
+      <p>{answer.detail}</p>
+      <p>{answer.tierTable}</p>
+      <p>{answer.related}</p>
+      <p>{answer.subjectLine}</p>
+      <p>{answer.contextLine}</p>
+      <p>{answer.dataLine}</p>
+      <p>{explainer}</p>
+      <p>No measured row exists for this combination, so every figure above is a modeled estimate.</p>
+    </article>
+
+    <div>
+      <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-2">Where to go next</h2>
+      <ul class="space-y-2">
+        {answer.links.map(link => (
+          <li><a href={link} class="card no-underline block text-sm font-medium text-ink dark:text-dark-ink hover:text-ember transition-colors duration-120">{link}</a></li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</Layout>

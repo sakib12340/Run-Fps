@@ -8,6 +8,9 @@ import sitemap from '@astrojs/sitemap';
 import meta from './src/data/meta.json';
 import blogDatesFile from './src/data/blog-dates.json';
 import { isIndexable, templateFromPath } from './src/config/indexing.js';
+import { answerPages } from './src/data/answers.js';
+
+const thinAnswers = new Set(answerPages.filter(answer => `${answer.verdict} ${answer.detail} ${answer.tierTable} ${answer.related} ${answer.subjectLine} ${answer.contextLine} ${answer.dataLine}`.split(/\s+/).filter(Boolean).length < 300).map(answer => `https://runfps.com/en/answers/${answer.slug}/`));
 
 const blogPosts = Object.entries(blogDatesFile).map(([slug, date]) => ({ slug, date }));
 const blogDates = new Map(blogPosts.map(post => [post.slug, post.date]));
@@ -40,6 +43,7 @@ export default defineConfig({
     sitemap({
       filter: (page) => {
         if (page === 'https://runfps.com/' || page === 'https://runfps.com') return false;
+        if (thinAnswers.has(page)) return false;
         const url = new URL(page);
         return isIndexable({ locale: url.pathname.split('/')[1] || 'en', template: templateFromPath(url.pathname) });
       },

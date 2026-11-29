@@ -2,12 +2,13 @@
 // other template is indexable in all five locales. See docs/upgrade/INDEXING.md.
 export const INDEX_NON_EN_DETAIL = false;
 
-export type PageTemplate = 'game' | 'gpu' | 'cpu' | 'other';
+export type PageTemplate = 'game' | 'gpu' | 'cpu' | 'answer' | 'other';
 
 export function templateFromPath(pathname: string): PageTemplate {
   if (/^\/[a-z]{2}\/games\/[^/]+\/?$/.test(pathname)) return 'game';
   if (/^\/[a-z]{2}\/benchmarks\/gpu\/[^/]+\/?$/.test(pathname)) return 'gpu';
   if (/^\/[a-z]{2}\/benchmarks\/cpu\/[^/]+\/?$/.test(pathname)) return 'cpu';
+  if (/^\/[a-z]{2}\/answers\/[^/]+\/?$/.test(pathname)) return 'answer';
   return 'other';
 }
 

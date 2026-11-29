@@ -11,6 +11,8 @@ const { currentLocale } = Astro.props;
 const { t } = useTranslations(currentLocale);
 const p = (path: string) => `/${currentLocale}${path}`;
 const pathWithoutLocale = Astro.url.pathname.replace(/^\/[^\/]+/, '') || '/';
+// Answer pages are English-only, so there is no translated equivalent to link to.
+const availableLocales = /^\/answers\//.test(pathWithoutLocale) ? ['en'] : locales;
 ---
 
 <footer class="border-t border-hairline dark:border-dark-hairline bg-surface-alt dark:bg-dark-surface-alt mt-auto">
@@ -37,7 +39,7 @@ const pathWithoutLocale = Astro.url.pathname.replace(/^\/[^\/]+/, '') || '/';
       <div>
         <h2 class="font-display font-semibold text-sm text-ink dark:text-dark-ink mb-3 tracking-tight">{t('footer.language')}</h2>
         <ul class="space-y-0">
-          {locales.map(l => {
+          {availableLocales.map(l => {
             const href = `/${l}${pathWithoutLocale}`;
             const isCurrent = l === currentLocale;
             return (
