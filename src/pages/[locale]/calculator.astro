@@ -47,6 +47,7 @@ const ui = {
   downloadImage: t('misc.downloadImage'),
   estimateLabel: t('misc.estimateLabel'),
   dataDate: meta.dataUpdated,
+  derivedGpu: t('misc.derivedGpu'),
   estimateType: t('games.detail.estimateType', { type: '{type}' }),
   classBased: t('games.detail.classBased'),
   gameSpecific: t('games.detail.gameSpecific'),
@@ -122,6 +123,7 @@ const ui = {
         <div>
           <label for="gpu" class="block text-sm font-medium text-ink dark:text-dark-ink mb-1.5">{t('calculator.gpu')}</label>
           <input type="text" id="gpu-search" placeholder={t('calculator.searchGpu')} class="w-full px-3 py-1.5 mb-1.5 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink text-xs rounded-md border border-hairline dark:border-dark-hairline outline-none focus:border-ember focus:ring-1 focus:ring-ember/30 transition-colors duration-150" />
+          <p id="derived-note" class="hidden mt-1 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">{ui.derivedGpu}</p>
           <select id="gpu" class="w-full px-3 py-2 bg-canvas dark:bg-dark-canvas text-ink dark:text-dark-ink text-sm rounded-md border border-hairline dark:border-dark-hairline outline-none"></select>
         </div>
         <div>
@@ -800,6 +802,14 @@ $('res-slider')?.addEventListener('input', function() {
     });
   }, 75);
 });
+
+const derivedNote = document.getElementById('derived-note');
+function updateDerivedNote() {
+  const gpu = getSelectedValue('gpu', clientGpus);
+  if (derivedNote) derivedNote.classList.toggle('hidden', !gpu?.id?.startsWith('igpu-'));
+}
+document.getElementById('gpu')?.addEventListener('change', updateDerivedNote);
+updateDerivedNote();
 
 // Shareable results: the URL query is updated by updateUrl() on calculate.
 const shareStatus = document.getElementById('share-status');

@@ -499,6 +499,7 @@ export const translations = {
       checkFps: 'Check Your FPS'
     },
     misc: {
+    derivedGpu: 'Estimated from CPU data.',
     copyLink: 'Copy link',
     linkCopied: 'Link copied.',
     downloadImage: 'Download result image',
@@ -1019,6 +1020,7 @@ export const translations = {
       checkFps: 'FPS prüfen'
     },
     misc: {
+    derivedGpu: 'Aus CPU-Daten geschätzt.',
     copyLink: 'Link kopieren',
     linkCopied: 'Link kopiert.',
     downloadImage: 'Ergebnisbild herunterladen',
@@ -1539,6 +1541,7 @@ export const translations = {
       checkFps: 'Vérifie tes FPS'
     },
     misc: {
+    derivedGpu: 'Estimé à partir des données CPU.',
     copyLink: 'Copier le lien',
     linkCopied: 'Lien copié.',
     downloadImage: 'Télécharger l’image du résultat',
@@ -2059,6 +2062,7 @@ export const translations = {
       checkFps: 'Comprueba tus FPS'
     },
     misc: {
+    derivedGpu: 'Estimado a partir de datos de CPU.',
     copyLink: 'Copiar enlace',
     linkCopied: 'Enlace copiado.',
     downloadImage: 'Descargar imagen del resultado',
@@ -2578,6 +2582,7 @@ export const translations = {
       checkFps: 'Ver meu FPS'
     },
     misc: {
+    derivedGpu: 'Estimado a partir de dados da CPU.',
     copyLink: 'Copiar ligação',
     linkCopied: 'Ligação copiada.',
     downloadImage: 'Descarregar imagem do resultado',

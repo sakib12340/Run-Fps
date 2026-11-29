@@ -17,5 +17,28 @@ export const clientGames = gamesData.games.map(game => ({
   settingsImpact: game.settingsImpact
 }));
 
-export const clientGpus = gpus;
+// Integrated GPUs are not in gpus.json. Derive one entry per distinct
+// (brand, igpuScore) pair actually present in cpus.json. The score is the
+// existing CPU value; the VRAM heuristic matches the calculator's existing
+// iGPU fallback, so no new number is invented.
+const igpuFamilies = new Map();
+for (const cpu of cpus) {
+  if (!cpu.igpuScore) continue;
+  const key = `${cpu.brand}-${cpu.igpuScore}`;
+  if (igpuFamilies.has(key)) continue;
+  igpuFamilies.set(key, {
+    id: `igpu-${key}`,
+    name: `${cpu.brand === 'intel' ? 'Intel' : 'AMD'} iGPU (score ${cpu.igpuScore})`,
+    brand: cpu.brand,
+    generation: 'integrated',
+    tier: 'integrated',
+    score: cpu.igpuScore,
+    vram: cpu.igpuScore >= 20 ? 4 : cpu.igpuScore >= 10 ? 2 : 1,
+    tdp: 0,
+    launchYear: null,
+    source: 'derived from CPU data'
+  });
+}
+
+export const clientGpus = [...gpus, ...igpuFamilies.values()];
 export const clientCpus = cpus;
