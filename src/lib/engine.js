@@ -143,9 +143,5 @@ export function optimizeSettings(currentFps, targetFps, game) {
   return { canReach: fps >= targetFps, changes, finalFps: Math.round(fps), qualityImpact: changes.length > 2 ? Math.max(0, 100 - changes.length * 8) : 100 };
 }
 
-window.RunFpsEngine = {
-  calculateFPS, catmullRomInterpolate, calculateBottleneck,
-  optimizeSettings
-};
 
 

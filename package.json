@@ -14,7 +14,8 @@
     "audit:strict": "node scripts/lint-innerhtml.mjs && node scripts/audit-dist.mjs --strict",
     "validate:measured": "node scripts/validate-measured.mjs",
     "astro": "astro",
-    "deploy": "npm run build && npx wrangler pages deploy dist --project-name=run-fps"
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name=run-fps",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.123",

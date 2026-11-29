@@ -1,4 +1,5 @@
 ---
+import { catmullRomInterpolate, calculateFPS } from '../../../../lib/engine.js';
 import Layout from '../../../../layouts/Layout.astro';
 import { useTranslations, locales } from '../../../../i18n/utils.js';
 import { cpus } from '../../../../data/cpus.json';
@@ -21,21 +22,8 @@ const { t } = useTranslations(locale);
 const topGpus = [...gpus].sort((a, b) => b.score - a.score).slice(0, 4);
 const topGames = games.slice(0, 8);
 // master-code: duplicated engine math for SSR first-paint; client engine.js stays authoritative
-function interpolate(point: number, curve: any[]) {
-  const sorted = [...curve].sort((a: any, b: any) => a.gpuScore - b.gpuScore);
-  if (point <= sorted[0].gpuScore) return sorted[0].fps;
-  if (point >= sorted[sorted.length - 1].gpuScore) return sorted[sorted.length - 1].fps;
-  let i = 0;
-  while (i < sorted.length - 1 && sorted[i + 1].gpuScore <= point) i++;
-  if (i === 0) i = 1;
-  if (i >= sorted.length - 1) i = sorted.length - 2;
-  const p0 = sorted[i - 1], p1 = sorted[i], p2 = sorted[i + 1], p3 = sorted[Math.min(i + 2, sorted.length - 1)];
-  const t = (point - p1.gpuScore) / (p2.gpuScore - p1.gpuScore);
-  const t2 = t * t, t3 = t2 * t;
-  return 0.5 * ((2 * p1.fps) + (-p0.fps + p2.fps) * t + (2 * p0.fps - 5 * p1.fps + 4 * p2.fps - p3.fps) * t2 + (-p0.fps + 3 * p1.fps - 3 * p2.fps + p3.fps) * t3);
-}
 function ssrFps(game: any, gpuItem: any, cpuItem: any) {
-  const base = interpolate(gpuItem.score, game.performanceCurve);
+  const base = catmullRomInterpolate(gpuItem.score, game.performanceCurve);
   const cpuFactor = 1.0 - (game.cpuWeight * (1.0 - cpuItem.score / 100));
   return Math.round(base * cpuFactor * 1.0);
 }
@@ -54,7 +42,6 @@ const breadcrumbSchema = {
 
 <Layout title={t('benchmarks.cpu.detailTitle', { name: cpu.name })} description={t('benchmarks.cpu.detailDescription', { name: cpu.name, n: topGames.length })}>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-<script is:inline src="/engine.js" type="module"></script>
 
 <script type="application/json" id="cpu-data" set:html={JSON.stringify(cpu)}></script>
 <script type="application/json" id="gpus-data" set:html={JSON.stringify(topGpus)}></script>
@@ -152,6 +139,7 @@ const breadcrumbSchema = {
 </div>
 
 <script type="module">
+  import { calculateFPS } from '../../../../lib/engine.js';
   import { esc } from '../../../../lib/dom.js';
 (async function() {
   const cpu = JSON.parse(document.getElementById('cpu-data')?.textContent ?? '');

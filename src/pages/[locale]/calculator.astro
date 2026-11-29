@@ -81,7 +81,6 @@ const ui = {
 ---
 
 <Layout title={t('calculator.title')} description={t('calculator.description')}>
-<script is:inline src="/engine.js" type="module"></script>
 
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
   <div class="lg:col-span-2">
@@ -292,6 +291,7 @@ const ui = {
 <script type="application/json" id="calc-i18n" set:html={JSON.stringify(ui)}></script>
 
 <script type="module">
+  import { calculateFPS } from '../../lib/engine.js';
   import { esc } from '../../lib/dom.js';
 function fuzzyMatch(text, query) {
   text = text.toLowerCase();
@@ -514,7 +514,7 @@ function calculate() {
     os: $('os')?.value || 'windows'
   };
   _lastConfig = config;
-  const result = window.RunFpsEngine.calculateFPS(config, game, actualGpu, cpu);
+  const result = calculateFPS(config, game, actualGpu, cpu);
 
   showResults(result, actualGpu, cpu, game, config);
 }
@@ -615,7 +615,7 @@ function showResults(result, gpu, cpu, game, config) {
   const cpuUpgrades = pickUpgrades(cpu, cpus, gpu);
 
   const renderUpgradeRow = (upg, isCpu, barWidth) => {
-    const upgResult = window.RunFpsEngine.calculateFPS(config, game, isCpu ? gpu : upg, isCpu ? upg : cpu);
+    const upgResult = calculateFPS(config, game, isCpu ? gpu : upg, isCpu ? upg : cpu);
     const gainPct = Math.round((upgResult.avgFps / result.avgFps - 1) * 100);
     const gainFps = Math.round(upgResult.avgFps - result.avgFps);
     const sub = isCpu
@@ -639,7 +639,7 @@ function showResults(result, gpu, cpu, game, config) {
         <p class="text-xs text-mid-gray dark:text-dark-mid-gray">${esc(isCpu ? i18n.topTierCpu : i18n.topTierGpu)}</p>`;
     }
     const gains = items.map(u => {
-      const r = window.RunFpsEngine.calculateFPS(config, game, isCpu ? gpu : u, isCpu ? u : cpu);
+      const r = calculateFPS(config, game, isCpu ? gpu : u, isCpu ? u : cpu);
       return Math.round(r.avgFps - result.avgFps);
     });
     const maxGain = Math.max(...gains, 1);
@@ -707,7 +707,7 @@ $('res-slider')?.addEventListener('input', function() {
     if (!_lastGpu || !_lastCpu || !_lastGame || !_lastConfig) return;
     const res = sliderResolutions[parseInt(slider.value, 10)];
     const cfg = { ..._lastConfig, resolution: res };
-    const result = window.RunFpsEngine.calculateFPS(cfg, _lastGame, _lastGpu, _lastCpu);
+    const result = calculateFPS(cfg, _lastGame, _lastGpu, _lastCpu);
 
     $('slider-fps').textContent = `${result.avgFps} ${i18n.fps}`;
 

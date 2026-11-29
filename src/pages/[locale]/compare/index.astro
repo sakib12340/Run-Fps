@@ -39,7 +39,6 @@ const ui = {
 ---
 
 <Layout title={t('compare.title')} description={t('compare.description')}>
-<script is:inline src="/engine.js" type="module"></script>
 
 <script type="application/json" id="compare-gpus" set:html={JSON.stringify(sortedGpus)}></script>
 <script type="application/json" id="compare-cpus" set:html={JSON.stringify(sortedCpus)}></script>
@@ -135,6 +134,7 @@ const ui = {
 </div>
 
 <script type="module">
+  import { calculateFPS } from '../../../lib/engine.js';
   import { esc } from '../../../lib/dom.js';
 const i18n = JSON.parse(document.getElementById('compare-i18n').textContent);
 
@@ -280,8 +280,8 @@ function updateResults() {
     const engine = window.RunFpsEngine;
     if (!engine) return '';
     const config = { ramCapacity: 16, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual', storage: 'nvme', resolution: '1080p', preset: 'high', rtEnabled: false, upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144, vramLimit: 0, os: 'windows' };
-    const res1 = engine.calculateFPS(config, game, isGpu ? item1 : refs.refGpu, isGpu ? refs.refCpu : item1);
-    const res2 = engine.calculateFPS(config, game, isGpu ? item2 : refs.refGpu, isGpu ? refs.refCpu : item2);
+    const res1 = calculateFPS(config, game, isGpu ? item1 : refs.refGpu, isGpu ? refs.refCpu : item1);
+    const res2 = calculateFPS(config, game, isGpu ? item2 : refs.refGpu, isGpu ? refs.refCpu : item2);
     const diff = res1.avgFps - res2.avgFps;
     const diffClass = diff > 0 ? 'text-emerald-600 dark:text-emerald-400' : diff < 0 ? 'text-red-600 dark:text-red-400' : '';
     return `<tr class="border-b border-hairline dark:border-dark-hairline">

@@ -29,7 +29,6 @@ const ui = {
 ---
 
 <Layout title={t('bottleneck.title')} description={t('bottleneck.description')}>
-<script is:inline src="/engine.js" type="module"></script>
 
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
   <div class="lg:col-span-2">
@@ -131,6 +130,7 @@ const ui = {
 <script type="application/json" id="bn-i18n" set:html={JSON.stringify(ui)}></script>
 
 <script type="module">
+  import { calculateFPS } from '../../lib/engine.js';
   import { esc } from '../../lib/dom.js';
 function fuzzyMatch(text, query) {
   text = text.toLowerCase();
@@ -221,7 +221,7 @@ function calculate() {
   if (!gpu || !cpu || !game) return;
 
   const config = { ramCapacity: 16, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual', storage: 'nvme', resolution, preset: 'high', rtEnabled: false, upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144, vramLimit: 0, os: 'windows' };
-  const result = window.RunFpsEngine.calculateFPS(config, game, gpu, cpu);
+  const result = calculateFPS(config, game, gpu, cpu);
 
   $('results-placeholder')?.classList.add('hidden');
   const resultsEl = $('results');

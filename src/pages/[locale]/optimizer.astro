@@ -38,7 +38,6 @@ const ui = {
 ---
 
 <Layout title={t('optimizer.title')} description={t('optimizer.description')}>
-<script is:inline src="/engine.js" type="module"></script>
 
 <div class="grid grid-cols-1 lg:grid-cols-5 gap-4">
   <div class="lg:col-span-2">
@@ -136,6 +135,7 @@ const ui = {
 <script type="application/json" id="opt-i18n" set:html={JSON.stringify(ui)}></script>
 
 <script type="module">
+  import { calculateFPS } from '../../lib/engine.js';
   import { esc } from '../../lib/dom.js';
 function fuzzyMatch(text, query) {
   text = text.toLowerCase();
@@ -234,7 +234,7 @@ function optimize() {
   if (!gpu || !cpu || !game || !targetFps) return;
 
   const config = { ramCapacity: 16, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual', storage: 'nvme', resolution: '1080p', preset: 'high', rtEnabled: false, upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144, vramLimit: 0, os: 'windows' };
-  const result = window.RunFpsEngine.calculateFPS(config, game, gpu, cpu);
+  const result = calculateFPS(config, game, gpu, cpu);
   const currentFps = result.avgFps;
 
   const resultsEl = $('optimizer-results');
@@ -254,7 +254,7 @@ function optimize() {
   const progress = Math.min(100, (currentFps / targetFps) * 100);
   $('fps-progress').style.width = `${progress}%`;
 
-  const opt = window.RunFpsEngine.optimizeSettings(currentFps, targetFps, game);
+  const opt = optimizeSettings(currentFps, targetFps, game);
   const changes = opt.changes;
   if (!changes || changes.length === 0) {
     $('optimizer-verdict').textContent = i18n.cannotReach;

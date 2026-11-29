@@ -1,4 +1,5 @@
 ---
+import { catmullRomInterpolate, calculateFPS } from '../../../lib/engine.js';
 import Layout from '../../../layouts/Layout.astro';
 import { useTranslations, locales } from '../../../i18n/utils.js';
 import gamesData from '../../../data/games.json';
@@ -78,15 +79,6 @@ const tiers = [
   { name: t('games.detail.ultra'), score: tierGpuScore("RTX 5090"), gpu: "RTX 5090", cpu: "Core Ultra 9 285K" },
 ];
 
-function getFpsAtScore(curve: { gpuScore: number; fps: number }[], score: number) {
-  for (let i = 0; i < curve.length - 1; i++) {
-    if (score >= curve[i].gpuScore && score <= curve[i + 1].gpuScore) {
-      const t = (score - curve[i].gpuScore) / (curve[i + 1].gpuScore - curve[i].gpuScore);
-      return Math.round(curve[i].fps + t * (curve[i + 1].fps - curve[i].fps));
-    }
-  }
-  return score <= curve[0].gpuScore ? curve[0].fps : curve[curve.length - 1].fps;
-}
 
 const curve = game.performanceCurve;
 const relatedGames = gamesData.games.filter(g => g.genre === game.genre && g.id !== game.id).slice(0, 4);
@@ -155,7 +147,7 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
             </thead>
             <tbody>
               {tiers.map((tier) => {
-                const fpsHigh = getFpsAtScore(curve, tier.score);
+                const fpsHigh = catmullRomInterpolate(tier.score, curve);
                 const fpsLow = Math.round(fpsHigh * 1.4);
                 const fpsMed = Math.round(fpsHigh * 1.15);
                 const fpsUltra = Math.round(fpsHigh * 0.7);
@@ -273,6 +265,7 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
 </section>
 
 <script type="module">
+  import { calculateFPS } from '../../../lib/engine.js';
   const dataEl = document.getElementById('measured-data');
   if (dataEl) {
     const rows = JSON.parse(dataEl.textContent);
