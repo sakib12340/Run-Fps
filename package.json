@@ -12,6 +12,7 @@
     "check": "astro check",
     "audit": "node scripts/audit-dist.mjs",
     "audit:strict": "node scripts/lint-innerhtml.mjs && node scripts/audit-dist.mjs --strict",
+    "validate:measured": "node scripts/validate-measured.mjs",
     "astro": "astro",
     "deploy": "npm run build && npx wrangler pages deploy dist --project-name=run-fps"
   },

@@ -3,6 +3,8 @@ import Layout from '../../../layouts/Layout.astro';
 import { useTranslations, locales } from '../../../i18n/utils.js';
 import gamesData from '../../../data/games.json';
 import { gpus } from '../../../data/gpus.json';
+import { cpus } from '../../../data/cpus.json';
+import measured from '../../../data/measured.json';
 import { gameBlurbs } from '../../../data/game-blurbs.js';
 import { genreLabels, genreClassOf } from '../../../data/genres.js';
 import { getProfile } from '../../../data/profiles.js';
@@ -21,6 +23,7 @@ export async function getStaticPaths() {
 const { locale } = Astro.params;
 const { game } = Astro.props;
 const { t } = useTranslations(locale);
+const measuredRows = (measured as Array<{ game: string }>).filter(row => row.game === game.id);
 const curveCounts = new Map();
 for (const item of gamesData.games) {
   const key = JSON.stringify(item.performanceCurve);
@@ -122,6 +125,16 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
   {blurb && <p class="mt-3 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-2xl">{blurb}</p>}
 
   <p class="mt-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono max-w-2xl">{t('games.detail.estimateType', { type: estimateType })} {estimateType === 'class-based' ? t('games.detail.classBased') : t('games.detail.gameSpecific')}</p>
+
+  {measuredRows.length > 0 && (
+    <>
+      <script is:inline type="application/json" id="measured-data" set:html={JSON.stringify(measuredRows)}></script>
+      <script is:inline type="application/json" id="measured-game" set:html={JSON.stringify(game)}></script>
+      <script is:inline type="application/json" id="measured-gpus" set:html={JSON.stringify(Object.fromEntries(gpus.map(g => [g.id, g])))}></script>
+      <script is:inline type="application/json" id="measured-cpus" set:html={JSON.stringify(Object.fromEntries(cpus.map(c => [c.id, c])))}></script>
+      <div id="measured-overlay" class="mt-2 text-xs text-mid-gray dark:text-dark-mid-gray font-mono max-w-2xl"></div>
+    </>
+  )}
 
   <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="lg:col-span-2">
@@ -258,6 +271,27 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
     ))}
   </div>
 </section>
+
+<script type="module">
+  const dataEl = document.getElementById('measured-data');
+  if (dataEl) {
+    const rows = JSON.parse(dataEl.textContent);
+    const game = JSON.parse(document.getElementById('measured-game').textContent);
+    const gpuMap = JSON.parse(document.getElementById('measured-gpus').textContent);
+    const cpuMap = JSON.parse(document.getElementById('measured-cpus').textContent);
+    const overlay = document.getElementById('measured-overlay');
+    const parts = [];
+    for (const row of rows) {
+      const gpu = gpuMap[row.gpu], cpu = cpuMap[row.cpu];
+      if (!gpu || !cpu) continue;
+      const config = { ramCapacity: row.ramGb, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual', storage: 'nvme', resolution: row.resolution, preset: row.preset, rtEnabled: false, upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144, vramLimit: 0, os: row.os };
+      const estimate = window.RunFpsEngine?.calculateFPS(config, game, gpu, cpu)?.avgFps;
+      const diff = estimate ? Math.round((row.avgFps / estimate - 1) * 100) : null;
+      parts.push(`Measured ${row.date} with ${row.tool}: ${row.avgFps} FPS` + (diff === null ? '' : ` (${diff >= 0 ? '+' : ''}${diff}% vs estimate)`));
+    }
+    overlay.textContent = parts.join(' · ');
+  }
+</script>
 
 </Layout>
 
