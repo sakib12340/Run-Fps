@@ -5,6 +5,7 @@ import Footer from '../components/Footer.astro';
 import { Icon } from 'astro-icon/components';
 import { locales } from '../i18n/translations.js';
 import { useTranslations } from '../i18n/utils.js';
+import { isIndexable, templateFromPath } from '../config/indexing.js';
 
 export interface Props {
   title: string;
@@ -26,6 +27,8 @@ const defaultOgImage = 'https://runfps.com/web-app-manifest-512x512.png';
 const ogImageAbsolute = ogImage ? (ogImage.startsWith('http') ? ogImage : `https://runfps.com${ogImage}`) : defaultOgImage;
 const htmlLang = currentLocale;
 const siteDesc = t('site.description');
+const template = templateFromPath(pathname);
+const indexable = isIndexable({ locale: currentLocale, template });
 const websiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
@@ -51,12 +54,14 @@ const websiteSchema = {
     <meta name="apple-mobile-web-app-title" content="RunFps" />
     <link rel="manifest" href="/site.webmanifest" />
 
-    {locales.map(l => (
+    {(template === 'other' ? locales : currentLocale === 'en' ? ['en'] : []).map(l => (
       <link rel="alternate" hreflang={l} href={`https://runfps.com/${l}${pathWithoutLocale}`} />
     ))}
-    <link rel="alternate" hreflang="x-default" href={`https://runfps.com/en${pathWithoutLocale}`} />
+    {(template === 'other' || currentLocale === 'en') && (
+      <link rel="alternate" hreflang="x-default" href={`https://runfps.com/en${pathWithoutLocale}`} />
+    )}
 
-    <meta name="robots" content={robots} />
+    <meta name="robots" content={indexable ? robots : 'noindex, follow'} />
     <meta name="author" content="RunFps" />
     <meta name="format-detection" content="telephone=no" />
     <meta property="og:title" content={`${title} | RunFps`} />

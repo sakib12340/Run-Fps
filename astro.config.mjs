@@ -7,6 +7,7 @@ import icon from 'astro-icon';
 import sitemap from '@astrojs/sitemap';
 import meta from './src/data/meta.json';
 import blog from './src/data/blog.json';
+import { isIndexable, templateFromPath } from './src/config/indexing.js';
 
 const blogPosts = /** @type {Array<{slug: string, date: string}>} */ ('posts' in blog ? blog.posts : blog);
 const blogDates = new Map(blogPosts.map(post => [post.slug, post.date]));
@@ -37,7 +38,11 @@ export default defineConfig({
   integrations: [
     icon(),
     sitemap({
-      filter: (page) => page !== 'https://runfps.com/' && page !== 'https://runfps.com',
+      filter: (page) => {
+        if (page === 'https://runfps.com/' || page === 'https://runfps.com') return false;
+        const url = new URL(page);
+        return isIndexable({ locale: url.pathname.split('/')[1] || 'en', template: templateFromPath(url.pathname) });
+      },
       serialize(item) {
         const links = item.links ?? [];
         if (!links.some((l) => l.lang === 'x-default')) {
