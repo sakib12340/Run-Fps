@@ -11,13 +11,15 @@ export async function getStaticPaths() {
 const { locale } = Astro.params;
 const { t } = useTranslations(locale);
 const gameCount = gamesData.games.length;
-const initialGames = gamesData.games.slice(0, 24);
+const groups = genreList
+  .map(genre => ({ genre, games: gamesData.games.filter(g => g.genre === genre) }))
+  .filter(group => group.games.length > 0);
 const ui = {
-  showMore: t('games.index.showMore'),
-  noResults: t('games.index.noResults'),
+  search: t('games.index.search'),
   all: t('games.index.all'),
   count: t('games.index.count', { count: '{n}' }),
-  countOf: t('games.index.countOf', { filtered: '{f}', total: '{t}' })
+  countOf: t('games.index.countOf', { filtered: '{f}', total: '{t}' }),
+  noResults: t('games.index.noResults')
 };
 ---
 
@@ -34,30 +36,33 @@ const ui = {
 
   <div id="genre-filters" class="mt-3 flex flex-wrap gap-1 sm:gap-1.5">
     <button data-genre="all" class="genre-btn active px-2 py-0.5 sm:px-2.5 sm:py-1 text-xs font-mono rounded-pill border transition-all duration-120 cursor-pointer bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary border-ink dark:border-dark-ink" aria-pressed="true">{ui.all}</button>
-    {genreList.map(g => (
-      <button data-genre={g} class="genre-btn px-2 py-0.5 sm:px-2.5 sm:py-1 text-xs font-mono rounded-pill border border-hairline dark:border-dark-hairline text-mid-gray dark:text-dark-mid-gray bg-paper dark:bg-dark-paper hover:border-mid-gray dark:hover:border-dark-mid-gray transition-all duration-120 cursor-pointer" aria-pressed="false">{genreLabels[g]}</button>
+    {groups.map(group => (
+      <button data-genre={group.genre} class="genre-btn px-2 py-0.5 sm:px-2.5 sm:py-1 text-xs font-mono rounded-pill border border-hairline dark:border-dark-hairline text-mid-gray dark:text-dark-mid-gray bg-paper dark:bg-dark-paper hover:border-mid-gray dark:hover:border-dark-mid-gray transition-all duration-120 cursor-pointer" aria-pressed="false">{genreLabels[group.genre] || group.genre}</button>
     ))}
   </div>
 
   <p id="result-count" class="mt-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono" aria-live="polite" aria-atomic="true">{t('games.index.count', { count: gameCount })}</p>
 
-  <div id="games-grid" class="mt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
-    {initialGames.map(g => (
-      <a href={`/${locale}/games/${g.id}/`} class="card flex flex-col h-full no-underline group cursor-pointer">
-        <div class="flex items-start justify-between gap-2">
-          <h2 class="font-display font-medium text-base text-ink dark:text-dark-ink leading-snug truncate group-hover:text-ember transition-colors duration-120">{g.title}</h2>
-          <span class="shrink-0 text-xs font-mono text-mid-gray dark:text-dark-mid-gray">{g.releaseYear}</span>
+  <div id="games-grid" class="mt-4 space-y-8">
+    {groups.map(group => (
+      <section data-genre-section={group.genre}>
+        <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-3">{genreLabels[group.genre] || group.genre}</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+          {group.games.map(game => (
+            <a href={`/${locale}/games/${game.id}/`} data-game-id={game.id} data-genre={game.genre} data-title={game.title.toLowerCase()} class="card flex flex-col h-full no-underline group cursor-pointer" style="content-visibility:auto;contain-intrinsic-size:auto 120px;">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-display font-medium text-base text-ink dark:text-dark-ink leading-snug truncate group-hover:text-ember transition-colors duration-120">{game.title}</h3>
+                <span class="shrink-0 text-xs font-mono text-mid-gray dark:text-dark-mid-gray">{game.releaseYear}</span>
+              </div>
+              <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
+                <span class={`badge badge-gen-${genreClassOf(game.genre)}`}>{genreLabels[game.genre] || game.genre}</span>
+                <span class={`badge capitalize badge-tier-${game.optimizationTier === 'light' ? 'good' : game.optimizationTier === 'medium' ? 'mid' : 'poor'}`}>{game.optimizationTier}</span>
+              </div>
+            </a>
+          ))}
         </div>
-        <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
-          <span class={`badge badge-gen-${genreClassOf(g.genre)}`}>{genreLabels[g.genre] || g.genre}</span>
-          <span class={`badge capitalize badge-tier-${g.optimizationTier === 'light' ? 'good' : g.optimizationTier === 'medium' ? 'mid' : 'poor'}`}>{g.optimizationTier}</span>
-        </div>
-      </a>
+      </section>
     ))}
-  </div>
-
-  <div id="see-more-container" class="mt-6 text-center hidden">
-    <button id="see-more-btn" class="px-5 py-2 bg-canvas dark:bg-dark-paper text-ink dark:text-dark-ink text-sm font-medium rounded-md border border-hairline dark:border-dark-hairline cursor-pointer transition-colors duration-120 hover:bg-hairline dark:hover:bg-dark-hairline">{ui.showMore}</button>
   </div>
 
   <div id="no-results" class="hidden mt-12 text-center">
@@ -65,112 +70,49 @@ const ui = {
   </div>
 </div>
 
-<script is:inline type="application/json" id="genre-data" set:html={JSON.stringify({ genreLabels, defaultClass: DEFAULT_GENRE_CLASS })}></script>
-<script is:inline type="application/json" id="games-data" set:html={JSON.stringify(gamesData.games)}></script>
 <script is:inline type="application/json" id="games-i18n" set:html={JSON.stringify(ui)}></script>
 
 <script type="module">
-  import { esc } from '../../../lib/dom.js';
-function safeParse(text) {
-  try {
-    return JSON.parse(text);
-  } catch {
-    return null;
-  }
-}
-
-const ui = safeParse(document.getElementById('games-i18n').textContent);
-if (!ui) throw new Error('Failed to parse games-i18n');
-const { genreLabels, defaultClass } = safeParse(document.getElementById('genre-data').textContent);
-if (!genreLabels || !defaultClass) throw new Error('Failed to parse genre-data');
-
-let games = [];
-let activeGenre = "all";
-let searchQuery = "";
-let visibleCount = 12;
-const PAGE_SIZE = 12;
-
-async function loadGames() {
-  games = JSON.parse(document.getElementById('games-data').textContent);
-  renderGames();
-}
-
-function renderGames() {
-  const grid = document.getElementById('games-grid');
+  const ui = JSON.parse(document.getElementById('games-i18n').textContent);
+  const cards = [...document.querySelectorAll('#games-grid a[data-game-id]')];
+  const sections = [...document.querySelectorAll('#games-grid section[data-genre-section]')];
+  const countEl = document.getElementById('result-count');
   const noResults = document.getElementById('no-results');
-  const resultCount = document.getElementById('result-count');
-  const seeMoreBtn = document.getElementById('see-more-btn');
-  const seeMoreContainer = document.getElementById('see-more-container');
-  if (!grid) return;
+  let activeGenre = 'all';
+  let query = '';
 
-  const filtered = games.filter(g => {
-    const matchGenre = activeGenre === "all" || g.genre === activeGenre;
-    const matchSearch = g.title.toLowerCase().includes(searchQuery.toLowerCase());
-    return matchGenre && matchSearch;
-  });
-
-  resultCount.textContent = filtered.length === games.length ? ui.count.replace('{n}', games.length) : ui.countOf.replace('{f}', filtered.length).replace('{t}', games.length);
-
-  if (filtered.length === 0) {
-    grid.innerHTML = '';
-    noResults.classList.remove('hidden');
-    seeMoreContainer.classList.add('hidden');
-    return;
+  function apply() {
+    let visible = 0;
+    for (const card of cards) {
+      const show = (activeGenre === 'all' || card.dataset.genre === activeGenre) &&
+        (!query || card.dataset.title.includes(query));
+      card.hidden = !show;
+      if (show) visible++;
+    }
+    for (const section of sections) {
+      section.hidden = ![...section.querySelectorAll('a[data-game-id]')].some(card => !card.hidden);
+    }
+    countEl.textContent = visible === cards.length
+      ? ui.count.replace('{n}', cards.length)
+      : ui.countOf.replace('{f}', visible).replace('{t}', cards.length);
+    noResults.classList.toggle('hidden', visible !== 0);
   }
-  noResults.classList.add('hidden');
 
-  const show = filtered.slice(0, visibleCount);
-  const pathPrefix = window.location.pathname.replace(/\/games\/?$/, '/games');
-  grid.innerHTML = show.map(g => `
-    <a href="${esc(pathPrefix)}/${esc(g.id)}" class="card flex flex-col h-full no-underline group cursor-pointer">
-      <div class="flex items-start justify-between gap-2">
-        <h2 class="font-display font-medium text-base text-ink dark:text-dark-ink leading-snug truncate group-hover:text-ember transition-colors duration-120">${esc(g.title)}</h2>
-        <span class="shrink-0 text-xs font-mono text-mid-gray dark:text-dark-mid-gray">${esc(g.releaseYear)}</span>
-      </div>
-      <div class="mt-1.5 flex items-center gap-1.5 flex-wrap">
-        <span class="badge badge-gen-${esc(genreLabels[g.genre] ? g.genre : defaultClass)}">${esc(genreLabels[g.genre] || g.genre)}</span>
-        ${esc(g.steamDeck ? '<span class="badge badge-tier-feature">SD</span>' : '')}
-        <span class="badge capitalize badge-tier-${esc(g.optimizationTier === 'light' ? 'good' : g.optimizationTier === 'medium' ? 'mid' : 'poor')}">${esc(g.optimizationTier)}</span>
-      </div>
-    </a>
-  `).join('');
-
-  if (filtered.length > visibleCount) {
-    const remaining = filtered.length - visibleCount;
-    seeMoreBtn.textContent = `${ui.showMore} (${remaining})`;
-    seeMoreContainer.classList.remove('hidden');
-  } else {
-    seeMoreContainer.classList.add('hidden');
-  }
-}
-
-document.getElementById('see-more-btn')?.addEventListener('click', () => {
-  visibleCount += PAGE_SIZE;
-  renderGames();
-});
-
-document.querySelectorAll('.genre-btn').forEach(btn => {
-  btn.addEventListener('click', function() {
-    document.querySelectorAll('.genre-btn').forEach(b => {
-      b.className = 'genre-btn px-2 py-0.5 sm:px-2.5 sm:py-1 text-xs font-mono rounded-pill border border-hairline dark:border-dark-hairline text-mid-gray dark:text-dark-mid-gray bg-paper dark:bg-dark-paper hover:border-mid-gray dark:hover:border-dark-mid-gray transition-all duration-120 cursor-pointer';
-      b.setAttribute('aria-pressed', 'false');
-    });
-    this.className = 'genre-btn active px-2 py-0.5 sm:px-2.5 sm:py-1 text-xs font-mono rounded-pill border transition-all duration-120 cursor-pointer bg-ink dark:bg-dark-primary text-paper dark:text-dark-on-primary border-ink dark:border-dark-ink';
-    this.setAttribute('aria-pressed', 'true');
-    activeGenre = this.dataset.genre === 'all' ? 'all' : this.dataset.genre;
-    visibleCount = PAGE_SIZE;
-    renderGames();
+  document.getElementById('game-search')?.addEventListener('input', event => {
+    query = event.target.value.trim().toLowerCase();
+    apply();
   });
-});
-
-document.getElementById('game-search')?.addEventListener('input', function() {
-  searchQuery = this.value;
-  visibleCount = PAGE_SIZE;
-  renderGames();
-});
-
-loadGames();
+  document.getElementById('genre-filters')?.addEventListener('click', event => {
+    const btn = event.target.closest('button[data-genre]');
+    if (!btn) return;
+    activeGenre = btn.dataset.genre;
+    for (const other of document.querySelectorAll('.genre-btn')) {
+      const active = other === btn;
+      other.classList.toggle('active', active);
+      other.setAttribute('aria-pressed', String(active));
+    }
+    apply();
+  });
 </script>
 
 </Layout>
-

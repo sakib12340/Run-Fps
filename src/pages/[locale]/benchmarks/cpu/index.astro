@@ -10,13 +10,16 @@ export async function getStaticPaths() {
 const { locale } = Astro.params;
 const { t } = useTranslations(locale);
 
-const brands = [...new Set(cpus.map(c => c.brand))];
+const brands = [...new Set(cpus.map(c => c.brand))].sort();
 const tiers = [...new Set(cpus.map(c => c.tier))];
 const sorted = [...cpus].sort((a, b) => b.score - a.score);
-const initialCpus = sorted.slice(0, 24);
+const groups = brands.map(brand => ({
+  brand,
+  tiers: tiers
+    .map(tier => ({ tier, items: sorted.filter(c => c.brand === brand && c.tier === tier) }))
+    .filter(group => group.items.length > 0)
+})).filter(group => group.tiers.length > 0);
 const ui = {
-  showMore: t('benchmarks.cpu.showMore'),
-  search: t('benchmarks.cpu.search'),
   count: t('benchmarks.cpu.count', { count: '{n}' }),
   countOf: t('benchmarks.cpu.countOf', { filtered: '{f}', total: '{t}' })
 };
@@ -32,15 +35,15 @@ const ui = {
 
   <div class="flex flex-wrap gap-2">
     <button data-brand="all" class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.cpu.allBrands')}</button>
-    {brands.map(b => (
-      <button data-brand={b} class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{b.charAt(0).toUpperCase() + b.slice(1)}</button>
+    {brands.map(brand => (
+      <button data-brand={brand} class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{brand.charAt(0).toUpperCase() + brand.slice(1)}</button>
     ))}
   </div>
 
   <div class="flex flex-wrap gap-2">
     <button data-tier="all" class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.cpu.allTiers')}</button>
-    {tiers.map(t => (
-      <button data-tier={t} class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{t.charAt(0).toUpperCase() + t.slice(1)}</button>
+    {tiers.map(tier => (
+      <button data-tier={tier} class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{tier.charAt(0).toUpperCase() + tier.slice(1)}</button>
     ))}
   </div>
 
@@ -60,164 +63,107 @@ const ui = {
 
   <p id="cpu-result-count" class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono" aria-live="polite" aria-atomic="true">{t('benchmarks.cpu.count', { count: cpus.length })}</p>
 
-  <div id="cpu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-    {initialCpus.map(c => (
-      <a href={`/${locale}/benchmarks/cpu/${c.id}/`} class="card flex flex-col gap-3 no-underline group">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="font-display text-base font-medium text-ink dark:text-dark-ink group-hover:text-ember transition-colors duration-120">{c.name}</h2>
-            <span class="text-xs text-mid-gray dark:text-dark-mid-gray">{c.brand} &middot; {c.generation}</span>
+  <div id="cpu-grid" class="space-y-8">
+    {groups.map(group => (
+      <section data-brand-section={group.brand}>
+        <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-3">{group.brand.charAt(0).toUpperCase() + group.brand.slice(1)}</h2>
+        {group.tiers.map(groupTier => (
+          <div data-tier-section={groupTier.tier} class="mb-6">
+            <h3 class="font-display text-sm font-medium text-mid-gray dark:text-dark-mid-gray mb-2">{groupTier.tier}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {groupTier.items.map(cpu => (
+                <a href={`/${locale}/benchmarks/cpu/${cpu.id}/`} data-brand={cpu.brand} data-tier={cpu.tier} data-name={cpu.name.toLowerCase()} data-score={cpu.score} data-cores={cpu.cores} data-tdp={cpu.tdp} data-year={cpu.launchYear} class="card flex flex-col gap-3 no-underline group" style="content-visibility:auto;contain-intrinsic-size:auto 180px;">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <h4 class="font-display text-base font-medium text-ink dark:text-dark-ink group-hover:text-ember transition-colors duration-120">{cpu.name}</h4>
+                      <span class="text-xs text-mid-gray dark:text-dark-mid-gray">{cpu.brand} &middot; {cpu.generation}</span>
+                    </div>
+                    <span class={`badge text-xs badge-brand-${cpu.brand === 'intel' ? 'intel' : 'amd'}`}>{cpu.brand}</span>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-mono mb-1">
+                      <span class="text-mid-gray dark:text-dark-mid-gray">{t('compare.score')}</span>
+                      <span class="text-ink dark:text-dark-ink font-semibold">{cpu.score}/100</span>
+                    </div>
+                    <div class="h-2 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
+                      <div class="h-full rounded-full bg-mid-gray dark:bg-dark-mid-gray" style={`width:${cpu.score}%`}></div>
+                    </div>
+                  </div>
+                  <div class="flex items-center gap-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
+                    <span>{cpu.cores}C/{cpu.threads}T</span>
+                    <span>{cpu.tdp}W</span>
+                    <span>{cpu.launchYear}</span>
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
-          <span class={`badge text-xs badge-brand-${c.brand === 'intel' ? 'intel' : 'amd'}`}>{c.brand}</span>
-        </div>
-        <div>
-          <div class="flex justify-between text-xs font-mono mb-1">
-            <span class="text-mid-gray dark:text-dark-mid-gray">{t('compare.score')}</span>
-            <span class="text-ink dark:text-dark-ink font-semibold">{c.score}/100</span>
-          </div>
-          <div class="h-2 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-            <div class="h-full rounded-full bg-mid-gray dark:bg-dark-mid-gray" style={`width:${c.score}%`}></div>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
-          <span>{c.cores}C/{c.threads}T</span>
-          <span>{c.tdp}W</span>
-          <span>{c.launchYear}</span>
-        </div>
-      </a>
+        ))}
+      </section>
     ))}
-  </div>
-
-  <div id="see-more-container" class="mt-6 text-center hidden">
-    <button id="see-more-btn" class="px-5 py-2 bg-canvas dark:bg-dark-paper text-ink dark:text-dark-ink text-sm font-medium rounded-md border border-hairline dark:border-dark-hairline cursor-pointer transition-colors duration-120 hover:bg-hairline dark:hover:bg-dark-hairline">{ui.showMore}</button>
   </div>
 </div>
 
-<script type="application/json" id="cpus-data" set:html={JSON.stringify(sorted)}></script>
 <script type="application/json" id="cpu-i18n" set:html={JSON.stringify(ui)}></script>
 <script type="module">
-  import { esc } from '../../../../lib/dom.js';
-const ui = JSON.parse(document.getElementById('cpu-i18n').textContent);
-const cpus = JSON.parse(document.getElementById('cpus-data').textContent);
-const cpuGrid = document.getElementById('cpu-grid');
-const countEl = document.getElementById('cpu-result-count');
-const searchEl = document.getElementById('cpu-search');
-const sortEl = document.getElementById('cpu-sort');
+  const ui = JSON.parse(document.getElementById('cpu-i18n').textContent);
+  const cards = [...document.querySelectorAll('#cpu-grid a[data-brand]')];
+  const sections = [...document.querySelectorAll('#cpu-grid section[data-brand-section]')];
+  const countEl = document.getElementById('cpu-result-count');
+  let brand = 'all', tier = 'all', query = '', sort = 'score-desc';
 
-let activeBrand = 'all';
-let activeTier = 'all';
-let searchQuery = '';
-let sortBy = 'score-desc';
-let visibleCount = 24;
-const PAGE_SIZE = 24;
-
-function render() {
-  let filtered = cpus.filter(c => {
-    const matchesBrand = activeBrand === 'all' || c.brand === activeBrand;
-    const matchesTier = activeTier === 'all' || c.tier === activeTier;
-    const matchesSearch = c.name.toLowerCase().includes(searchQuery);
-    return matchesBrand && matchesTier && matchesSearch;
-  });
-
-  filtered.sort((a, b) => {
-    switch (sortBy) {
-      case 'score-asc': return a.score - b.score;
-      case 'cores-desc': return b.cores - a.cores;
-      case 'tdp-asc': return a.tdp - b.tdp;
-      case 'year-desc': return b.launchYear - a.launchYear;
-      case 'name-asc': return a.name.localeCompare(b.name);
-      default: return b.score - a.score;
+  function apply() {
+    let visible = 0;
+    for (const card of cards) {
+      const show = (brand === 'all' || card.dataset.brand === brand) &&
+        (tier === 'all' || card.dataset.tier === tier) &&
+        (!query || card.dataset.name.includes(query));
+      card.hidden = !show;
+      if (show) visible++;
     }
-  });
-
-  countEl.textContent = filtered.length === cpus.length ? ui.count.replace('{n}', cpus.length) : ui.countOf.replace('{f}', filtered.length).replace('{t}', cpus.length);
-
-  const show = filtered.slice(0, visibleCount);
-  cpuGrid.innerHTML = show.map(c => {
-    const brandBadge = `badge text-xs badge-brand-${esc(c.brand === 'intel' ? 'intel' : 'amd')}`;
-    const barColor = c.score >= 80 ? 'bg-emerald-500' : c.score >= 60 ? 'bg-amber-500' : c.score >= 40 ? 'bg-orange-500' : 'bg-red-500';
-    return `<a href="${esc(window.location.pathname.replace(/\/benchmarks\/cpu\/?$/, '/benchmarks/cpu'))}/${esc(c.id)}" class="card flex flex-col gap-3 no-underline group">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="font-display text-base font-medium text-ink dark:text-dark-ink">${esc(c.name)}</h2>
-          <span class="text-xs text-mid-gray dark:text-dark-mid-gray">${esc(c.brand)} &middot; ${esc(c.generation)}</span>
-        </div>
-        <span class="${esc(brandBadge)}">${esc(c.brand)}</span>
-      </div>
-      <div>
-        <div class="flex justify-between text-xs font-mono mb-1">
-          <span class="text-mid-gray dark:text-dark-mid-gray">${esc(c.score)}</span>
-          <span class="text-ink dark:text-dark-ink font-semibold">${esc(c.score)}/100</span>
-        </div>
-        <div class="h-2 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-          <div class="h-full rounded-full ${esc(barColor)}" style="width:${esc(c.score)}%"></div>
-        </div>
-      </div>
-      <div class="flex items-center gap-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
-        <span>${esc(c.cores)}C / ${esc(c.threads)}T</span>
-        <span>${esc(c.tdp)}W</span>
-        <span>${esc(c.launchYear)}</span>
-      </div>
-    </a>`;
-  }).join('');
-
-  const seeMore = document.getElementById('see-more-container');
-  if (filtered.length > visibleCount) {
-    const remaining = filtered.length - visibleCount;
-    document.getElementById('see-more-btn').textContent = `${ui.showMore} (${remaining})`;
-    seeMore.classList.remove('hidden');
-  } else {
-    seeMore.classList.add('hidden');
+    for (const section of sections) {
+      section.hidden = ![...section.querySelectorAll('a[data-brand]')].some(card => !card.hidden);
+    }
+    countEl.textContent = visible === cards.length
+      ? ui.count.replace('{n}', cards.length)
+      : ui.countOf.replace('{f}', visible).replace('{t}', cards.length);
   }
-}
 
-document.getElementById('see-more-btn')?.addEventListener('click', () => {
-  visibleCount += PAGE_SIZE;
-  render();
-});
+  function applySort() {
+    const key = { 'score-desc': 'score', 'score-asc': 'score', 'name-asc': 'name', 'cores-desc': 'cores', 'tdp-asc': 'tdp', 'year-desc': 'year' }[sort];
+    const descending = sort === 'score-desc' || sort === 'cores-desc' || sort === 'year-desc';
+    for (const container of document.querySelectorAll('#cpu-grid [data-tier-section] > div.grid')) {
+      const items = [...container.children];
+      items.sort((a, b) => {
+        const av = key === 'name' ? a.dataset.name : Number(a.dataset[key]);
+        const bv = key === 'name' ? b.dataset.name : Number(b.dataset[key]);
+        if (av < bv) return descending ? 1 : -1;
+        if (av > bv) return descending ? -1 : 1;
+        return 0;
+      });
+      for (const item of items) container.appendChild(item);
+    }
+  }
 
-document.querySelectorAll('.brand-filter').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.brand-filter').forEach(b => {
-      b.className = 'brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline';
-      b.setAttribute('aria-pressed', 'false');
-    });
-    btn.className = 'brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120';
-    btn.setAttribute('aria-pressed', 'true');
-    activeBrand = btn.dataset.brand;
-    visibleCount = PAGE_SIZE;
-    render();
+  document.getElementById('cpu-search')?.addEventListener('input', event => {
+    query = event.target.value.trim().toLowerCase();
+    apply();
   });
-});
-
-document.querySelectorAll('.tier-filter').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tier-filter').forEach(b => {
-      b.className = 'tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline';
-      b.setAttribute('aria-pressed', 'false');
-    });
-    btn.className = 'tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120';
-    btn.setAttribute('aria-pressed', 'true');
-    activeTier = btn.dataset.tier;
-    visibleCount = PAGE_SIZE;
-    render();
+  document.getElementById('cpu-sort')?.addEventListener('change', event => {
+    sort = event.target.value;
+    applySort();
   });
-});
-
-searchEl.addEventListener('input', function() {
-  searchQuery = this.value.toLowerCase();
-  visibleCount = PAGE_SIZE;
-  render();
-});
-
-sortEl.addEventListener('change', function() {
-  sortBy = this.value;
-  visibleCount = PAGE_SIZE;
-  render();
-});
-
-render();
+  for (const type of ['brand', 'tier']) {
+    document.getElementById('cpu-grid').parentElement.addEventListener('click', event => {
+      const btn = event.target.closest(`button[data-${type}]`);
+      if (!btn) return;
+      if (type === 'brand') brand = btn.dataset.brand; else tier = btn.dataset.tier;
+      for (const other of document.querySelectorAll(`.${type}-filter`)) {
+        other.setAttribute('aria-pressed', String(other === btn));
+      }
+      apply();
+    });
+  }
 </script>
 
 </Layout>
-

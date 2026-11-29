@@ -10,17 +10,24 @@ export async function getStaticPaths() {
 const { locale } = Astro.params;
 const { t } = useTranslations(locale);
 
-const brands = [...new Set(gpus.map(g => g.brand))];
+const brands = [...new Set(gpus.map(g => g.brand))].sort();
 const tiers = [...new Set(gpus.map(g => g.tier))];
 const sorted = [...gpus].sort((a, b) => b.score - a.score);
-const initialGpus = sorted.slice(0, 24);
+const groups = brands.map(brand => ({
+  brand,
+  tiers: tiers
+    .map(tier => ({ tier, items: sorted.filter(g => g.brand === brand && g.tier === tier) }))
+    .filter(group => group.items.length > 0)
+})).filter(group => group.tiers.length > 0);
+const bestForLabel = (score: number) => {
+  if (score >= 85) return t('benchmarks.gpu.bestFor', { res: '4K' });
+  if (score >= 65) return t('benchmarks.gpu.bestFor', { res: '1440p' });
+  if (score >= 45) return t('benchmarks.gpu.bestFor', { res: '1080p' });
+  return t('benchmarks.gpu.bestForEsports');
+};
 const ui = {
-  showMore: t('benchmarks.gpu.showMore'),
-  search: t('benchmarks.gpu.search'),
   count: t('benchmarks.gpu.count', { count: '{n}' }),
-  countOf: t('benchmarks.gpu.countOf', { filtered: '{f}', total: '{t}' }),
-  bestFor: t('benchmarks.gpu.bestFor', { res: '{res}' }),
-  bestForEsports: t('benchmarks.gpu.bestForEsports')
+  countOf: t('benchmarks.gpu.countOf', { filtered: '{f}', total: '{t}' })
 };
 ---
 
@@ -34,15 +41,15 @@ const ui = {
 
   <div class="flex flex-wrap gap-2">
     <button data-brand="all" class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.gpu.allBrands')}</button>
-    {brands.map(b => (
-      <button data-brand={b} class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{b.charAt(0).toUpperCase() + b.slice(1)}</button>
+    {brands.map(brand => (
+      <button data-brand={brand} class="brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{brand.charAt(0).toUpperCase() + brand.slice(1)}</button>
     ))}
   </div>
 
   <div class="flex flex-wrap gap-2">
     <button data-tier="all" class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120" aria-pressed="true">{t('benchmarks.gpu.allTiers')}</button>
-    {tiers.map(t => (
-      <button data-tier={t} class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{t.charAt(0).toUpperCase() + t.slice(1)}</button>
+    {tiers.map(tier => (
+      <button data-tier={tier} class="tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline" aria-pressed="false">{tier.charAt(0).toUpperCase() + tier.slice(1)}</button>
     ))}
   </div>
 
@@ -62,171 +69,109 @@ const ui = {
 
   <p id="gpu-result-count" class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono" aria-live="polite" aria-atomic="true">{t('benchmarks.gpu.count', { count: gpus.length })}</p>
 
-  <div id="gpu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-    {initialGpus.map(g => (
-      <a href={`/${locale}/benchmarks/gpu/${g.id}/`} class="card flex flex-col gap-3 no-underline group">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="font-display text-base font-medium text-ink dark:text-dark-ink group-hover:text-ember transition-colors duration-120">{g.name}</h2>
-            <span class="text-xs text-mid-gray dark:text-dark-mid-gray">{g.brand} &middot; {g.generation}</span>
+  <div id="gpu-grid" class="space-y-8">
+    {groups.map(group => (
+      <section data-brand-section={group.brand}>
+        <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-3">{group.brand.charAt(0).toUpperCase() + group.brand.slice(1)}</h2>
+        {group.tiers.map(groupTier => (
+          <div data-tier-section={groupTier.tier} class="mb-6">
+            <h3 class="font-display text-sm font-medium text-mid-gray dark:text-dark-mid-gray mb-2">{groupTier.tier}</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {groupTier.items.map(g => (
+                <a href={`/${locale}/benchmarks/gpu/${g.id}/`} data-brand={g.brand} data-tier={g.tier} data-name={g.name.toLowerCase()} data-score={g.score} data-vram={g.vram} data-tdp={g.tdp} data-year={g.launchYear} class="card flex flex-col gap-3 no-underline group" style="content-visibility:auto;contain-intrinsic-size:auto 180px;">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <h4 class="font-display text-base font-medium text-ink dark:text-dark-ink group-hover:text-ember transition-colors duration-120">{g.name}</h4>
+                      <span class="text-xs text-mid-gray dark:text-dark-mid-gray">{g.brand} &middot; {g.generation}</span>
+                    </div>
+                    <span class={`badge text-xs badge-brand-${g.brand === 'nvidia' ? 'nvidia' : g.brand === 'amd' ? 'amd' : 'intel'}`}>{g.brand}</span>
+                  </div>
+                  <div>
+                    <div class="flex justify-between text-xs font-mono mb-1">
+                      <span class="text-mid-gray dark:text-dark-mid-gray">{t('compare.score')}</span>
+                      <span class="text-ink dark:text-dark-ink font-semibold">{g.score}/100</span>
+                    </div>
+                    <div class="h-2 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
+                      <div class="h-full rounded-full bg-mid-gray dark:bg-dark-mid-gray" style={`width:${g.score}%`}></div>
+                    </div>
+                  </div>
+                  <div class="text-xs font-medium text-ember dark:text-ember">{bestForLabel(g.score)}</div>
+                  <div class="flex items-center gap-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
+                    <span>{g.vram}GB VRAM</span>
+                    <span>{g.tdp}W</span>
+                    <span>{g.launchYear}</span>
+                  </div>
+                </a>
+              ))}
+            </div>
           </div>
-          <span class={`badge text-xs badge-brand-${g.brand === 'nvidia' ? 'nvidia' : g.brand === 'amd' ? 'amd' : 'intel'}`}>{g.brand}</span>
-        </div>
-        <div>
-          <div class="flex justify-between text-xs font-mono mb-1">
-            <span class="text-mid-gray dark:text-dark-mid-gray">{t('compare.score')}</span>
-            <span class="text-ink dark:text-dark-ink font-semibold">{g.score}/100</span>
-          </div>
-          <div class="h-2 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-            <div class="h-full rounded-full bg-mid-gray dark:bg-dark-mid-gray" style={`width:${g.score}%`}></div>
-          </div>
-        </div>
-        <div class="flex items-center gap-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
-          <span>{g.vram}GB VRAM</span>
-          <span>{g.tdp}W</span>
-          <span>{g.launchYear}</span>
-        </div>
-      </a>
+        ))}
+      </section>
     ))}
-  </div>
-
-  <div id="see-more-container" class="mt-6 text-center hidden">
-    <button id="see-more-btn" class="px-5 py-2 bg-canvas dark:bg-dark-paper text-ink dark:text-dark-ink text-sm font-medium rounded-md border border-hairline dark:border-dark-hairline cursor-pointer transition-colors duration-120 hover:bg-hairline dark:hover:bg-dark-hairline">{ui.showMore}</button>
   </div>
 </div>
 
-<script type="application/json" id="gpus-data" set:html={JSON.stringify(sorted)}></script>
 <script type="application/json" id="gpu-i18n" set:html={JSON.stringify(ui)}></script>
 <script type="module">
-  import { esc } from '../../../../lib/dom.js';
-const ui = JSON.parse(document.getElementById('gpu-i18n').textContent);
-const gpus = JSON.parse(document.getElementById('gpus-data').textContent);
-const gpuGrid = document.getElementById('gpu-grid');
-const countEl = document.getElementById('gpu-result-count');
-const searchEl = document.getElementById('gpu-search');
-const sortEl = document.getElementById('gpu-sort');
+  const ui = JSON.parse(document.getElementById('gpu-i18n').textContent);
+  const cards = [...document.querySelectorAll('#gpu-grid a[data-brand]')];
+  const sections = [...document.querySelectorAll('#gpu-grid section[data-brand-section]')];
+  const countEl = document.getElementById('gpu-result-count');
+  let brand = 'all', tier = 'all', query = '', sort = 'score-desc';
 
-let activeBrand = 'all';
-let activeTier = 'all';
-let searchQuery = '';
-let sortBy = 'score-desc';
-let visibleCount = 24;
-const PAGE_SIZE = 24;
-
-function render() {
-  let filtered = gpus.filter(g => {
-    const matchesBrand = activeBrand === 'all' || g.brand === activeBrand;
-    const matchesTier = activeTier === 'all' || g.tier === activeTier;
-    const matchesSearch = g.name.toLowerCase().includes(searchQuery);
-    return matchesBrand && matchesTier && matchesSearch;
-  });
-
-  filtered.sort((a, b) => {
-    switch (sortBy) {
-      case 'score-asc': return a.score - b.score;
-      case 'vram-desc': return b.vram - a.vram;
-      case 'tdp-asc': return a.tdp - b.tdp;
-      case 'year-desc': return b.launchYear - a.launchYear;
-      case 'name-asc': return a.name.localeCompare(b.name);
-      default: return b.score - a.score;
+  function apply() {
+    let visible = 0;
+    for (const card of cards) {
+      const show = (brand === 'all' || card.dataset.brand === brand) &&
+        (tier === 'all' || card.dataset.tier === tier) &&
+        (!query || card.dataset.name.includes(query));
+      card.hidden = !show;
+      if (show) visible++;
     }
-  });
-
-  countEl.textContent = filtered.length === gpus.length ? ui.count.replace('{n}', gpus.length) : ui.countOf.replace('{f}', filtered.length).replace('{t}', gpus.length);
-
-  const show = filtered.slice(0, visibleCount);
-  gpuGrid.innerHTML = show.map(g => {
-    const brandBadge = `badge text-xs badge-brand-${esc(g.brand === 'nvidia' ? 'nvidia' : g.brand === 'amd' ? 'amd' : 'intel')}`;
-    const barColor = g.score >= 80 ? 'bg-emerald-500' : g.score >= 60 ? 'bg-amber-500' : g.score >= 40 ? 'bg-orange-500' : 'bg-red-500';
-    const bestForLabel = (score) => {
-      if (score >= 85) return ui.bestFor.replace('{res}', '4K');
-      if (score >= 65) return ui.bestFor.replace('{res}', '1440p');
-      if (score >= 45) return ui.bestFor.replace('{res}', '1080p');
-      return ui.bestForEsports;
-    };
-    return `<div class="card flex flex-col gap-3">
-      <div class="flex items-center justify-between">
-        <div>
-          <h2 class="font-display text-base font-medium text-ink dark:text-dark-ink">${esc(g.name)}</h2>
-          <span class="text-xs text-mid-gray dark:text-dark-mid-gray">${esc(g.brand)} &middot; ${esc(g.generation)}</span>
-        </div>
-        <span class="${esc(brandBadge)}">${esc(g.brand)}</span>
-      </div>
-      <div>
-        <div class="flex justify-between text-xs font-mono mb-1">
-          <span class="text-mid-gray dark:text-dark-mid-gray">${esc(g.score)}</span>
-          <span class="text-ink dark:text-dark-ink font-semibold">${esc(g.score)}/100</span>
-        </div>
-        <div class="h-2 bg-canvas dark:bg-dark-canvas rounded-full overflow-hidden">
-          <div class="h-full rounded-full ${esc(barColor)}" style="width:${esc(g.score)}%"></div>
-        </div>
-      </div>
-      <div class="text-xs font-medium text-ember dark:text-ember">${esc(bestForLabel(g.score))}</div>
-      <div class="flex items-center gap-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
-        <span>${esc(g.vram)}GB VRAM</span>
-        <span>${esc(g.tdp)}W</span>
-        <span>${esc(g.launchYear)}</span>
-      </div>
-    </div>`;
-  }).join('');
-
-  const seeMore = document.getElementById('see-more-container');
-  if (filtered.length > visibleCount) {
-    const remaining = filtered.length - visibleCount;
-    document.getElementById('see-more-btn').textContent = `${ui.showMore} (${remaining})`;
-    seeMore.classList.remove('hidden');
-  } else {
-    seeMore.classList.add('hidden');
+    for (const section of sections) {
+      section.hidden = ![...section.querySelectorAll('a[data-brand]')].some(card => !card.hidden);
+    }
+    countEl.textContent = visible === cards.length
+      ? ui.count.replace('{n}', cards.length)
+      : ui.countOf.replace('{f}', visible).replace('{t}', cards.length);
   }
-}
 
-document.getElementById('see-more-btn')?.addEventListener('click', () => {
-  visibleCount += PAGE_SIZE;
-  render();
-});
+  function applySort() {
+    const key = { 'score-desc': 'score', 'score-asc': 'score', 'vram-desc': 'vram', 'tdp-asc': 'tdp', 'year-desc': 'year', 'name-asc': 'name' }[sort];
+    const descending = sort === 'score-desc' || sort === 'vram-desc' || sort === 'year-desc';
+    for (const container of document.querySelectorAll('#gpu-grid [data-tier-section] > div.grid')) {
+      const items = [...container.children];
+      items.sort((a, b) => {
+        const av = key === 'name' ? a.dataset.name : Number(a.dataset[key]);
+        const bv = key === 'name' ? b.dataset.name : Number(b.dataset[key]);
+        if (av < bv) return descending ? 1 : -1;
+        if (av > bv) return descending ? -1 : 1;
+        return 0;
+      });
+      for (const item of items) container.appendChild(item);
+    }
+  }
 
-document.querySelectorAll('.brand-filter').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.brand-filter').forEach(b => {
-      b.className = 'brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline';
-      b.setAttribute('aria-pressed', 'false');
-    });
-    btn.className = 'brand-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120';
-    btn.setAttribute('aria-pressed', 'true');
-    activeBrand = btn.dataset.brand;
-    visibleCount = PAGE_SIZE;
-    render();
+  document.getElementById('gpu-search')?.addEventListener('input', event => {
+    query = event.target.value.trim().toLowerCase();
+    apply();
   });
-});
-
-document.querySelectorAll('.tier-filter').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.tier-filter').forEach(b => {
-      b.className = 'tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-canvas dark:bg-dark-canvas text-mid-gray dark:text-dark-mid-gray border border-hairline dark:border-dark-hairline cursor-pointer transition-all duration-120 hover:bg-hairline dark:hover:bg-dark-hairline';
-      b.setAttribute('aria-pressed', 'false');
-    });
-    btn.className = 'tier-filter px-3 py-1.5 text-sm font-medium rounded-pill bg-ink text-paper dark:bg-dark-primary dark:text-dark-on-primary border-0 cursor-pointer transition-all duration-120';
-    btn.setAttribute('aria-pressed', 'true');
-    activeTier = btn.dataset.tier;
-    visibleCount = PAGE_SIZE;
-    render();
+  document.getElementById('gpu-sort')?.addEventListener('change', event => {
+    sort = event.target.value;
+    applySort();
   });
-});
-
-searchEl.addEventListener('input', function() {
-  searchQuery = this.value.toLowerCase();
-  visibleCount = PAGE_SIZE;
-  render();
-});
-
-sortEl.addEventListener('change', function() {
-  sortBy = this.value;
-  visibleCount = PAGE_SIZE;
-  render();
-});
-
-render();
+  for (const type of ['brand', 'tier']) {
+    document.getElementById('gpu-grid').parentElement.addEventListener('click', event => {
+      const btn = event.target.closest(`button[data-${type}]`);
+      if (!btn) return;
+      if (type === 'brand') brand = btn.dataset.brand; else tier = btn.dataset.tier;
+      for (const other of document.querySelectorAll(`.${type}-filter`)) {
+        const active = other === btn;
+        other.setAttribute('aria-pressed', String(active));
+      }
+      apply();
+    });
+  }
 </script>
 
 </Layout>
-

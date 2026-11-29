@@ -9,11 +9,12 @@ const RANGES = {
   'src/pages/[locale]/calculator.astro': [[304, 307], [368, 371], [560, 568], [587, 595], [604, 637], [652, 652], [727, 736]],
   'src/pages/[locale]/bottleneck.astro': [[154, 157], [207, 207]],
   'src/pages/[locale]/compare/index.astro': [[185, 186], [240, 273], [278, 291]],
-  'src/pages/[locale]/games/index.astro': [[123, 133]],
-  'src/pages/[locale]/benchmarks/gpu/index.astro': [[137, 168]],
-  'src/pages/[locale]/benchmarks/gpu/[slug].astro': [[198, 206]],
-  'src/pages/[locale]/benchmarks/cpu/index.astro': [[135, 159]],
-  'src/pages/[locale]/benchmarks/cpu/[slug].astro': [[186, 194]],
+  // These pages now render static cards and only toggle hidden; no innerHTML templates.
+  'src/pages/[locale]/games/index.astro': [],
+  'src/pages/[locale]/benchmarks/gpu/index.astro': [],
+  'src/pages/[locale]/benchmarks/gpu/[slug].astro': [],
+  'src/pages/[locale]/benchmarks/cpu/index.astro': [],
+  'src/pages/[locale]/benchmarks/cpu/[slug].astro': [],
 };
 
 const violations = [];

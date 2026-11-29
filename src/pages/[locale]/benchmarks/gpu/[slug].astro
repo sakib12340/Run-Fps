@@ -209,4 +209,14 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
 })();
 </script>
 
+
+<section class="mt-8">
+  <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-3">More GPUs to compare</h2>
+  <div class="flex flex-wrap gap-2">
+    {gpus.slice((gpus.findIndex(g => g.id === gpu.id) + 1) % gpus.length).concat(gpus.slice(0, (gpus.findIndex(g => g.id === gpu.id) + 1) % gpus.length)).slice(0, 3).map(g => ({ href: `/${locale}/benchmarks/gpu/${g.id}/`, title: g.name })).map(item => (
+      <a href={item.href} class="card no-underline px-4 py-3 min-h-12 text-sm font-medium text-ink dark:text-dark-ink hover:text-ember transition-colors duration-120">{item.title}</a>
+    ))}
+  </div>
+</section>
+
 </Layout>
