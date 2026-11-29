@@ -4,8 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-globalThis.window = globalThis; // public/engine.js exports its API on window too
-const engine = await import('../public/engine.js');
+const engine = await import('../src/lib/engine.js');
 const gamesData = JSON.parse(fs.readFileSync('src/data/games.json', 'utf8'));
 const gpusData = JSON.parse(fs.readFileSync('src/data/gpus.json', 'utf8'));
 const cpusData = JSON.parse(fs.readFileSync('src/data/cpus.json', 'utf8'));

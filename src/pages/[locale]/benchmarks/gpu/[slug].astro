@@ -1,5 +1,6 @@
 ---
 import { catmullRomInterpolate, calculateFPS } from '../../../../lib/engine.js';
+import { DEFAULT_CONFIG } from '../../../../lib/client-data.js';
 import Layout from '../../../../layouts/Layout.astro';
 import meta from '../../../../data/meta.json';
 import { useTranslations, locales } from '../../../../i18n/utils.js';
@@ -40,12 +41,9 @@ const breadcrumbSchema = {
 };
 
 
-// master-code: duplicated engine math for SSR first-paint; client engine.js stays authoritative for interactive recalcs
+// SSR uses the same engine and config as the client table so the no-JS HTML matches it.
 function ssrFps(game: any, gpuItem: any, cpu: any) {
-  const curve = game.performanceCurve;
-  const base = catmullRomInterpolate(gpuItem.score, curve);
-  const cpuFactor = 1.0 - (game.cpuWeight * (1.0 - cpu.score / 100));
-  return Math.round(base * cpuFactor * 1.0);
+  return calculateFPS(DEFAULT_CONFIG, game, gpuItem, cpu).avgFps;
 }
 ---
 
@@ -152,6 +150,7 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
 
 <script type="module">
   import { calculateFPS } from '../../../../lib/engine.js';
+  import { DEFAULT_CONFIG } from '../../../../lib/client-data.js';
   import { esc } from '../../../../lib/dom.js';
   import { loadProfile } from '../../../../lib/profile.js';
   import { clientCpus, clientGames } from '../../../../lib/client-data.js';
@@ -175,7 +174,7 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
   const gpu = JSON.parse(document.getElementById('gpu-data')?.textContent ?? '');
   const cpus = JSON.parse(document.getElementById('cpus-data')?.textContent ?? '');
   const games = JSON.parse(document.getElementById('games-data')?.textContent ?? '');
-  const config = { ramCapacity: 16, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual', storage: 'nvme', resolution: '1080p', preset: 'high', rtEnabled: false, upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144, vramLimit: 0, os: 'windows' };
+  const config = DEFAULT_CONFIG;
   const body = document.getElementById('fps-body');
   if (!body) return;
   body.innerHTML = games.map((game) => {

@@ -1,5 +1,6 @@
 ---
 import { catmullRomInterpolate, calculateFPS } from '../../../../lib/engine.js';
+import { DEFAULT_CONFIG } from '../../../../lib/client-data.js';
 import Layout from '../../../../layouts/Layout.astro';
 import { useTranslations, locales } from '../../../../i18n/utils.js';
 import meta from '../../../../data/meta.json';
@@ -22,11 +23,9 @@ const { cpu } = Astro.props;
 const { t } = useTranslations(locale);
 const topGpus = [...gpus].sort((a, b) => b.score - a.score).slice(0, 4);
 const topGames = games.slice(0, 8);
-// master-code: duplicated engine math for SSR first-paint; client engine.js stays authoritative
+// SSR uses the same engine and config as the client table so the no-JS HTML matches it.
 function ssrFps(game: any, gpuItem: any, cpuItem: any) {
-  const base = catmullRomInterpolate(gpuItem.score, game.performanceCurve);
-  const cpuFactor = 1.0 - (game.cpuWeight * (1.0 - cpuItem.score / 100));
-  return Math.round(base * cpuFactor * 1.0);
+  return calculateFPS(DEFAULT_CONFIG, game, gpuItem, cpuItem).avgFps;
 }
 
 const breadcrumbSchema = {
@@ -143,12 +142,13 @@ const breadcrumbSchema = {
 
 <script type="module">
   import { calculateFPS } from '../../../../lib/engine.js';
+  import { DEFAULT_CONFIG } from '../../../../lib/client-data.js';
   import { esc } from '../../../../lib/dom.js';
 (async function() {
   const cpu = JSON.parse(document.getElementById('cpu-data')?.textContent ?? '');
   const gpus = JSON.parse(document.getElementById('gpus-data')?.textContent ?? '');
   const games = JSON.parse(document.getElementById('games-data')?.textContent ?? '');
-  const config = { ramCapacity: 16, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual', storage: 'nvme', resolution: '1080p', preset: 'high', rtEnabled: false, upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144, vramLimit: 0, os: 'windows' };
+  const config = DEFAULT_CONFIG;
   const body = document.getElementById('fps-body');
   body.innerHTML = games.map(game => {
     const f = gpus.map(g => {

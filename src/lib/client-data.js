@@ -17,6 +17,15 @@ export const clientGames = gamesData.games.map(game => ({
   settingsImpact: game.settingsImpact
 }));
 
+// The default config used by every SSR table and client tool script. Keeping
+// one copy prevents the static HTML and the JS-rendered table from disagreeing.
+export const DEFAULT_CONFIG = {
+  ramCapacity: 16, ramType: 'ddr5', ramSpeed: 6000, ramChannel: 'dual',
+  storage: 'nvme', resolution: '1080p', preset: 'high', rtEnabled: false,
+  upscaling: 'none', resolutionScale: 100, frameCap: 0, monitorHz: 144,
+  vramLimit: 0, os: 'windows'
+};
+
 // Integrated GPUs are not in gpus.json. Derive one entry per distinct
 // (brand, igpuScore) pair actually present in cpus.json. The score is the
 // existing CPU value; the VRAM heuristic matches the calculator's existing
