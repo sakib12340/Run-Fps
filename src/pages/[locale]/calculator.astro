@@ -31,6 +31,10 @@ const ui = {
   topTierCpu: t('calculator.topTierCpu'),
   topTierGpu: t('calculator.topTierGpu'),
   tips: t('calculator.tips'),
+  detectPc: t('calculator.detectPc'),
+  detectResult: t('calculator.detectResult', { gpu: '{gpu}', cores: '{cores}', ram: '{ram}' }),
+  detectUnknown: t('calculator.detectUnknown'),
+  detectUnavailable: t('calculator.detectUnavailable'),
   estimateType: t('games.detail.estimateType', { type: '{type}' }),
   classBased: t('games.detail.classBased'),
   gameSpecific: t('games.detail.gameSpecific'),
@@ -87,6 +91,11 @@ const ui = {
     <div class="card space-y-3">
       <h1 class="font-display display-xl text-ink dark:text-dark-ink">{t('calculator.heading')}</h1>
       <p class="text-base text-mid-gray dark:text-dark-mid-gray">{t('calculator.subtitle')}</p>
+
+      <div class="flex flex-wrap items-center gap-3 mt-3">
+        <button type="button" id="detect-pc" class="inline-flex items-center min-h-12 px-4 py-2 bg-paper dark:bg-dark-paper text-ink dark:text-dark-ink rounded-md border border-hairline dark:border-dark-hairline text-sm font-medium cursor-pointer transition-colors duration-120 hover:bg-hairline dark:hover:bg-dark-hairline">{ui.detectPc}</button>
+        <p id="detect-status" class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono" aria-live="polite"></p>
+      </div>
 
       <div id="full-fields" class="space-y-3">
         <div>
@@ -290,6 +299,7 @@ const ui = {
 <script type="module">
   import { clientGames, clientGpus, clientCpus } from '../../lib/client-data.js';
   import { calculateFPS } from '../../lib/engine.js';
+  import { detectProfile, isMasked } from '../../lib/detect.js';
   import { esc } from '../../lib/dom.js';
 function fuzzyMatch(text, query) {
   text = text.toLowerCase();
@@ -762,6 +772,41 @@ $('res-slider')?.addEventListener('input', function() {
       sp.className = i === parseInt(slider.value, 10) ? 'text-ink dark:text-dark-ink font-medium' : '';
     });
   }, 75);
+});
+
+// Opt-in detection: nothing runs until the visitor clicks the button.
+document.getElementById('detect-pc')?.addEventListener('click', () => {
+  const status = document.getElementById('detect-status');
+  let renderer = null;
+  try {
+    const canvas = document.createElement('canvas');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+    const info = gl?.getExtension('WEBGL_debug_renderer_info');
+    if (info) renderer = gl.getParameter(info.UNMASKED_RENDERER_WEBGL);
+  } catch {
+    renderer = null;
+  }
+  if (isMasked(renderer)) {
+    status.textContent = i18n.detectUnavailable;
+    return;
+  }
+  const profile = detectProfile(renderer, navigator.hardwareConcurrency, navigator.deviceMemory, clientGpus);
+  if (!profile.gpuId) {
+    status.textContent = i18n.detectUnknown;
+    return;
+  }
+  const select = document.getElementById('gpu');
+  select?.dispatchEvent(new Event('focus'));
+  select.value = String(clientGpus.findIndex(gpu => gpu.id === profile.gpuId));
+  const ram = document.getElementById('ram-capacity');
+  if (ram && profile.ramGb) {
+    const option = [...ram.options].find(o => Number(o.value) === profile.ramGb);
+    if (option) ram.value = option.value;
+  }
+  status.textContent = i18n.detectResult
+    .replace('{gpu}', profile.gpuName)
+    .replace('{cores}', String(profile.cores ?? '?'))
+    .replace('{ram}', String(profile.ramGb ?? '?'));
 });
 </script>
 

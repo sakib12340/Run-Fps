@@ -93,6 +93,10 @@ export const translations = {
       featureCompDesc: 'Put two GPUs or two CPUs head-to-head. Compare specs, rankings, and FPS across your favorite games.'
     },
     calculator: {
+    detectPc: 'Detect my PC',
+    detectResult: 'Detected: {gpu} · {cores} logical CPUs · about {ram} GB RAM. Check the selections below.',
+    detectUnknown: 'Not recognized — please pick manually.',
+    detectUnavailable: 'This browser hides hardware details — please pick manually.',
       title: 'FPS Calculator - Check Your Gaming PC Performance',
       description: 'Select your GPU, CPU, RAM, and game to get instant FPS estimates at any resolution and quality preset. Free, no signup required.',
       heading: 'FPS Calculator',
@@ -603,6 +607,10 @@ export const translations = {
       featureCompDesc: 'Stell zwei GPUs oder zwei CPUs gegenüber. Vergleiche Specs, Ranglisten und FPS in deinen Lieblingsspielen.'
     },
     calculator: {
+    detectPc: 'Meinen PC erkennen',
+    detectResult: 'Erkannt: {gpu} · {cores} logische CPUs · etwa {ram} GB RAM. Prüfe die Auswahl unten.',
+    detectUnknown: 'Nicht erkannt — bitte manuell auswählen.',
+    detectUnavailable: 'Dieser Browser verbirgt Hardware-Details — bitte manuell auswählen.',
       title: 'FPS-Rechner - Prüfe deine Gaming-PC-Leistung',
       description: 'Wähle GPU, CPU, RAM und Spiel aus, um sofortige FPS-Schätzungen für jede Auflösung und Qualitätsstufe zu erhalten. Kostenlos, keine Anmeldung erforderlich.',
       heading: 'FPS-Rechner',
@@ -1107,6 +1115,10 @@ export const translations = {
       featureCompDesc: 'Compare deux GPU ou deux CPU face à face. Specs, benchmarks et FPS dans tes jeux préférés.'
     },
     calculator: {
+    detectPc: 'Détecter mon PC',
+    detectResult: 'Détecté : {gpu} · {cores} cœurs logiques · environ {ram} Go de RAM. Vérifiez les sélections ci-dessous.',
+    detectUnknown: 'Non reconnu — veuillez choisir manuellement.',
+    detectUnavailable: 'Ce navigateur masque les détails matériels — veuillez choisir manuellement.',
       title: 'Calculateur FPS - Vérifie les performances de ton PC gamer',
       description: 'Sélectionne ton GPU, CPU, RAM et jeu pour obtenir des estimations FPS instantanées à n\'importe quelle résolution et qualité. Gratuit, sans inscription.',
       heading: 'Calculateur FPS',
@@ -1611,6 +1623,10 @@ export const translations = {
       featureCompDesc: 'Enfrenta dos GPUs o dos CPUs. Compara specs, benchmarks y FPS en tus juegos favoritos.'
     },
     calculator: {
+    detectPc: 'Detectar mi PC',
+    detectResult: 'Detectado: {gpu} · {cores} CPU lógicas · unos {ram} GB de RAM. Revisa las selecciones abajo.',
+    detectUnknown: 'No reconocido — elige manualmente.',
+    detectUnavailable: 'Este navegador oculta los detalles del hardware — elige manualmente.',
       title: 'Calculadora FPS - Comprueba el rendimiento gaming de tu PC',
       description: 'Selecciona tu GPU, CPU, RAM y juego para obtener estimaciones instantáneas de FPS en cualquier resolución y preset de calidad. Gratis, sin registro.',
       heading: 'Calculadora FPS',
@@ -2115,6 +2131,10 @@ export const translations = {
       featureCompDesc: 'Coloque duas GPUs ou CPUs lado a lado. Compare ficha, benchmark e FPS nos seus jogos.'
     },
     calculator: {
+    detectPc: 'Detetar o meu PC',
+    detectResult: 'Detetado: {gpu} · {cores} CPUs lógicas · cerca de {ram} GB de RAM. Confirme as seleções abaixo.',
+    detectUnknown: 'Não reconhecido — escolha manualmente.',
+    detectUnavailable: 'Este navegador oculta os detalhes do hardware — escolha manualmente.',
       title: 'Calculadora de FPS - Teste o Desempenho do seu PC Gamer',
       description: 'Selecione GPU, CPU, RAM e jogo para ter estimativa instantânea de FPS em qualquer resolução e preset. Grátis, sem cadastro.',
       heading: 'Calculadora de FPS',

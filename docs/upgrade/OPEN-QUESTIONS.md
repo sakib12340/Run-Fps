@@ -11,3 +11,4 @@ Per the master prompt's DRIVER, human input items are never asked during this ru
 | HI-3 | no cadence — `meta.json.cadence = "none"`; all "monthly / next update" promises removed | Confirm you do not want a published update schedule. |
 | HI-5 | exact text: "The per-game reference points are modeled estimates maintained by the site owner. Their individual sources are not published yet." | If you can publish the sources, replace this paragraph with a sourced one. |
 | HI-6 | "The RunFps editor"; one person runs the site; no Person JSON-LD, no invented bio or email | If you want a named byline or bio, supply the exact wording. |
+| HI-7 | yes — derive one pseudo-GPU per distinct iGPU family present in `cpus.json.igpuScore`, using that score and labeling it as derived from CPU data | Confirm you are happy with derived entries; no family absent from the data will be added. |
