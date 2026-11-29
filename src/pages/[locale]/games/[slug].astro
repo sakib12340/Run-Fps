@@ -35,46 +35,13 @@ const gameSchema = {
   "genre": genreLabel,
   "applicationCategory": "Game",
   "operatingSystem": "Windows",
-  "author": {
-    "@type": "Organization",
-    "name": game.developer
-  },
+  "author": game.developer,
   "datePublished": `${game.releaseYear}`,
   "url": `https://runfps.com/${locale}/games/${game.id}/`,
   "image": `https://runfps.com/web-app-manifest-512x512.png`,
   "inLanguage": locale
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": `How many FPS will I get in ${game.title}?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": `${game.title} needs about ${game.ramRequirement}GB RAM and ${game.vramRequirement}GB VRAM. FPS depends on your GPU and CPU — check the estimates table above across 5 hardware tiers at 1080p High, or run your exact parts through the FPS calculator.`
-      }
-    },
-    {
-      "@type": "Question",
-      "name": `What are the system requirements for ${game.title}?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": `${game.title} (${game.releaseYear}) requires approximately ${game.ramRequirement}GB RAM and ${game.vramRequirement}GB VRAM. It supports ${[game.dlss && "DLSS", game.fsr && "FSR"].filter(Boolean).join(" and ") || "no upscaling"}.`
-      }
-    },
-    {
-      "@type": "Question",
-      "name": `How do I boost FPS in ${game.title}?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": `Enable ${[game.dlss && "DLSS Quality", game.fsr && "FSR Balanced"].filter(Boolean).join(" or ") || "upscaling if available"}, lower shadows and volumetrics first, and keep textures high if your VRAM covers it. Use the settings optimizer for your target FPS.`
-      }
-    }
-  ]
-};
 
 const breadcrumbSchema = {
   "@context": "https://schema.org",
@@ -123,7 +90,6 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
 <Layout title={t('games.detail.title', { game: game.title })} description={t('games.detail.description', { game: game.title, ram: game.ramRequirement, vram: game.vramRequirement })}>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(gameSchema)}></script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-    <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 
 <div class="py-6">
   <nav aria-label="Breadcrumb" class="mb-4">

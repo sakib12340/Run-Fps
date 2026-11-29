@@ -50,33 +50,10 @@ const breadcrumbSchema = {
   ]
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": `Is the ${cpu.name} good for gaming?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": `The ${cpu.name} scores ${cpu.score}/100 with ${cpu.cores} cores and ${cpu.threads} threads. Check the FPS table above across ${topGames.length} games to see gaming performance.`
-      }
-    },
-    {
-      "@type": "Question",
-      "name": `Will the ${cpu.name} bottleneck my GPU?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": `It depends on the game and GPU pairing. Run your exact CPU and GPU through the bottleneck calculator for your game to check.`
-      }
-    }
-  ]
-};
 ---
 
 <Layout title={`${cpu.name} - ${t('benchmarks.cpu.title')}`} description={`${cpu.name} ${t('misc.estimatedFps')} ${topGames.length} games.`}>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 <script is:inline src="/engine.js" type="module"></script>
 
 <script type="application/json" id="cpu-data" set:html={JSON.stringify(cpu)}></script>

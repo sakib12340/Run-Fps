@@ -33,13 +33,7 @@ const articleSchema = {
   "datePublished": post.date,
   "dateModified": post.date,
   "inLanguage": locale,
-  "author": { "@type": "Organization", "name": "RunFps", "url": "https://runfps.com" },
-  "publisher": {
-    "@type": "Organization",
-    "name": "RunFps",
-    "url": "https://runfps.com",
-    "logo": { "@type": "ImageObject", "url": "https://runfps.com/web-app-manifest-512x512.png" }
-  },
+  "author": "The RunFps editor",
   "mainEntityOfPage": {
     "@type": "WebPage",
     "@id": `https://runfps.com/${locale}/blog/${post.slug}/`

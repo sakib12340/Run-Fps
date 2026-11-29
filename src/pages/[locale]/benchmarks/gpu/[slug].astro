@@ -32,36 +32,6 @@ const breadcrumbSchema = {
   ]
 };
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": `How good is the ${gpu.name} for gaming?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": `The ${gpu.name} scores ${gpu.score}/100 with ${gpu.vram}GB VRAM. Check the FPS table above across ${topGames.length} games at 1080p High to see what it runs.`
-      }
-    },
-    {
-      "@type": "Question",
-      "name": `How many FPS does the ${gpu.name} get?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": `FPS depends on the game and CPU pairing. The table above shows estimated FPS in ${topGames.length} games using a high-end CPU at 1080p High.`
-      }
-    },
-    {
-      "@type": "Question",
-      "name": `Is the ${gpu.name} good for 1440p or 4K?`,
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": gpu.score >= 85 ? `Yes — with a score of ${gpu.score}/100 it handles 4K well in most games.` : gpu.score >= 65 ? `Yes for 1440p in most games; 4K needs lowered settings or upscaling.` : `It is best at 1080p; higher resolutions need lowered settings or upscaling.`
-      }
-    }
-  ]
-};
 
 // master-code: duplicated engine math for SSR first-paint; client engine.js stays authoritative for interactive recalcs
 function interpolate(point: number, curve: any[]) {
@@ -87,7 +57,6 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
 
 <Layout title={`${gpu.name} - ${t('benchmarks.gpu.title')}`} description={`${gpu.name} ${gpu.vram}GB VRAM benchmark. Estimated FPS in ${topGames.length} games at 1080p High.`}>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
-<script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
 <script is:inline src="/engine.js" type="module"></script>
 
 <script type="application/json" id="gpu-data" set:html={JSON.stringify(gpu)}></script>
