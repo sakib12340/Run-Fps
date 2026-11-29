@@ -375,10 +375,16 @@ async function loadData() {
 function populateSelect(selectId, items, labelKey, placeholder) {
   const sel = $(selectId);
   if (!sel) return;
-  sel.innerHTML = `<option value="">${esc(placeholder)}</option>` +
-    items.map((item, i) =>
-    `<option value="${esc(i)}">${esc(item[labelKey])}</option>`
-  ).join('');
+  // Build the long option list on first focus so the initial DOM stays small.
+  sel.innerHTML = `<option value="">${esc(placeholder)}</option>`;
+  const build = () => {
+    if (sel.dataset.populated) return;
+    sel.dataset.populated = '1';
+    sel.innerHTML = `<option value="">${esc(placeholder)}</option>` +
+      items.map((item, i) => `<option value="${esc(i)}">${esc(item[labelKey])}</option>`).join('');
+    if (sel.dataset.pendingValue) sel.value = sel.dataset.pendingValue;
+  };
+  sel.addEventListener('focus', build, { once: true });
 }
 
 (async () => {
@@ -429,7 +435,11 @@ function readUrlParams() {
     const val = params.get(param);
     if (val !== null && items) {
       const idx = items.findIndex(i => i[labelKey].toLowerCase().replace(/\s+/g, '-') === val.toLowerCase());
-      if (idx >= 0) $(selectId).value = '' + idx;
+      if (idx >= 0) {
+        const s = $(selectId);
+        s.value = '' + idx;
+        if (!s.dataset.populated) s.dataset.pendingValue = '' + idx;
+      }
     }
   };
   setSelectByLabel('gpu', 'gpu', gpus, 'name');

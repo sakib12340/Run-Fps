@@ -6,7 +6,7 @@ import fs from 'node:fs';
 // Keep this in sync with the templates when they move.
 const RANGES = {
   'src/pages/[locale]/optimizer.astro': [[159, 162], [217, 217], [268, 276]],
-  'src/pages/[locale]/calculator.astro': [[304, 307], [368, 371], [560, 568], [587, 595], [604, 637], [652, 652], [727, 736]],
+  'src/pages/[locale]/calculator.astro': [[314, 316], [379, 386], [582, 590], [609, 617], [630, 660], [674, 674], [749, 757]],
   'src/pages/[locale]/bottleneck.astro': [[154, 157], [207, 207]],
   'src/pages/[locale]/compare/index.astro': [[185, 186], [240, 273], [278, 291]],
   // These pages now render static cards and only toggle hidden; no innerHTML templates.
