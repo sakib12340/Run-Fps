@@ -11,7 +11,6 @@ const slug = (value) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').
 const fpsFor = (game, gpu) => Math.round(catmullRomInterpolate(gpu.score, game.performanceCurve));
 const refGpu = (game) => [...gpus].sort((a, b) => b.score - a.score).find(gpu => fpsFor(game, gpu) >= 60) || gpus[0];
 const tierFor = (fps) => fps >= 144 ? 'high-refresh' : fps >= 60 ? 'smooth' : fps >= 30 ? 'playable' : 'unplayable';
-const tierName = (tier) => ({ 'high-refresh': 'high-refresh', smooth: 'smooth', playable: 'playable', unplayable: 'unplayable' })[tier] || tier;
 
 // No popularity metric exists in the data, so "most popular" is the first 30
 // entries in the maintained games file. Recorded in the Phase 7 report.
@@ -32,7 +31,7 @@ for (const game of featuredGames) {
     gameId: game.id,
     subjectId: best.id,
     verdict: `${best.name} is the recommended GPU for ${game.title} at 1080p High in this dataset, with an estimated ${fps} FPS on ${refCpu.name}. ${runnerUp.name} reaches ${fpsFor(game, runnerUp)} FPS on the same CPU, a difference of ${fps - fpsFor(game, runnerUp)} FPS.`,
-    detail: `${game.title} needs about ${game.ramRequirement} GB RAM and ${game.vramRequirement} GB VRAM. ${best.name} has ${best.vram} GB VRAM and a ${best.score}/100 score, so its ${tierName(tierFor(fps))} result assumes a balanced CPU and the high preset. If you play at 1440p, treat these figures as an upper bound; the model's resolution multiplier is not applied here.`,
+    detail: `${game.title} needs about ${game.ramRequirement} GB RAM and ${game.vramRequirement} GB VRAM. ${best.name} has ${best.vram} GB VRAM and a ${best.score}/100 score, so its ${tierFor(fps)} result assumes a balanced CPU and the high preset. If you play at 1440p, treat these figures as an upper bound; the model's resolution multiplier is not applied here.`,
     links: [`/en/games/${game.id}/`, `/en/benchmarks/gpu/`, '/en/calculator/']
   });
 }
@@ -89,7 +88,7 @@ for (const game of runGames) {
       description: `A modeled answer for ${gpu.name} in ${game.title} at 1080p High, with the FPS tier and upgrade guidance.`,
       gameId: game.id,
       subjectId: gpu.id,
-      verdict: `${gpu.name} is estimated at ${fps} FPS in ${game.title} at 1080p High with ${refCpu.name}. That is ${canRun ? 'at or above' : 'below'} the 60 FPS target; the model places it in the ${tierName(tierFor(fps))} tier.`,
+      verdict: `${gpu.name} is estimated at ${fps} FPS in ${game.title} at 1080p High with ${refCpu.name}. That is ${canRun ? 'at or above' : 'below'} the 60 FPS target; the model places it in the ${tierFor(fps)} tier.`,
       detail: `${game.title} requires about ${game.ramRequirement} GB RAM and ${game.vramRequirement} GB VRAM. ${gpu.name} has ${gpu.vram} GB VRAM and a ${gpu.score}/100 score${gpu.derived ? ' derived from CPU data' : ''}. To reach 60 FPS in this game you would need a GPU above the ${fps >= 30 ? 'current' : 'low'} tier, paired with a CPU that does not cap the result.`,
       links: [`/en/games/${game.id}/`, `/en/benchmarks/gpu/`, '/en/calculator/']
     });

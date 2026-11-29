@@ -12,10 +12,11 @@ export interface Props {
   description: string;
   canonical?: string;
   ogImage?: string;
+  ogType?: string;
   robots?: string;
 }
 
-const { title, description, canonical, ogImage, robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" } = Astro.props;
+const { title, description, canonical, ogImage, ogType = 'website', robots = "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" } = Astro.props;
 const url = Astro.url;
 const pathname = url.pathname;
 const segments = pathname.split('/').filter(Boolean);
@@ -68,7 +69,7 @@ const websiteSchema = {
     <meta property="og:title" content={`${title} | RunFps`} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content="RunFps" />
     <meta property="og:locale" content={htmlLang} />
     {locales.filter(l => l !== htmlLang).map(l => (

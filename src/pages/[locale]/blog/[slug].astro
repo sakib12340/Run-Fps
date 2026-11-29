@@ -60,7 +60,7 @@ const breadcrumbSchema = {
 };
 ---
 
-<Layout title={post.data.title} description={post.data.description}>
+<Layout ogType="article" title={post.data.title} description={post.data.description}>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(articleSchema)}></script>
   <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
   <div class="max-w-2xl mx-auto space-y-6">

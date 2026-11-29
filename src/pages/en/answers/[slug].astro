@@ -1,7 +1,9 @@
 ---
 import Layout from '../../../layouts/Layout.astro';
 import { answerPages } from '../../../data/answers.js';
+import gamesData from '../../../data/games.json';
 import meta from '../../../data/meta.json';
+import { useTranslations } from '../../../i18n/utils.js';
 
 export async function getStaticPaths() {
   return answerPages.map(answer => ({ params: { slug: answer.slug }, props: { answer } }));
@@ -12,9 +14,12 @@ const words = `${answer.verdict} ${answer.detail} ${answer.tierTable} ${answer.r
 const indexable = words >= 300;
 const robots = indexable ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, follow';
 const explainer = `Estimated with the site's model from static data; data last changed ${meta.dataUpdated}. This is not a measured benchmark.`;
+const { t } = useTranslations('en');
+const gameTitle = gamesData.games.find(game => game.id === answer.gameId)?.title ?? t('nav.games');
+const linkLabels = [`${gameTitle} estimates`, t('benchmarks.gpu.heading'), t('calculator.heading')];
 ---
 
-<Layout title={answer.title} description={answer.description} robots={robots}>
+<Layout ogType="article" title={answer.title} description={answer.description} robots={robots}>
   <div class="max-w-2xl mx-auto space-y-6">
     <nav aria-label="Breadcrumb">
       <ol class="flex items-center gap-1.5 text-xs text-mid-gray dark:text-dark-mid-gray font-mono">
@@ -44,8 +49,8 @@ const explainer = `Estimated with the site's model from static data; data last c
     <div>
       <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-2">Where to go next</h2>
       <ul class="space-y-2">
-        {answer.links.map(link => (
-          <li><a href={link} class="card no-underline block text-sm font-medium text-ink dark:text-dark-ink hover:text-ember transition-colors duration-120">{link}</a></li>
+        {answer.links.map((link, index) => (
+          <li><a href={link} class="card no-underline block text-sm font-medium text-ink dark:text-dark-ink hover:text-ember transition-colors duration-120">{linkLabels[index] ?? t('nav.games')}</a></li>
         ))}
       </ul>
     </div>

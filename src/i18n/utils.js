@@ -1,4 +1,4 @@
-import { locales, localeLabels, t } from './translations.js';
+import { locales, t } from './translations.js';
 
 export { locales, t };
 
@@ -10,10 +10,3 @@ export function useTranslations(locale) {
     isDefault: l === 'en'
   };
 }
-
-function getLocaleFromUrl(url) {
-  const segments = url.pathname.split('/').filter(Boolean);
-  const first = segments[0] || '';
-  return locales.includes(first) ? first : 'en';
-}
-

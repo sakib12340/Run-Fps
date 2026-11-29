@@ -13,7 +13,7 @@ copies add almost no new information to search results.
 - de/fr/es/pt game, GPU and CPU detail pages: `<meta name="robots" content="noindex, follow">`, self-canonical, no hreflang alternates. They remain fully usable by visitors and are linked by the language switcher.
 - Home, tools, listing hubs, blog, about, methodology, FAQ, privacy, terms and contact: indexable in all five locales with full hreflang sets.
 
-Sitemap: 2,751 URLs before this policy, 627 after (531 English detail pages + 19 other pages x 5 locales, minus the root chooser). Zero noindex pages and zero hreflang links to noindex pages.
+Sitemap: 2,751 URLs before this policy; after Phases 3 and 7 it is 776 locs (English indexable pages plus 19 other pages x 5 locales, minus the root chooser). Zero noindex pages are in the sitemap and zero hreflang links point at noindex pages. One generated answer page is noindex for quality reasons and is excluded.
 
 ## Flipping the flag
 
