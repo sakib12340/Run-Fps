@@ -9,6 +9,7 @@ export async function getStaticPaths() {
 
 const { locale } = Astro.params;
 const { t } = useTranslations(locale);
+const contactLink = '<a href="mailto:hello@runfps.com" class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">hello@runfps.com</a>';
 ---
 
 <Layout title={t('methodology.title')} description={t('methodology.description')}>
@@ -18,33 +19,31 @@ const { t } = useTranslations(locale);
       <p class="text-base text-mid-gray dark:text-dark-mid-gray mt-1">{t('methodology.tagline')}</p>
     </div>
 
-    <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('methodology.intro')}</p>
-
     <p class="text-xs font-mono text-mid-gray dark:text-dark-mid-gray">{t('footer.dataDate', { date: meta.dataUpdated })}</p>
 
     <div>
-      <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('methodology.scores')}</p>
-      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('methodology.scoresText')}</p>
+      <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-1">{t('methodology.whatTitle')}</h2>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('methodology.whatText')}</p>
     </div>
 
     <div>
-      <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('methodology.curves')}</p>
-      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('methodology.curvesText')}</p>
+      <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-1">{t('methodology.inputsTitle')}</h2>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('methodology.inputsText')}</p>
     </div>
 
     <div>
-      <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('methodology.pipeline')}</p>
-      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('methodology.pipelineText')}</p>
+      <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-1">{t('methodology.limitsTitle')}</h2>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('methodology.limitsText')}</p>
     </div>
 
     <div>
-      <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('methodology.limitations')}</p>
-      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('methodology.limitationsText')}</p>
+      <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-1">{t('methodology.sourcesTitle')}</h2>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('methodology.sourcesText')}</p>
     </div>
 
     <div>
-      <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('methodology.updates')}</p>
-      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]" set:html={t('methodology.updatesText', { email: '<a href="mailto:hello@runfps.com" class="text-ink dark:text-dark-ink underline underline-offset-2 hover:text-ember transition-colors duration-120">hello@runfps.com</a>' })}></p>
+      <h2 class="font-display text-lg font-semibold text-ink dark:text-dark-ink mb-1">{t('methodology.reportTitle')}</h2>
+      <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]" set:html={t('methodology.reportText', { email: contactLink })}></p>
     </div>
   </div>
 </Layout>
