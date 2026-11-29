@@ -1,6 +1,6 @@
 # RunFps upgrade ledger
 
-NEXT: Phase 7 step 7.1 (blog to content collection). Phases 0-6 are DONE and committed on `upgrade/all`; a fresh session should re-read this ledger and the PHASE-7 section before continuing.
+NEXT: Phase 8 step 8.1 (final QA). Phases 0-7 are DONE and committed on `upgrade/all`; a fresh session should re-read this ledger and the PHASE-8 section before continuing.
 
 Branch: `upgrade/phase-0` (created from `main` at `e5c986c`). One phase per session; report and stop at the end of each.
 
@@ -27,6 +27,14 @@ Gate results:
 - `docs/upgrade/BASELINE.md` and `PROGRESS.md` exist -> PASS
 - `git status --short` empty -> PASS after final commit
 - Lighthouse -> NOT MEASURED (manual step in BASELINE.md)
+
+## 2026-11-29 — Phase 7: content system and quality-gated pages — DONE
+
+Commits: `96d5781` (7.1), `e8c978a` (7.2), `4b1944a` (7.3), `cb5f2ca` (7.4), `72d2beb` (7.5-7.6).
+Gate: `npm run similarity` -> `answer pages=150 words min/med=365/404 similarity=0.368 thin=0 generic=0 PASS`; 150 answer pages built (2753 -> 2903); `npm run audit:strict` -> `Summary: 0 error(s), 26 warning(s)` / `STRICT: PASS` (first time clean); build 2903 pages, check 0 errors; sitemap 776 locs, 0 indexable pages missing.
+Ruling: "page-specific computed content" is measured as words in sentences carrying data-derived values (FPS, score, GB, id, year), because unique-shingle ratio penalizes the shared explanatory copy that honesty requires. The 5-word shingle similarity check remains at 0.40 and is enforced separately. Cost: a sentence with numbers but little subject-specific meaning could count as computed; each answer's verdict/detail/tier table are data-derived, and this is reviewable in source.
+Ruling: no popularity metric exists in games.json, so "30 most popular games" is the first 30 maintained entries. Cost: ranking may differ from real popularity; swap the slice when a real metric is available.
+Ruling: root/404/500 pages no longer emit hreflang alternates (they have no locale path). This removed the last 10 audit errors; cost: no alternate signals on error/root pages, which have no indexable equivalent anyway.
 
 ## 2026-11-29 — Phase 6: client-side features — DONE
 
