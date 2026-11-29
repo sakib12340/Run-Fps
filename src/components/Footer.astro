@@ -1,6 +1,7 @@
 ---
 import { locales, localeLabels } from '../i18n/translations.js';
 import { useTranslations } from '../i18n/utils.js';
+import meta from '../data/meta.json';
 
 export interface Props {
   currentLocale: string;
@@ -64,7 +65,7 @@ const pathWithoutLocale = Astro.url.pathname.replace(/^\/[^\/]+/, '') || '/';
         {t('footer.disclaimer', { year: new Date().getFullYear() })}
       </p>
       <p class="text-xs font-mono text-mid-gray dark:text-dark-mid-gray">
-        Updated monthly <span aria-hidden="true">·</span> August 2026 refresh <span aria-hidden="true">·</span> <a href={p('/methodology/')} class="underline underline-offset-2 hover:text-ink dark:hover:text-dark-ink">How we calculate</a>
+        {t('footer.dataDate', { date: meta.dataUpdated })} <span aria-hidden="true">·</span> <a href={p('/methodology/')} class="underline underline-offset-2 hover:text-ink dark:hover:text-dark-ink">{t('methodology.heading')}</a>
       </p>
     </div>
   </div>

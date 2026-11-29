@@ -193,9 +193,12 @@ for (const file of htmlFiles) {
   // (h) placeholder text and month-year literals in visible text
   const visible = stripMarkup(html);
   if (visible.includes('TODO(HI-')) error('h', `${rel}: TODO(HI- placeholder in visible text`);
-  for (const month of MONTHS) {
-    if (new RegExp(`\\b${month}\\s+2026\\b`).test(visible)) {
-      error('h', `${rel}: month-year literal "${month} 2026" in visible text`);
+  // Blog post titles legitimately contain month-year literals; cadence promises do not.
+  if (!rel.includes('/blog/')) {
+    for (const month of MONTHS) {
+      if (new RegExp(`\\b${month}\\s+2026\\b`).test(visible)) {
+        error('h', `${rel}: month-year literal "${month} 2026" in visible text`);
+      }
     }
   }
 
@@ -221,6 +224,14 @@ for (const file of htmlFiles) {
 function mainTextPair(html) {
   const m = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
   return m ? stripMarkup(m[1]) : '';
+}
+
+// (h) source strings must not hard-code a month-year cadence either
+const translationsSource = path.join(process.cwd(), 'src/i18n/translations.js');
+if (fs.existsSync(translationsSource)) {
+  const source = fs.readFileSync(translationsSource, 'utf8');
+  const cadencePattern = new RegExp(`(?:${MONTHS.join('|')}|janvier|f[eé]vrier|mars|avril|juin|juillet|ao[uû]t|septembre|octobre|novembre|d[eé]cembre|Juli|August|September|Oktober|julio|agosto|septiembre|octubre|julho|agosto|setembro|outubro)[^'\\n]{0,8}2026`, 'i');
+  if (cadencePattern.test(source)) error('h', 'src/i18n/translations.js: hard-coded month-year cadence string');
 }
 
 // (b) duplicate titles / descriptions

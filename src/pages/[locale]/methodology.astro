@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import { useTranslations, locales } from '../../i18n/utils.js';
+import meta from '../../data/meta.json';
 
 export async function getStaticPaths() {
   return locales.map(locale => ({ params: { locale } }));
@@ -18,6 +19,8 @@ const { t } = useTranslations(locale);
     </div>
 
     <p class="text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-[72ch]">{t('methodology.intro')}</p>
+
+    <p class="text-xs font-mono text-mid-gray dark:text-dark-mid-gray">{t('footer.dataDate', { date: meta.dataUpdated })}</p>
 
     <div>
       <p class="text-sm font-medium text-ink dark:text-dark-ink mb-1">{t('methodology.scores')}</p>

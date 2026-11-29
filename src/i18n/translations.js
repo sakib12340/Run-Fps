@@ -36,6 +36,7 @@ export const translations = {
     },
     footer: {
       tools: 'Tools',
+      dataDate: 'Data last changed: {date}',
       benchmarks: 'Rankings',
       company: 'RunFps',
       fpsCalculator: 'FPS Calculator',
@@ -339,7 +340,7 @@ export const translations = {
       builtForGamersText: 'Building a new PC, squeezing more FPS from your current one, or just checking before you buy — RunFps gives you plain numbers to decide with.',
       privacyLink: 'Privacy Policy',
       regularUpdates: 'Updated every month',
-      regularUpdatesText: 'We add new GPUs, CPUs and games monthly — not once a year. Curves and scores are refreshed when patches or drivers change real performance. Last full refresh: August 2026. Next: September 2026.'
+      regularUpdatesText: 'Hardware and game data changes are recorded in the source data. No update cadence is promised.'
     },
     methodology: {
       title: 'Methodology - How RunFps Calculates FPS',
@@ -393,7 +394,7 @@ export const translations = {
       title: 'Terms of Service',
       description: 'RunFps terms of service — by using this site you agree to these terms.',
       heading: 'Terms of Service',
-      lastUpdated: 'Last updated: July 2026',
+      lastUpdated: 'Not tied to a release date.',
       intro: 'By using RunFps, you agree to the following terms. If you do not agree, please do not use this site.',
       noGuarantee: 'No Guarantee of Accuracy',
       noGuaranteeText: 'All FPS estimates are approximate. Actual performance varies by system configuration, drivers, and other factors. These estimates should not be the sole basis for purchasing decisions.',
@@ -540,6 +541,7 @@ export const translations = {
     },
     footer: {
       tools: 'Werkzeuge',
+      dataDate: 'Daten zuletzt geändert: {date}',
       benchmarks: 'Ranglisten',
       company: 'RunFps',
       fpsCalculator: 'FPS-Rechner',
@@ -843,7 +845,7 @@ export const translations = {
       builtForGamersText: 'Egal ob du einen neuen PC baust, deinen aktuellen aufrüstest oder einfach wissen willst, wie ein Spiel läuft — RunFps liefert die Daten für fundierte Entscheidungen.',
       privacyLink: 'Datenschutzerklärung',
       regularUpdates: 'Monatlich aktualisiert',
-      regularUpdatesText: 'Neue GPUs, CPUs und Spiele kommen monatlich dazu — nicht einmal im Jahr. Benchmarks und Kurven werden aktualisiert, wenn Patches oder Treiber die reale Leistung ändern. Letztes Update: August 2026. Nächstes geplant: September 2026.'
+      regularUpdatesText: 'Änderungen an Hardware- und Spieldaten werden in den Quelldaten festgehalten. Ein Aktualisierungsrhythmus wird nicht versprochen.'
     },
     methodology: {
       title: 'Methodik - Wie RunFps FPS schätzt',
@@ -897,7 +899,7 @@ export const translations = {
       title: 'Allgemeine Geschäftsbedingungen',
       description: 'RunFps AGB — durch die Nutzung dieser Seite stimmst du diesen Bedingungen zu.',
       heading: 'Allgemeine Geschäftsbedingungen',
-      lastUpdated: 'Zuletzt aktualisiert: Juli 2026',
+      lastUpdated: 'Nicht an ein Veröffentlichungsdatum gebunden.',
       intro: 'Durch die Nutzung von RunFps stimmst du den folgenden Bedingungen zu. Wenn du nicht zustimmst, nutze diese Seite bitte nicht.',
       noGuarantee: 'Keine Garantie für Richtigkeit',
       noGuaranteeText: 'Alle FPS-Schätzungen sind Näherungswerte. Die tatsächliche Leistung variiert je nach Systemkonfiguration, Treibern und anderen Faktoren. Diese Schätzungen sollten nicht als alleinige Grundlage für Kaufentscheidungen dienen.',
@@ -1038,6 +1040,7 @@ export const translations = {
     },
     footer: {
       tools: 'Outils',
+      dataDate: 'Dernière modification des données : {date}',
       benchmarks: 'Classements',
       company: 'RunFps',
       fpsCalculator: 'Calculateur FPS',
@@ -1341,7 +1344,7 @@ export const translations = {
       builtForGamersText: 'Que tu construises un nouveau PC, que tu mettes à niveau ton actuel ou que tu sois simplement curieux de savoir comment un jeu fonctionnera — RunFps te donne les données nécessaires pour prendre des décisions éclairées.',
       privacyLink: 'Politique de confidentialité',
       regularUpdates: 'Mis à jour chaque mois',
-      regularUpdatesText: 'Nouveaux GPU, CPU et jeux ajoutés chaque mois. Benchmarks et courbes rafraîchis quand les patchs ou pilotes changent les perfs réelles. Dernière mise à jour : août 2026. Prochaine : septembre 2026.'
+      regularUpdatesText: 'Les modifications des données matérielles et des jeux sont consignées dans les données source. Aucune fréquence de mise à jour n’est promise.'
     },
     methodology: {
       title: 'Méthodologie - Comment RunFps calcule les FPS',
@@ -1395,7 +1398,7 @@ export const translations = {
       title: 'Conditions générales d\'utilisation',
       description: 'Conditions d\'utilisation de RunFps — en utilisant ce site, tu acceptes ces conditions.',
       heading: 'Conditions générales',
-      lastUpdated: 'Dernière mise à jour : juillet 2026',
+      lastUpdated: 'Aucune date de publication fixe.',
       intro: 'En utilisant RunFps, tu acceptes les conditions suivantes. Si tu n\'es pas d\'accord, veuillez ne pas utiliser ce site.',
       noGuarantee: 'Aucune garantie d\'exactitude',
       noGuaranteeText: 'Toutes les estimations FPS sont approximatives. Les performances réelles varient selon la configuration du système, les pilotes et d\'autres facteurs. Ces estimations ne devraient pas être la seule base des décisions d\'achat.',
@@ -1536,6 +1539,7 @@ export const translations = {
     },
     footer: {
       tools: 'Herramientas',
+      dataDate: 'Datos modificados por última vez: {date}',
       benchmarks: 'Clasificaciones',
       company: 'RunFps',
       fpsCalculator: 'Calculadora FPS',
@@ -1839,7 +1843,7 @@ export const translations = {
       builtForGamersText: 'Ya sea que estés construyendo un nuevo PC, actualizando el actual o simplemente tengas curiosidad sobre cómo funcionará un juego — RunFps te da los datos que necesitas para tomar decisiones informadas.',
       privacyLink: 'Política de privacidad',
       regularUpdates: 'Actualizado cada mes',
-      regularUpdatesText: 'Nuevos GPU, CPU y juegos añadidos cada mes. Benchmarks y curvas se actualizan cuando parches o controladores cambian el rendimiento real. Última actualización: agosto 2026. Próxima: septiembre 2026.'
+      regularUpdatesText: 'Los cambios en los datos de hardware y juegos se registran en los datos de origen. No se promete ninguna frecuencia de actualización.'
     },
     methodology: {
       title: 'Metodología - Cómo RunFps calcula los FPS',
@@ -1893,7 +1897,7 @@ export const translations = {
       title: 'Términos del servicio',
       description: 'Términos del servicio de RunFps — al usar este sitio aceptas estos términos.',
       heading: 'Términos del servicio',
-      lastUpdated: 'Última actualización: julio de 2026',
+      lastUpdated: 'Sin fecha de publicación fija.',
       intro: 'Al usar RunFps, aceptas los siguientes términos. Si no estás de acuerdo, no uses este sitio.',
       noGuarantee: 'Sin garantía de precisión',
       noGuaranteeText: 'Todas las estimaciones de FPS son aproximadas. El rendimiento real varía según la configuración del sistema, los controladores y otros factores. Estas estimaciones no deben ser la única base para decisiones de compra.',
@@ -2034,6 +2038,7 @@ export const translations = {
     },
     footer: {
       tools: 'Ferramentas',
+      dataDate: 'Dados alterados pela última vez: {date}',
       benchmarks: 'Classificações',
       company: 'RunFps',
       fpsCalculator: 'Calculadora de FPS',
@@ -2336,7 +2341,7 @@ export const translations = {
       builtForGamersText: 'Montando PC novo, espremendo mais FPS do atual ou só conferindo antes de comprar — o RunFps te dá números diretos para decidir.',
       privacyLink: 'Política de Privacidade',
       regularUpdates: 'Atualizado todo mês',
-      regularUpdatesText: 'Adicionamos GPUs, CPUs e jogos todo mês — não uma vez por ano. Curvas e notas são revisadas quando patches ou drivers mudam desempenho real. Última atualização: agosto de 2026. Próxima: setembro de 2026.'
+      regularUpdatesText: 'As alterações nos dados de hardware e jogos ficam registadas nos dados de origem. Nenhuma frequência de atualização é prometida.'
     },
     methodology: {
       title: 'Metodologia - Como o RunFps Calcula FPS',
@@ -2390,7 +2395,7 @@ export const translations = {
       title: 'Termos de Uso',
       description: 'Termos de uso RunFps — ao usar o site você concorda.',
       heading: 'Termos de Uso',
-      lastUpdated: 'Última atualização: julho de 2026',
+      lastUpdated: 'Sem data de publicação fixa.',
       intro: 'Ao usar o RunFps, você concorda com os termos abaixo. Se não concorda, não use o site.',
       noGuarantee: 'Sem Garantia de Precisão',
       noGuaranteeText: 'Todas estimativas de FPS são aproximadas. Desempenho real varia por configuração, drivers e outros fatores. Não use como única base para compra.',
