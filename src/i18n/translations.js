@@ -303,6 +303,9 @@ export const translations = {
         midRangePc: 'Mid-range PC'
       },
       detail: {
+        estimateType: 'Estimate type: {type}',
+        classBased: 'A generic curve for this kind of game; treat it as a rough guide.',
+        gameSpecific: 'A curve dedicated to this game.',
         title: '{game}: How Many FPS? Estimates & System Requirements',
         description: 'How many FPS will you get in {game}? Estimates across 5 hardware tiers at 1080p. Requirements: {ram}GB RAM, {vram}GB VRAM.',
         fpsEstimates: 'FPS Estimates',
@@ -808,6 +811,9 @@ export const translations = {
         midRangePc: 'Mittelklasse-PC'
       },
       detail: {
+        estimateType: 'Schätzungstyp: {type}',
+        classBased: 'Eine allgemeine Kurve für diese Art von Spiel; als grober Richtwert zu verstehen.',
+        gameSpecific: 'Eine spezifische Kurve für dieses Spiel.',
         title: '{game} - FPS-Schätzungen & Systemanforderungen',
         description: 'Prüfe FPS-Schätzungen für {game} auf 5 Hardware-Stufen bei 1080p. Systemanforderungen: {ram}GB RAM, {vram}GB VRAM.',
         fpsEstimates: 'FPS-Schätzungen',
@@ -1307,6 +1313,9 @@ export const translations = {
         midRangePc: 'PC milieu de gamme'
       },
       detail: {
+        estimateType: 'Type d’estimation : {type}',
+        classBased: 'Une courbe générique pour ce type de jeu ; à considérer comme un repère approximatif.',
+        gameSpecific: 'Une courbe dédiée à ce jeu.',
         title: '{game} - Estimations FPS et configuration requise',
         description: 'Vérifie les estimations FPS pour {game} sur 5 niveaux matériels en 1080p. Configuration requise : {ram}Go RAM, {vram}Go VRAM.',
         fpsEstimates: 'Estimations FPS',
@@ -1806,6 +1815,9 @@ export const translations = {
         midRangePc: 'PC gama media'
       },
       detail: {
+        estimateType: 'Tipo de estimación: {type}',
+        classBased: 'Una curva genérica para este tipo de juego; úsala como guía aproximada.',
+        gameSpecific: 'Una curva específica para este juego.',
         title: '{game} - Estimaciones FPS y requisitos del sistema',
         description: 'Consulta estimaciones FPS para {game} en 5 niveles de hardware a 1080p. Requisitos: {ram}GB RAM, {vram}GB VRAM.',
         fpsEstimates: 'Estimaciones FPS',
@@ -2305,6 +2317,9 @@ export const translations = {
         midRangePc: 'PC intermediário'
       },
       detail: {
+        estimateType: 'Tipo de estimativa: {type}',
+        classBased: 'Uma curva genérica para este tipo de jogo; trate como orientação aproximada.',
+        gameSpecific: 'Uma curva dedicada a este jogo.',
         title: '{game}: Quantos FPS? Estimativas e Requisitos',
         description: 'Quantos FPS seu PC roda em {game}? Estimativas em 5 tiers em 1080p. Requisitos: {ram}GB RAM, {vram}GB VRAM.',
         fpsEstimates: 'Estimativas de FPS',

@@ -21,6 +21,13 @@ export async function getStaticPaths() {
 const { locale } = Astro.params;
 const { game } = Astro.props;
 const { t } = useTranslations(locale);
+const curveCounts = new Map();
+for (const item of gamesData.games) {
+  const key = JSON.stringify(item.performanceCurve);
+  curveCounts.set(key, (curveCounts.get(key) || 0) + 1);
+}
+const curveShare = curveCounts.get(JSON.stringify(game.performanceCurve)) || 1;
+const estimateType = curveShare === 1 ? "game-specific" : "class-based";
 const profile = getProfile(game.id);
 const localizedProfile = locale !== 'en'
   ? profileTranslations[game.id as keyof typeof profileTranslations]?.[locale as keyof typeof profileTranslations[keyof typeof profileTranslations]] ?? null
@@ -113,6 +120,8 @@ const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
   <p class="mt-2 text-mid-gray dark:text-dark-mid-gray text-sm">{game.developer} &middot; {game.releaseYear}</p>
   <p class="mt-3 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-2xl">Wondering how many FPS you'll get in {game.title}? The table below shows estimates across 5 PC tiers at 1080p High. {game.title} needs about {game.ramRequirement}GB RAM and {game.vramRequirement}GB VRAM — <a href={`/${locale}/calculator/?game=${gameParam}`} class="underline underline-offset-2">check your exact GPU + CPU here</a>.</p>
   {blurb && <p class="mt-3 text-base text-mid-gray dark:text-dark-mid-gray leading-relaxed max-w-2xl">{blurb}</p>}
+
+  <p class="mt-3 text-xs text-mid-gray dark:text-dark-mid-gray font-mono max-w-2xl">{t('games.detail.estimateType', { type: estimateType })} {estimateType === 'class-based' ? t('games.detail.classBased') : t('games.detail.gameSpecific')}</p>
 
   <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-6">
     <div class="lg:col-span-2">

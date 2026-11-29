@@ -12,6 +12,12 @@ export async function getStaticPaths() {
 
 const { locale } = Astro.params;
 const { t } = useTranslations(locale);
+const curveCounts = new Map();
+for (const item of gamesData.games) {
+  const key = JSON.stringify(item.performanceCurve);
+  curveCounts.set(key, (curveCounts.get(key) || 0) + 1);
+}
+const estimateTypes = Object.fromEntries(gamesData.games.map(item => [item.id, (curveCounts.get(JSON.stringify(item.performanceCurve)) || 1) === 1 ? "game-specific" : "class-based"]));
 const ui = {
   averageFps: t('calculator.averageFps'),
   cappedAt: t('calculator.cappedAt', { fps: '{fps}' }),
@@ -25,6 +31,10 @@ const ui = {
   topTierCpu: t('calculator.topTierCpu'),
   topTierGpu: t('calculator.topTierGpu'),
   tips: t('calculator.tips'),
+  estimateType: t('games.detail.estimateType', { type: '{type}' }),
+  classBased: t('games.detail.classBased'),
+  gameSpecific: t('games.detail.gameSpecific'),
+  estimateTypes,
   noTips: t('calculator.noTips'),
   tipCpu: t('calculator.tipCpu', { cpu: '{cpu}', gpu: '{gpu}', percent: '{p}' }),
   tipGpu: t('calculator.tipGpu', { gpu: '{gpu}' }),
@@ -218,6 +228,7 @@ const ui = {
       </div>
     </div>
     <div id="results" class="hidden space-y-4" aria-live="polite" tabindex="-1">
+      <p id="estimate-note" class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono"></p>
       <div class="card text-center">
         <div class="flex items-center justify-center gap-4">
           <div>
@@ -522,6 +533,8 @@ function showResults(result, gpu, cpu, game, config) {
   animateCounter(fpsEl, targetFps, 300);
 
   $('fps-label').textContent = i18n.averageFps;
+  const estimateType = i18n.estimateTypes[game.id] || 'class-based';
+  $('estimate-note').textContent = i18n.estimateType.replace('{type}', estimateType) + ' ' + (estimateType === 'class-based' ? i18n.classBased : i18n.gameSpecific);
   $('p1-low').textContent = result.p1Low;
   $('p01-low').textContent = result.p01Low;
   $('rating-badge').textContent = result.rating;
