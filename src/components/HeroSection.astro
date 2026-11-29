@@ -6,11 +6,11 @@ export interface Props {
   gameCount: number;
   gpuCount: number;
   cpuCount: number;
-  settingsCount: number;
+  dataUpdated: string;
   locale: string;
 }
 
-const { gameCount, gpuCount, cpuCount, settingsCount, locale } = Astro.props;
+const { gameCount, gpuCount, cpuCount, dataUpdated, locale } = Astro.props;
 const { t } = useTranslations(locale);
 const p = (path: string) => `/${locale}${path}`;
 ---
@@ -50,8 +50,8 @@ const p = (path: string) => `/${locale}${path}`;
       <div class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono mt-1">CPUs</div>
     </div>
     <div class="card text-center">
-      <div class="font-display text-3xl sm:text-4xl font-bold text-ember">{settingsCount.toLocaleString()}</div>
-      <div class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono mt-1">{t('footer.benchmarks')}</div>
+      <div class="font-display text-lg sm:text-xl font-bold text-ember">{dataUpdated}</div>
+      <div class="text-xs text-mid-gray dark:text-dark-mid-gray font-mono mt-1">{t('home.heroReviewed')}</div>
     </div>
     <div class="col-span-2 card flex items-center justify-center gap-2 text-sm text-mid-gray dark:text-dark-mid-gray font-mono">
       <Icon name="lucide:star" size={14} />
