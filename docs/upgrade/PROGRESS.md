@@ -1,5 +1,7 @@
 # RunFps upgrade ledger
 
+NEXT: Phase 4 step 4.1 (vocabulary: stop calling modeled output "benchmarks"). Phases 0-3 are DONE and committed on `upgrade/all`; a fresh session should re-read this ledger and the PHASE-4 section before continuing.
+
 Branch: `upgrade/phase-0` (created from `main` at `e5c986c`). One phase per session; report and stop at the end of each.
 
 ## 2026-11-29 — Phase 0: baseline, safety net, audit script — DONE
