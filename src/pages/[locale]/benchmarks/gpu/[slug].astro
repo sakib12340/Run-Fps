@@ -68,6 +68,8 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
       </div>
       <span class={`badge text-xs badge-brand-${gpu.brand === 'nvidia' ? 'nvidia' : gpu.brand === 'amd' ? 'amd' : 'intel'}`}>{gpu.brand}</span>
     </div>
+    <div id="on-your-pc" class="mt-2 min-h-6 text-xs text-mid-gray dark:text-dark-mid-gray font-mono" aria-live="polite">{t('misc.profileMissing')}</div>
+    <script type="application/json" id="onpc-i18n" set:html={JSON.stringify({ onYourPc: t('misc.onYourPc', { fps: '{fps}' }), profileMissing: t('misc.profileMissing') })}></script>
 
     <div class="mb-4">
       <div class="flex justify-between text-sm font-mono mb-1">
@@ -144,6 +146,24 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
 <script type="module">
   import { calculateFPS } from '../../../../lib/engine.js';
   import { esc } from '../../../../lib/dom.js';
+  import { loadProfile } from '../../../../lib/profile.js';
+  import { clientCpus, clientGames } from '../../../../lib/client-data.js';
+
+  const onPc = document.getElementById('on-your-pc');
+  if (onPc) {
+    const copy = JSON.parse(document.getElementById('onpc-i18n').textContent);
+    const profile = loadProfile();
+    const cpu = profile?.cpu ? clientCpus.find(c => c.id === profile.cpu) : null;
+    const game = clientGames[0];
+    const gpuData = JSON.parse(document.getElementById('gpu-data').textContent);
+    if (profile && cpu && game && gpuData.id === profile.gpu) {
+      const result = calculateFPS(
+        { ramCapacity: profile.ramGb || 16, resolution: profile.resolution || '1080p', preset: 'high' },
+        game, gpuData, cpu
+      );
+      onPc.textContent = copy.onYourPc.replace('{fps}', String(result.avgFps));
+    }
+  }
 (async function() {
   const gpu = JSON.parse(document.getElementById('gpu-data')?.textContent ?? '');
   const cpus = JSON.parse(document.getElementById('cpus-data')?.textContent ?? '');
