@@ -8,7 +8,7 @@ export async function getStaticPaths() {
 }
 
 const { locale } = Astro.params;
-const { t } = useTranslations(locale);
+const { t, tDescription } = useTranslations(locale);
 
 const brands = [...new Set(cpus.map(c => c.brand))].sort();
 const tiers = [...new Set(cpus.map(c => c.tier))];
@@ -25,7 +25,7 @@ const ui = {
 };
 ---
 
-<Layout title={t('benchmarks.cpu.title')} description={t('benchmarks.cpu.description')}>
+<Layout title={t('benchmarks.cpu.title')} description={tDescription('benchmarks.cpu.description', { count: cpus.length })}>
 
 <div class="space-y-6">
   <div>

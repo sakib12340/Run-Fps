@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 
 const { locale } = Astro.params;
 const { game } = Astro.props;
-const { t } = useTranslations(locale);
+const { t, tDescription } = useTranslations(locale);
 const measuredRows = (measured as Array<{ game: string }>).filter(row => row.game === game.id);
 const curveCounts = new Map();
 for (const item of gamesData.games) {
@@ -90,7 +90,7 @@ const gameParam = game.title.toLowerCase().replace(/\s+/g, '-');
 const blurb = (gameBlurbs as Record<string, string>)[game.id] ?? null;
 ---
 
-<Layout title={t('games.detail.title', { game: game.title })} description={t('games.detail.description', { game: game.title, ram: game.ramRequirement, vram: game.vramRequirement })}>
+<Layout title={t('games.detail.title', { game: game.title })} description={tDescription('games.detail.description', { game: game.title, ram: game.ramRequirement, vram: game.vramRequirement })}>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(gameSchema)}></script>
     <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
 

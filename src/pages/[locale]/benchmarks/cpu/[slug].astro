@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 
 const { locale } = Astro.params;
 const { cpu } = Astro.props;
-const { t } = useTranslations(locale);
+const { t, tDescription } = useTranslations(locale);
 const topGpus = [...gpus].sort((a, b) => b.score - a.score).slice(0, 4);
 const topGames = games.slice(0, 8);
 // SSR uses the same engine and config as the client table so the no-JS HTML matches it.
@@ -40,7 +40,7 @@ const breadcrumbSchema = {
 
 ---
 
-<Layout title={t('benchmarks.cpu.detailTitle', { name: cpu.name })} description={t('benchmarks.cpu.detailDescription', { name: cpu.name, n: topGames.length })}>
+<Layout title={t('benchmarks.cpu.detailTitle', { name: cpu.name })} description={tDescription('benchmarks.cpu.detailDescription', { name: cpu.name, n: topGames.length })}>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
 
 <script type="application/json" id="cpu-data" set:html={JSON.stringify(cpu)}></script>

@@ -1,6 +1,6 @@
 ---
 title: "Why Is My FPS So Low? 7 Fixes That Actually Work"
-description: "Low FPS on a good PC? 7 checks that fix bottlenecks, background apps and settings — plus how many FPS you should get."
+description: "Low FPS on a good PC? Run through 7 checks that fix bottlenecks, background apps and settings, plus learn how many FPS your hardware should get in games."
 datePublished: "2026-09-20"
 dateModified: "2026-09-20"
 author: "The RunFps editor"

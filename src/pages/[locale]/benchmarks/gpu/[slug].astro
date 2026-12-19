@@ -20,7 +20,7 @@ export async function getStaticPaths() {
 
 const { locale } = Astro.params;
 const { gpu } = Astro.props;
-const { t } = useTranslations(locale);
+const { t, tDescription } = useTranslations(locale);
 const rankedGpus = [...gpus].sort((a, b) => b.score - a.score);
 const gpuPosition = rankedGpus.findIndex(item => item.id === gpu.id);
 const similarGpus = [gpuPosition - 2, gpuPosition - 1, gpuPosition + 1, gpuPosition + 2].filter(index => index >= 0 && index < rankedGpus.length).map(index => rankedGpus[index]);
@@ -47,7 +47,7 @@ function ssrFps(game: any, gpuItem: any, cpu: any) {
 }
 ---
 
-<Layout title={t('benchmarks.gpu.detailTitle', { name: gpu.name })} description={t('benchmarks.gpu.detailDescription', { name: gpu.name, n: topGames.length })}>
+<Layout title={t('benchmarks.gpu.detailTitle', { name: gpu.name })} description={tDescription('benchmarks.gpu.detailDescription', { name: gpu.name, n: topGames.length })}>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
 
 <script type="application/json" id="gpu-data" set:html={JSON.stringify(gpu)}></script>

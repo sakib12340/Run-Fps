@@ -134,6 +134,8 @@ for (const file of htmlFiles) {
   // (b) unique title + description per locale, description length warning
   const descTag = html.match(/<meta\b[^>]*\bname\s*=\s*["']description["'][^>]*>/i);
   const description = descTag ? (attr(descTag[0], 'content') || '') : '';
+  const robotsTag = html.match(/<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i);
+  const noindex = robotsTag ? /\bnoindex\b/i.test(attr(robotsTag[0], 'content') || '') : false;
   const locale = canonical ? (new URL(canonical).pathname.split('/')[1] || 'root') : 'root';
   const localeKey = LOCALES.includes(locale) ? locale : 'root';
   const titleMap = localeTitles.get(localeKey) || new Map();
@@ -142,8 +144,8 @@ for (const file of htmlFiles) {
   const descMap = localeDescs.get(localeKey) || new Map();
   descMap.set(description, (descMap.get(description) || 0) + 1);
   localeDescs.set(localeKey, descMap);
-  if (description.length < 70 || description.length > 160) {
-    warn(`[b] ${rel}: description is ${description.length} chars (want 70-160)`);
+  if (!noindex && (description.length < 150 || description.length > 160)) {
+    warn(`[b] ${rel}: description is ${description.length} chars (want 150-160)`);
   }
 
   // (c) JSON-LD parses; count @types
@@ -209,12 +211,11 @@ for (const file of htmlFiles) {
     templatePages.get(template).push(mainTextPair(html));
   }
 
-  const robotsTag = html.match(/<meta\b[^>]*\bname\s*=\s*["']robots["'][^>]*>/i);
   pages.push({
     rel,
     canonical,
     description,
-    noindex: robotsTag ? /\bnoindex\b/i.test(attr(robotsTag[0], 'content') || '') : false,
+    noindex,
     alternates,
     nonSlashPageLinks,
   });

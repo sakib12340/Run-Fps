@@ -1,6 +1,6 @@
 ---
 title: "E-Day, Galactic Racer and AION 2: October 2026 PC Performance Roundup"
-description: "E-Day demands ray tracing hardware, Galactic Racer scales gracefully, and AION 2 is CPU-bound where it hurts — what benchmarks say to expect from October's big three."
+description: "E-Day demands ray tracing hardware, Galactic Racer scales gracefully, and AION 2 is CPU-bound where it hurts — what benchmarks say to expect from all three."
 datePublished: "2026-10-19"
 dateModified: "2026-10-19"
 author: "The RunFps editor"

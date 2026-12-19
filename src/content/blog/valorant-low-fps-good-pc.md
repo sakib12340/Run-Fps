@@ -1,6 +1,6 @@
 ---
 title: "Valorant Low FPS on a Good PC? It Is Probably Your CPU"
-description: "Valorant runs on almost anything, so low FPS on strong hardware almost always means one thing. Here is the fix."
+description: "Valorant runs on almost any PC, so low FPS on strong hardware usually means one thing: your CPU. Here is how to confirm it and which fixes actually help."
 datePublished: "2026-09-24"
 dateModified: "2026-09-24"
 author: "The RunFps editor"

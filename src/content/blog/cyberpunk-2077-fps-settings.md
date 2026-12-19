@@ -1,6 +1,6 @@
 ---
 title: "Cyberpunk 2077 FPS Guide: Best Settings for Any GPU"
-description: "The exact settings order to go from slideshow to smooth in Night City, plus what FPS to expect on five PC tiers."
+description: "The exact settings order to go from slideshow to smooth in Night City, plus the FPS you should expect on five PC hardware tiers and when to use DLSS or FSR."
 datePublished: "2026-09-22"
 dateModified: "2026-09-22"
 author: "The RunFps editor"

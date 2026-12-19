@@ -1,3 +1,5 @@
+import { interpolateTemplate, pickMetaDescription } from '../lib/meta-description.js';
+
 export const locales = ['en', 'de', 'fr', 'es', 'pt'];
 
 export const localeLabels = {
@@ -56,7 +58,7 @@ export const translations = {
     },
     home: {
       title: 'Check Your FPS in Any Game',
-      description: 'See how your PC runs {games} games. Pick your GPU and CPU, get instant FPS estimates, find what\'s slowing you down, and tweak settings for more frames. Free, no signup.',
+      description: 'See how your PC runs {games} games. Pick your GPU and CPU, get FPS estimates, find what\'s slowing you down, and tweak settings for more frames. Free, no signup.',
       popularGames: 'Popular Games',
       viewAll: 'View all {count}',
       howItWorks: 'How it works',
@@ -98,7 +100,7 @@ export const translations = {
     detectUnknown: 'Not recognized — please pick manually.',
     detectUnavailable: 'This browser hides hardware details — please pick manually.',
       title: 'FPS Calculator - Check Your Gaming PC Performance',
-      description: 'Select your GPU, CPU, RAM, and game to get instant FPS estimates at any resolution and quality preset. Free, no signup required.',
+      description: 'Select your GPU, CPU, RAM, and game to get instant FPS estimates at any resolution and quality preset. Free and private, with no signup or downloads required.',
       heading: 'FPS Calculator',
       subtitle: 'Choose your hardware and a game to estimate FPS.',
       full: 'Full',
@@ -158,7 +160,7 @@ export const translations = {
     },
     optimizer: {
       title: 'Settings Optimizer - Optimize Your Game Settings for Target FPS',
-      description: 'Set a target framerate and get a step-by-step settings guide to achieve it with minimal visual quality loss.',
+      description: 'Set a target framerate and get a step-by-step settings guide to reach it with minimal visual quality loss. Free, no signup, works for any PC game you play.',
       heading: 'Settings Optimizer',
       subtitle: 'Set a target FPS and find the best settings changes to get there.',
       gpu: 'GPU',
@@ -187,7 +189,7 @@ export const translations = {
     },
     bottleneck: {
       title: 'Bottleneck Calculator - Find Your CPU or GPU Bottleneck',
-      description: 'Find out if your CPU or GPU is holding your gaming performance back. Game-specific bottleneck analysis.',
+      description: 'Find out if your CPU or GPU is holding your gaming performance back. Game-specific bottleneck analysis with clear upgrade advice. Free, and no signup needed.',
       heading: 'Bottleneck Calculator',
       subtitle: 'Check if your CPU or GPU is limiting gaming performance.',
       cpu: 'CPU',
@@ -208,7 +210,7 @@ export const translations = {
     },
     compare: {
       title: 'GPU & CPU Comparison - Compare Hardware Side by Side',
-      description: 'Compare any two GPUs or CPUs side by side with specs, benchmark scores, and FPS in popular games.',
+      description: 'Compare any two GPUs or CPUs side by side with specs, benchmark scores, and estimated FPS in popular games. See which part is faster, and by how much.',
       heading: 'Hardware Comparison',
       subtitle: 'Compare any two GPUs or CPUs side by side.',
       gpuVsGpu: 'GPU vs GPU',
@@ -239,9 +241,12 @@ export const translations = {
     benchmarks: {
       gpu: {
         title: 'GPU Rankings - FPS Estimates and Performance',
-        description: 'Compare {count} GPUs ranked by gaming performance.',
+        description: 'Compare {count} GPUs ranked by gaming performance. See benchmark scores, VRAM, TDP, and estimated FPS in popular games to find the best card for your budget.',
         detailTitle: '{name} FPS Estimates and Gaming Performance',
-        detailDescription: '{name} gaming performance: estimated FPS in {n} popular games, best GPU pairings and upgrade options.',
+        detailDescription: [
+          '{name} gaming performance: estimated FPS in {n} popular PC games at 1080p, plus its benchmark score, VRAM, specs, and the best CPU pairings and upgrades.',
+          '{name} gaming performance: estimated FPS in {n} popular games at 1080p, with its benchmark score, VRAM, full specs, and the best GPU upgrade options.',
+        ],
         heading: 'GPU Rankings',
         subtitle: 'See how {count} GPUs rank for gaming — scores, specs, and what each card is best suited for.',
         allBrands: 'All',
@@ -266,9 +271,12 @@ export const translations = {
       },
       cpu: {
         title: 'CPU Rankings - FPS Estimates and Performance',
-        description: 'Compare CPUs ranked by gaming performance.',
+        description: 'Compare {count} CPUs ranked by gaming performance. See benchmark scores, cores, threads, TDP, and estimated FPS in popular games to pick the right CPU for your PC.',
         detailTitle: '{name} FPS Estimates and Gaming Performance',
-        detailDescription: '{name} gaming performance: estimated FPS in {n} popular games, best GPU pairings and upgrade options.',
+        detailDescription: [
+          '{name} gaming performance: estimated FPS in {n} popular games at 1080p, plus its benchmark score, cores, threads, and the best CPU pairings and upgrades.',
+          '{name} gaming performance: estimated FPS in {n} popular games at 1080p, with its benchmark score, core count, specs, and best CPU upgrade advice.',
+        ],
         heading: 'CPU Rankings',
         subtitle: 'See how {count} CPUs rank for gaming — scores, specs, and how they perform in real games.',
         allBrands: 'All',
@@ -293,7 +301,7 @@ export const translations = {
     games: {
       index: {
         title: 'Games Library - Browse {count} Games FPS & System Requirements',
-        description: 'Browse our library of {count} games. Check FPS estimates, system requirements, Steam Deck compatibility, and performance by hardware tier.',
+        description: 'Browse our library of {count} games. Check estimated FPS, system requirements, Steam Deck compatibility, and performance by hardware tier before you play.',
         heading: 'Games Library',
         subtitle: 'Check FPS estimates and system requirements for all {count} games.',
         search: 'Search games...',
@@ -311,7 +319,12 @@ export const translations = {
         classBased: 'A generic curve for this kind of game; treat it as a rough guide.',
         gameSpecific: 'A curve dedicated to this game.',
         title: '{game}: How Many FPS? Estimates & System Requirements',
-        description: 'How many FPS will you get in {game}? Estimates across 5 hardware tiers at 1080p. Requirements: {ram}GB RAM, {vram}GB VRAM.',
+        description: [
+          'How many FPS will you get in {game}? See estimates across 5 hardware tiers at 1080p, plus system requirements of {ram}GB RAM and {vram}GB VRAM and settings tips.',
+          'How many FPS will you get in {game}? See estimates for 5 hardware tiers at 1080p, system requirements of {ram}GB RAM and {vram}GB VRAM, and settings tips.',
+          '{game} FPS estimate: see expected frames on 5 hardware tiers at 1080p, with {ram}GB RAM and {vram}GB VRAM system requirements and settings tips.',
+          '{game} FPS estimate: expected frames on 5 hardware tiers at 1080p, with {ram}GB RAM and {vram}GB VRAM requirements and settings tips.',
+        ],
         fpsEstimates: 'FPS Estimates',
         estimatedFps: 'Estimated frames per second across presets',
         tier: 'Tier',
@@ -338,7 +351,7 @@ export const translations = {
     authorTitle: 'Who runs it',
     authorText: 'One person runs RunFps: the RunFps editor. No team and no invented credentials.',
       title: 'About RunFps - Free PC Gaming Performance Tool',
-      description: 'RunFps is a free, privacy-first PC gaming performance tool. No signup, no tracking — just accurate FPS estimates and hardware comparisons.',
+      description: 'RunFps is a free, privacy-first PC gaming performance tool. No signup, no tracking, no cookies — just accurate FPS estimates and honest hardware comparisons.',
       heading: 'About RunFps',
       tagline: 'Free. Fast. Private. Made for players who want real numbers.',
       intro: 'We built RunFps to answer one question quickly: will this game run well on my PC? Everything calculates right in your browser. No signup, no download, and your specs never leave your device.',
@@ -363,14 +376,14 @@ export const translations = {
     reportTitle: 'How to report a wrong number',
     reportText: 'If a number looks wrong, email {email} with the game, GPU, CPU, resolution and preset. We will review the data instead of guessing at a replacement.',
       title: 'Methodology - How RunFps Calculates FPS',
-      description: 'Learn how RunFps estimates FPS: benchmark scores, Catmull-Rom interpolation, game curves, and limitations. Transparent, reproducible methodology.',
+      description: 'Learn how RunFps estimates FPS: benchmark scores, Catmull-Rom interpolation, game curves, and limitations. Transparent, reproducible methodology explained.',
       heading: 'Methodology',
       tagline: 'How our estimates work — and their limits.',
       intro: 'RunFps estimates FPS without sending your data anywhere. All calculations run in your browser using three inputs: your GPU, your CPU, and the game\'s performance curve.',
     },
     contact: {
       title: 'Contact Us - RunFps',
-      description: 'Contact the people behind RunFps — bug reports, game requests, or just feedback.',
+      description: 'Contact the people behind RunFps with bug reports, game requests, feedback, or partnership questions. We read every message and reply as soon as we can.',
       heading: 'Contact',
       tagline: 'Real inbox. We read every email ourselves.',
       intro: 'Missing a GPU, game feels off, or found a bug? Tell us what happened and which browser you use. We reply in 2 to 3 days.',
@@ -385,7 +398,7 @@ export const translations = {
     },
     privacy: {
       title: 'Privacy Policy',
-      description: 'RunFps privacy policy — no cookies, no trackers, no personal data collected.',
+      description: 'Read the RunFps privacy policy: no cookies, no trackers, no analytics, no personal data collected. Learn what stays in your browser and what never leaves it.',
       heading: 'Privacy Policy',
       lastUpdated: 'No cookies, no tracking, no accounts.',
       intro: 'Your hardware specs and calculations never leave your browser. This site sets no cookies, runs no trackers and collects no personal data.',
@@ -401,7 +414,7 @@ export const translations = {
     },
     terms: {
       title: 'Terms of Service',
-      description: 'RunFps terms of service — by using this site you agree to these terms.',
+      description: 'Read the RunFps terms of service. By using this site you agree to these terms covering estimates, third-party trademarks, and limitations of liability.',
       heading: 'Terms of Service',
       lastUpdated: 'Not tied to a release date.',
       intro: 'By using RunFps, you agree to the following terms. If you do not agree, please do not use this site.',
@@ -418,13 +431,13 @@ export const translations = {
     },
     blog: {
       title: 'Blog - FPS Guides and Performance Tips',
-      description: 'Practical FPS guides: fix low frame rates, best settings for popular games, and hardware advice.',
+      description: 'Practical FPS guides from the RunFps editor: fix low frame rates, find the best settings for popular games, and get honest hardware and upgrade advice.',
       heading: 'Blog',
       tagline: 'FPS guides and performance tips.'
     },
     faq: {
       title: 'FAQ - Frequently Asked Questions',
-      description: 'Answers to common questions about RunFps FPS estimates, calculations, and features.',
+      description: 'Answers to common questions about RunFps FPS estimates, the calculation model, settings optimizer, bottleneck analysis, benchmarks, and supported hardware.',
       heading: 'FAQ',
       tagline: 'Answers to common questions.',
       items: [
@@ -489,6 +502,24 @@ export const translations = {
           answer: 'If your laptop has a dedicated GPU, you can look it up in our database. Select your laptop\'s GPU and CPU in the FPS Calculator to get estimates. Note that laptop GPUs typically perform slightly below their desktop counterparts due to thermal and power limits.'
         }
       ]
+    },
+    answers: {
+      best: [
+        'A data-based GPU recommendation for {game} at 1080p on High, including estimated FPS, the top GPU pick for smooth play, and CPU and RAM pairing notes.',
+        'Best GPU for {game} at 1080p High: a data-based recommendation with estimated FPS, the top pick, and CPU pairing notes for smooth gameplay.',
+        'Best GPU for {game} at 1080p High: the recommended GPU, estimated FPS, scores, VRAM needs, and CPU pairing notes for smooth play.',
+      ],
+      compare: [
+        'How {a} and {b} compare in {game}: modeled 1080p FPS, benchmark scores, VRAM, specs, and which card is worth the upgrade for smoother play.',
+        'How {a} and {b} compare in {game}: modeled 1080p High FPS, benchmark scores, VRAM, and which card offers the better upgrade value.',
+        '{a} vs {b} in {game}: modeled 1080p High FPS, benchmark scores, VRAM, specs, and which card is the best upgrade option.',
+      ],
+      canrun: [
+        'Can {gpu} run {game}? See the modeled 1080p High FPS estimate, full VRAM needs, performance tier, and the best upgrade path that reaches 60 FPS.',
+        'Can {gpu} run {game}? See the modeled 1080p High FPS estimate, full VRAM requirements, and the performance tier on a balanced CPU.',
+        '{gpu} vs {game}: modeled 1080p High FPS, VRAM requirements, recommended settings, and whether it reaches the 60 FPS target.',
+        '{gpu} vs {game}: modeled 1080p High FPS estimate, full VRAM needs, recommended settings, and playable tier.',
+      ],
     },
     notFound: {
       title: 'Page Not Found',
@@ -584,7 +615,7 @@ export const translations = {
     },
     home: {
       title: 'Prüfe deine FPS in jedem Spiel',
-      description: 'Sieh, wie dein PC {games} Spiele ausführt. Wähle GPU und CPU, erhalte sofortige FPS-Schätzungen, finde Engpässe und optimiere Einstellungen für mehr Bilder pro Sekunde. Kostenlos, ohne Anmeldung.',
+      description: 'Sieh, wie dein PC {games} Spiele ausführt. Wähle GPU und CPU, erhalte FPS-Werte, finde Engpässe und optimiere Einstellungen für mehr FPS. Gratis, ohne Anmeldung.',
       popularGames: 'Beliebte Spiele',
       viewAll: 'Alle {count} anzeigen',
       howItWorks: 'So funktioniert\'s',
@@ -686,7 +717,7 @@ export const translations = {
     },
     optimizer: {
       title: 'Optimierer - Optimiere deine Spieleinstellungen für Ziel-FPS',
-      description: 'Lege eine Zielbildrate fest und erhalte eine Schritt-für-Schritt-Anleitung, um sie bei minimalem Qualitätsverlust zu erreichen.',
+      description: 'Lege eine Zielbildrate fest und erhalte einen Schritt-für-Schritt-Guide, um sie mit minimalem Qualitätsverlust zu erreichen. Kostenlos, ohne Anmeldung.',
       heading: 'Optimierer',
       subtitle: 'Lege eine Ziel-FPS fest und finde die besten Einstellungsänderungen.',
       gpu: 'GPU',
@@ -715,7 +746,7 @@ export const translations = {
     },
     bottleneck: {
       title: 'Engpass-Rechner - Finde deinen CPU- oder GPU-Engpass',
-      description: 'Finde heraus, ob deine CPU oder GPU die Spieleleistung bremst. Spielspezifische Engpassanalyse.',
+      description: 'Finde heraus, ob deine CPU oder GPU deine Spieleleistung bremst. Spielspezifische Engpassanalyse mit klaren Upgrade-Empfehlungen. Kostenlos und ohne Anmeldung.',
       heading: 'Engpass-Rechner',
       subtitle: 'Prüfe, ob deine CPU oder GPU die Spieleleistung einschränkt.',
       cpu: 'CPU',
@@ -736,7 +767,7 @@ export const translations = {
     },
     compare: {
       title: 'GPU- & CPU-Vergleich - Hardware nebeneinander vergleichen',
-      description: 'Vergleiche zwei GPUs oder CPUs nebeneinander mit Spezifikationen, Benchmark-Werten und FPS in beliebten Spielen.',
+      description: 'Vergleiche zwei GPUs oder CPUs nebeneinander: Spezifikationen, Benchmark-Werte und geschätzte FPS in beliebten Spielen. Sieh, welche Komponente schneller ist.',
       heading: 'Hardware-Vergleich',
       subtitle: 'Vergleiche zwei GPUs oder CPUs nebeneinander.',
       gpuVsGpu: 'GPU vs GPU',
@@ -767,9 +798,12 @@ export const translations = {
     benchmarks: {
       gpu: {
         title: 'GPU-Ranglisten - FPS-Schätzungen und Leistung',
-        description: 'Vergleiche {count} GPUs nach Spieleleistung geordnet.',
+        description: 'Vergleiche {count} GPUs nach Leistung. Prüfe Benchmark-Werte, VRAM, TDP und geschätzte FPS in beliebten Spielen und finde die beste Grafikkarte für dein Budget.',
         detailTitle: '{name} FPS-Schätzungen und Gaming-Leistung',
-        detailDescription: '{name} Gaming-Leistung: geschätzte FPS in {n} beliebten Spielen, beste GPU-Paarungen und Upgrade-Optionen.',
+        detailDescription: [
+          '{name} Spieleleistung: geschätzte FPS in {n} beliebten PC-Spielen bei 1080p, dazu Benchmark-Wert, VRAM, Specs und die besten CPU-Paarungen und Upgrades.',
+          '{name} Spieleleistung: geschätzte FPS in {n} beliebten Spielen bei 1080p, mit Benchmark-Wert, VRAM, allen Specs und den besten GPU-Upgrade-Optionen.',
+        ],
         heading: 'GPU-Ranglisten',
         subtitle: 'Sieh, wie {count} GPUs für Spiele abschneiden — Werte, Spezifikationen und wofür jede Karte am besten geeignet ist.',
         allBrands: 'Alle',
@@ -794,9 +828,12 @@ export const translations = {
       },
       cpu: {
         title: 'CPU-Ranglisten - FPS-Schätzungen und Leistung',
-        description: 'Vergleiche CPUs nach Spieleleistung geordnet.',
+        description: 'Vergleiche {count} CPUs nach Leistung. Prüfe Benchmark-Werte, Kerne, Threads, TDP und geschätzte FPS in beliebten Spielen und finde die passende CPU für deinen PC.',
         detailTitle: '{name} FPS-Schätzungen und Gaming-Leistung',
-        detailDescription: '{name} Gaming-Leistung: geschätzte FPS in {n} beliebten Spielen, beste GPU-Paarungen und Upgrade-Optionen.',
+        detailDescription: [
+          '{name} Spieleleistung: geschätzte FPS in {n} beliebten Spielen bei 1080p, dazu Benchmark-Wert, Kerne, Threads und die besten CPU-Paarungen und Upgrades.',
+          '{name} Spieleleistung: geschätzte FPS in {n} beliebten Spielen bei 1080p, mit Benchmark-Wert, Kernanzahl, Specs und bester CPU-Upgrade-Beratung.',
+        ],
         heading: 'CPU-Ranglisten',
         subtitle: 'Sieh, wie {count} CPUs für Spiele abschneiden — Werte, Spezifikationen und echte Spieleleistung.',
         allBrands: 'Alle',
@@ -821,7 +858,7 @@ export const translations = {
     games: {
       index: {
         title: 'Spielebibliothek - {count} Spiele mit FPS & Systemanforderungen',
-        description: 'Durchstöbere unsere Bibliothek mit {count} Spielen. Prüfe FPS-Schätzungen, Systemanforderungen und Leistung nach Hardware-Stufe.',
+        description: 'Entdecke die Bibliothek mit {count} Spielen. Prüfe FPS-Schätzungen, Systemanforderungen, Steam-Deck-Kompatibilität und Leistung nach Hardware-Stufe vor dem Spielen.',
         heading: 'Spielebibliothek',
         subtitle: 'Prüfe FPS-Schätzungen und Systemanforderungen für alle {count} Spiele.',
         search: 'Spiele suchen...',
@@ -839,7 +876,12 @@ export const translations = {
         classBased: 'Eine allgemeine Kurve für diese Art von Spiel; als grober Richtwert zu verstehen.',
         gameSpecific: 'Eine spezifische Kurve für dieses Spiel.',
         title: '{game} - FPS-Schätzungen & Systemanforderungen',
-        description: 'Prüfe FPS-Schätzungen für {game} auf 5 Hardware-Stufen bei 1080p. Systemanforderungen: {ram}GB RAM, {vram}GB VRAM.',
+        description: [
+          'Wie viele FPS erreichst du in {game}? Sieh dir Schätzungen für 5 Hardware-Stufen bei 1080p, Systembedarf: {ram}GB RAM und {vram}GB VRAM sowie Einstellungs-Tipps.',
+          'Wie viele FPS erreichst du in {game}? Schätzungen für 5 Hardware-Stufen bei 1080p, Anforderungen von {ram}GB RAM und {vram}GB VRAM und Einstellungstipps.',
+          '{game} FPS-Schätzung: erwartete Bilder auf 5 Hardware-Stufen bei 1080p, mit {ram}GB RAM und {vram}GB VRAM Systemanforderungen und Setting-Tipps.',
+          '{game} FPS-Schätzung: erwartete FPS auf 5 Hardware-Stufen bei 1080p, mit {ram}GB RAM und {vram}GB VRAM Anforderungen und Setting-Tipps.',
+        ],
         fpsEstimates: 'FPS-Schätzungen',
         estimatedFps: 'Geschätzte Bilder pro Sekunde nach Qualität',
         tier: 'Stufe',
@@ -891,14 +933,14 @@ export const translations = {
     reportTitle: 'Wie du eine falsche Zahl meldest',
     reportText: 'Wenn eine Zahl falsch wirkt, schreibe an {email} mit Spiel, GPU, CPU, Auflösung und Preset. Wir prüfen die Daten, statt einen Wert zu erraten.',
       title: 'Methodik - Wie RunFps FPS schätzt',
-      description: 'Wie RunFps FPS schätzt: Benchmark-Werte, Catmull-Rom Interpolation, Spielkurven und Grenzen.',
+      description: 'Erfahre, wie RunFps FPS schätzt: Benchmark-Werte, Catmull-Rom-Interpolation, Spielkurven und Grenzen. Transparente, reproduzierbare Methodik für jede Schätzung.',
       heading: 'Methodik',
       tagline: 'Wie unsere Schätzungen funktionieren — und ihre Grenzen.',
       intro: 'RunFps schätzt FPS ohne deine Daten zu versenden. Alle Berechnungen laufen in deinem Browser aus GPU, CPU und der Leistungskurve des Spiels.',
     },
     contact: {
       title: 'Kontakt - RunFps',
-      description: 'Nimm Kontakt mit RunFps auf — Fragen, Feedback, Fehlermeldungen oder Partnerschaftsanfragen.',
+      description: 'Nimm Kontakt mit dem Team hinter RunFps auf: Fehlermeldungen, Spielwünsche, Feedback oder Partnerschaftsfragen. Wir lesen jede Nachricht und melden uns zeitnah.',
       heading: 'Kontakt',
       tagline: 'Wir freuen uns auf deine Nachricht.',
       intro: 'Hast du eine Frage, einen Fehler gefunden oder möchtest eine Funktion vorschlagen? Schreib uns.',
@@ -913,7 +955,7 @@ export const translations = {
     },
     privacy: {
       title: 'Datenschutzerklärung',
-      description: 'RunFps Datenschutzerklärung — keine Cookies, keine Tracker, keine personenbezogenen Daten.',
+      description: 'Datenschutzerklärung von RunFps: keine Cookies, keine Tracker, keine Analytics, keine gespeicherten Daten. Erfahre, was lokal bleibt und nie übertragen wird.',
       heading: 'Datenschutzerklärung',
       lastUpdated: 'Keine Cookies, kein Tracking, keine Konten.',
       intro: 'Deine Hardware-Daten und Berechnungen verlassen nie deinen Browser. Diese Website setzt keine Cookies, verwendet keine Tracker und erhebt keine personenbezogenen Daten.',
@@ -929,7 +971,7 @@ export const translations = {
     },
     terms: {
       title: 'Allgemeine Geschäftsbedingungen',
-      description: 'RunFps AGB — durch die Nutzung dieser Seite stimmst du diesen Bedingungen zu.',
+      description: 'Lies die Nutzungsbedingungen von RunFps. Durch die Nutzung stimmst du diesen Bedingungen zu Schätzungen, Marken Dritter und Haftungsbeschränkungen zu.',
       heading: 'Allgemeine Geschäftsbedingungen',
       lastUpdated: 'Nicht an ein Veröffentlichungsdatum gebunden.',
       intro: 'Durch die Nutzung von RunFps stimmst du den folgenden Bedingungen zu. Wenn du nicht zustimmst, nutze diese Seite bitte nicht.',
@@ -944,9 +986,12 @@ export const translations = {
       contact: 'Kontakt',
       contactText: 'Fragen, Feedback oder Fehler gefunden? E-Mail an {email}. Wir lesen jede Nachricht.'
     },
+    blog: {
+      description: 'Praxisnahe FPS-Guides vom RunFps-Team: niedrige Bildraten beheben, beste Einstellungen für beliebte Spiele finden und ehrliche Hardware- und Upgrade-Tipps.',
+    },
     faq: {
       title: 'FAQ - Häufig gestellte Fragen',
-      description: 'Antworten auf häufige Fragen zu RunFps FPS-Schätzungen, Berechnungen und Funktionen.',
+      description: 'Antworten auf häufige Fragen zu RunFps FPS-Schätzungen, Berechnungsmodell, Einstellungsoptimierer, Engpassanalyse, Benchmarks und unterstützter Hardware.',
       heading: 'FAQ',
       tagline: 'Antworten auf häufige Fragen.',
       items: [
@@ -1106,7 +1151,7 @@ export const translations = {
     },
     home: {
       title: 'Vérifie tes FPS dans n\'importe quel jeu',
-      description: 'Vois comment ton PC exécute {games} jeux. Choisis ton GPU et CPU, obtiens des estimations FPS instantanées, trouve ce qui ralentit et ajuste les paramètres pour plus d\'images. Gratuit, sans inscription.',
+      description: 'Vois comment ton PC exécute {games} jeux. Choisis GPU et CPU, obtiens des estimations FPS et découvre quoi ajuster pour plus d\'images. Gratuit, sans inscription.',
       popularGames: 'Jeux populaires',
       viewAll: 'Voir les {count}',
       howItWorks: 'Comment ça marche',
@@ -1208,7 +1253,7 @@ export const translations = {
     },
     optimizer: {
       title: 'Optimiseur - Optimise tes paramètres de jeu pour un FPS cible',
-      description: 'Définis un taux d\'images cible et obtiens un guide étape par étape pour l\'atteindre avec une perte de qualité visuelle minimale.',
+      description: 'Définis un taux d\'images cible et obtiens un guide étape par étape pour l\'atteindre avec une perte de qualité visuelle minimale. Gratuit, sans inscription.',
       heading: 'Optimiseur',
       subtitle: 'Définis un FPS cible et trouve les meilleurs changements de paramètres.',
       gpu: 'GPU',
@@ -1237,7 +1282,7 @@ export const translations = {
     },
     bottleneck: {
       title: 'Analyseur de goulot - Trouve ton goulot CPU ou GPU',
-      description: 'Découvre si ton CPU ou ton GPU freine tes performances de jeu. Analyse de goulot par jeu.',
+      description: 'Découvre si ton CPU ou ton GPU freine tes performances en jeu. Analyse de goulot d\'étranglement par jeu avec des conseils de mise à niveau clairs. Gratuit.',
       heading: 'Analyseur de goulot',
       subtitle: 'Vérifie si ton CPU ou ton GPU limite les performances de jeu.',
       cpu: 'CPU',
@@ -1258,7 +1303,7 @@ export const translations = {
     },
     compare: {
       title: 'Comparaison GPU & CPU - Compare le matériel côte à côte',
-      description: 'Compare deux GPUs ou CPUs côte à côte avec spécifications, scores de benchmark et FPS dans les jeux populaires.',
+      description: 'Compare deux GPU ou CPU côte à côte : spécifications, scores de benchmark et FPS estimés dans les jeux populaires. Découvre lequel est le plus rapide.',
       heading: 'Comparaison matérielle',
       subtitle: 'Compare deux GPUs ou CPUs côte à côte.',
       gpuVsGpu: 'GPU vs GPU',
@@ -1289,9 +1334,12 @@ export const translations = {
     benchmarks: {
       gpu: {
         title: 'Classements GPU - Estimations FPS et performances',
-        description: 'Compare {count} GPUs classés par performances de jeu.',
+        description: 'Compare {count} GPU classés par performances. Consulte scores, VRAM, TDP et FPS estimés dans les jeux populaires pour choisir la meilleure carte selon ton budget.',
         detailTitle: '{name} estimations FPS et performances de jeu',
-        detailDescription: '{name} performances de jeu : FPS estimés dans {n} jeux populaires, meilleures associations GPU et options de mise à niveau.',
+        detailDescription: [
+          '{name} en jeu : FPS estimés dans {n} jeux populaires en 1080p, avec score de benchmark, VRAM, specs complètes et les meilleurs appairages CPU et upgrades.',
+          '{name} en jeu : FPS estimés dans {n} jeux populaires en 1080p, avec score de benchmark, VRAM, toutes les specs et options de mise à niveau GPU.',
+        ],
         heading: 'Classements GPU',
         subtitle: 'Vois comment {count} GPUs se classent pour le jeu — scores, spécifications et à quoi chaque carte convient le mieux.',
         allBrands: 'Toutes',
@@ -1316,9 +1364,12 @@ export const translations = {
       },
       cpu: {
         title: 'Classements CPU - Estimations FPS et performances',
-        description: 'Compare les CPUs classés par performances de jeu.',
+        description: 'Compare {count} CPU classés par performances. Consulte scores, cœurs, threads, TDP et FPS estimés en jeux populaires pour choisir le processeur adapté à ton PC.',
         detailTitle: '{name} estimations FPS et performances de jeu',
-        detailDescription: '{name} performances de jeu : FPS estimés dans {n} jeux populaires, meilleures associations GPU et options de mise à niveau.',
+        detailDescription: [
+          '{name} en jeu : FPS estimés dans {n} jeux populaires en 1080p, avec score de benchmark, cœurs, threads et les meilleurs appairages CPU et mises à niveau.',
+          '{name} en jeu : FPS estimés dans {n} jeux populaires en 1080p, avec score de benchmark, cœurs, threads et les meilleurs appairages CPU et upgrades.',
+        ],
         heading: 'Classements CPU',
         subtitle: 'Vois comment {count} CPUs se classent pour le jeu — scores, spécifications et performances réelles.',
         allBrands: 'Toutes',
@@ -1343,7 +1394,7 @@ export const translations = {
     games: {
       index: {
         title: 'Bibliothèque de jeux - {count} jeux avec FPS et configuration requise',
-        description: 'Parcours notre bibliothèque de {count} jeux. Vérifie les estimations FPS, la configuration requise et les performances par niveau matériel.',
+        description: 'Parcours notre bibliothèque de {count} jeux. Vérifie les estimations FPS, la configuration requise, la compatibilité Steam Deck et performances par niveau matériel.',
         heading: 'Bibliothèque de jeux',
         subtitle: 'Vérifie les estimations FPS et la configuration requise pour les {count} jeux.',
         search: 'Rechercher jeux...',
@@ -1361,7 +1412,12 @@ export const translations = {
         classBased: 'Une courbe générique pour ce type de jeu ; à considérer comme un repère approximatif.',
         gameSpecific: 'Une courbe dédiée à ce jeu.',
         title: '{game} - Estimations FPS et configuration requise',
-        description: 'Vérifie les estimations FPS pour {game} sur 5 niveaux matériels en 1080p. Configuration requise : {ram}Go RAM, {vram}Go VRAM.',
+        description: [
+          'Combien de FPS obtiendras-tu dans {game} ? Estimations sur 5 niveaux matériels en 1080p, avec {ram}Go de RAM et {vram}Go de VRAM requis, et conseils de réglages.',
+          'Combien de FPS auras-tu dans {game} ? Estimations sur 5 niveaux matériels en 1080p, {ram}Go de RAM et {vram}Go de VRAM requis, et conseils de réglages.',
+          '{game} estimation FPS : images attendues sur 5 niveaux matériels en 1080p, {ram}Go de RAM et {vram}Go de VRAM requis et conseils de réglages.',
+          '{game} estimation FPS : images attendues sur 5 niveaux matériels en 1080p, avec {ram}Go de RAM et {vram}Go de VRAM et quelques conseils.',
+        ],
         fpsEstimates: 'Estimations FPS',
         estimatedFps: 'Images par seconde estimées par qualité',
         tier: 'Niveau',
@@ -1388,7 +1444,7 @@ export const translations = {
     authorTitle: 'Qui gère le site',
     authorText: 'Une seule personne gère RunFps : la rédaction RunFps. Pas d’équipe ni de références inventées.',
       title: 'À propos de RunFps - Outil de performance PC gratuit',
-      description: 'RunFps est un outil de performance PC gratuit et respectueux de la vie privée. Sans inscription, sans pistage — juste des estimations FPS précises et des comparaisons matérielles.',
+      description: 'RunFps est un outil gratuit et privé pour le gaming PC. Sans inscription, sans pistage, sans cookies : estimations FPS et comparaisons matérielles honnêtes.',
       heading: 'À propos de RunFps',
       tagline: 'Gratuit, rapide, privé — des outils de performance PC pour tous.',
       intro: 'RunFps est un ensemble d\'outils naviguables pour estimer les performances de jeu, comparer le matériel et optimiser les paramètres — sans inscription, installation ou envoi de données à un serveur.',
@@ -1413,14 +1469,14 @@ export const translations = {
     reportTitle: 'Comment signaler un chiffre erroné',
     reportText: 'Si un chiffre vous semble erroné, écrivez à {email} en indiquant le jeu, le GPU, le CPU, la résolution et le preset. Nous vérifierons les données plutôt que de deviner une valeur.',
       title: 'Méthodologie - Comment RunFps calcule les FPS',
-      description: 'Comment RunFps estime les FPS : scores de référence, interpolation Catmull-Rom, courbes de jeu et limites.',
+      description: 'Comment RunFps estime les FPS : scores, interpolation Catmull-Rom, courbes de jeu et limites. Méthode transparente et reproductible pour chaque estimation.',
       heading: 'Méthodologie',
       tagline: 'Comment nos estimations fonctionnent — et leurs limites.',
       intro: 'RunFps estime les FPS sans envoyer tes données. Tous les calculs tournent dans ton navigateur à partir du GPU, CPU et de la courbe du jeu.',
     },
     contact: {
       title: 'Contact - RunFps',
-      description: 'Contacte RunFps — questions, retours, signalements de bugs ou demandes de partenariat.',
+      description: 'Contacte l\'équipe RunFps pour un bug, une demande de jeu, un retour ou une question de partenariat. Nous lisons chaque message et répondons dès que possible.',
       heading: 'Contact',
       tagline: 'Nous aimerions avoir de tes nouvelles.',
       intro: 'Une question, un bug ou une suggestion de fonctionnalité ? Envoie-nous un message.',
@@ -1435,7 +1491,7 @@ export const translations = {
     },
     privacy: {
       title: 'Politique de confidentialité',
-      description: 'Politique de confidentialité de RunFps — aucun cookie, aucun traceur, aucune donnée personnelle collectée.',
+      description: 'Politique de confidentialité RunFps : aucun cookie, traceur, analyse ni donnée personnelle. Découvre ce qui reste dans ton navigateur et ne part jamais.',
       heading: 'Politique de confidentialité',
       lastUpdated: 'Aucun cookie, aucun suivi, aucun compte.',
       intro: 'Ton matériel et tes calculs ne quittent jamais ton navigateur. Ce site ne dépose aucun cookie, n’utilise aucun traceur et ne collecte aucune donnée personnelle.',
@@ -1451,7 +1507,7 @@ export const translations = {
     },
     terms: {
       title: 'Conditions générales d\'utilisation',
-      description: 'Conditions d\'utilisation de RunFps — en utilisant ce site, tu acceptes ces conditions.',
+      description: 'Lis les conditions d\'utilisation de RunFps. En utilisant ce site, tu acceptes ces conditions sur les estimations, marques tierces et limites de responsabilité.',
       heading: 'Conditions générales',
       lastUpdated: 'Aucune date de publication fixe.',
       intro: 'En utilisant RunFps, tu acceptes les conditions suivantes. Si tu n\'es pas d\'accord, veuillez ne pas utiliser ce site.',
@@ -1466,9 +1522,12 @@ export const translations = {
       contact: 'Contact',
       contactText: 'Des questions, des retours ou un bug ? Envoyez un e-mail à {email}. Nous lisons chaque message.'
     },
+    blog: {
+      description: 'Guides FPS pratiques de RunFps : corriger une faible fréquence d\'images, trouver les bons réglages pour les jeux populaires et des conseils matériels honnêtes.',
+    },
     faq: {
       title: 'FAQ - Foire aux questions',
-      description: 'Réponses aux questions courantes sur les estimations FPS, les calculs et les fonctionnalités de RunFps.',
+      description: 'Réponses aux questions courantes sur les estimations FPS RunFps, le calcul, l\'optimiseur, l\'analyse de goulot, les benchmarks et le matériel compatible.',
       heading: 'FAQ',
       tagline: 'Réponses aux questions courantes.',
       items: [
@@ -1628,7 +1687,7 @@ export const translations = {
     },
     home: {
       title: 'Comprueba tus FPS en cualquier juego',
-      description: 'Mira cómo tu PC ejecuta {games} juegos. Elige tu GPU y CPU, obtén estimaciones instantáneas de FPS, encuentra qué te frena y ajusta la configuración para más fotogramas. Gratis, sin registro.',
+      description: 'Mira cómo tu PC ejecuta {games} juegos. Elige tu GPU y CPU, obtén estimaciones de FPS y ajusta la configuración para más fotogramas. Gratis, sin registro.',
       popularGames: 'Juegos populares',
       viewAll: 'Ver todos {count}',
       howItWorks: 'Cómo funciona',
@@ -1670,7 +1729,7 @@ export const translations = {
     detectUnknown: 'No reconocido — elige manualmente.',
     detectUnavailable: 'Este navegador oculta los detalles del hardware — elige manualmente.',
       title: 'Calculadora FPS - Comprueba el rendimiento gaming de tu PC',
-      description: 'Selecciona tu GPU, CPU, RAM y juego para obtener estimaciones instantáneas de FPS en cualquier resolución y preset de calidad. Gratis, sin registro.',
+      description: 'Elige tu GPU, CPU, RAM y juego para obtener estimaciones instantáneas de FPS en cualquier resolución y preset de calidad. Gratis, sin registro ni descargas.',
       heading: 'Calculadora FPS',
       subtitle: 'Elige tu hardware y un juego para estimar FPS.',
       full: 'Completo',
@@ -1730,7 +1789,7 @@ export const translations = {
     },
     optimizer: {
       title: 'Optimizador - Optimiza la configuración de tu juego para FPS objetivo',
-      description: 'Establece una tasa de fotogramas objetivo y obtén una guía paso a paso para alcanzarla con la menor pérdida de calidad visual.',
+      description: 'Fija una tasa de fotogramas objetivo y obtén una guía paso a paso para alcanzarla con mínima pérdida de calidad. Gratis, sin registro, para cualquier juego.',
       heading: 'Optimizador',
       subtitle: 'Establece un FPS objetivo y encuentra los mejores cambios de configuración.',
       gpu: 'GPU',
@@ -1759,7 +1818,7 @@ export const translations = {
     },
     bottleneck: {
       title: 'Analizador de cuellos de botella - Encuentra tu cuello de botella CPU o GPU',
-      description: 'Descubre si tu CPU o GPU está frenando tu rendimiento gaming. Análisis de cuello de botella por juego.',
+      description: 'Descubre si tu CPU o GPU está frenando tu rendimiento en juegos. Análisis de cuello de botella por juego con consejos claros de mejora. Gratis y sin registro.',
       heading: 'Analizador de cuellos de botella',
       subtitle: 'Comprueba si tu CPU o GPU está limitando el rendimiento gaming.',
       cpu: 'CPU',
@@ -1780,7 +1839,7 @@ export const translations = {
     },
     compare: {
       title: 'Comparación GPU y CPU - Compara hardware lado a lado',
-      description: 'Compara dos GPUs o CPUs lado a lado con especificaciones, puntuaciones de benchmark y FPS en juegos populares.',
+      description: 'Compara dos GPU o CPU lado a lado con especificaciones, puntuaciones de benchmark y FPS estimados en juegos populares. Mira cuál es más rápida y por cuánto.',
       heading: 'Comparación de hardware',
       subtitle: 'Compara dos GPUs o CPUs lado a lado.',
       gpuVsGpu: 'GPU vs GPU',
@@ -1811,9 +1870,12 @@ export const translations = {
     benchmarks: {
       gpu: {
         title: 'Clasificaciones de GPU - Estimaciones de FPS y rendimiento',
-        description: 'Compara {count} GPUs clasificadas por rendimiento gaming.',
+        description: 'Compara {count} GPU clasificadas por rendimiento. Consulta notas, VRAM, TDP y FPS estimados en juegos populares para elegir la mejor tarjeta según tu presupuesto.',
         detailTitle: '{name} estimaciones de FPS y rendimiento en juegos',
-        detailDescription: '{name} rendimiento en juegos: FPS estimados en {n} juegos populares, mejores combinaciones de GPU y opciones de mejora.',
+        detailDescription: [
+          '{name} rendimiento en juegos: FPS estimados en {n} juegos populares a 1080p, con nota, VRAM, especificaciones y las mejores combinaciones de CPU y mejoras.',
+          '{name} rendimiento en juegos: FPS estimados en {n} juegos populares a 1080p, con nota, VRAM, especificaciones y las mejores parejas de CPU y mejoras.',
+        ],
         heading: 'Classements GPU',
         subtitle: 'Mira cómo {count} GPUs se clasifican para gaming — puntuaciones, especificaciones y para qué es mejor cada tarjeta.',
         allBrands: 'Todas',
@@ -1838,9 +1900,12 @@ export const translations = {
       },
       cpu: {
         title: 'Clasificaciones de CPU - Estimaciones de FPS y rendimiento',
-        description: 'Compara CPUs clasificadas por rendimiento gaming.',
+        description: 'Compara {count} CPU clasificadas por rendimiento. Consulta notas, núcleos, hilos, TDP y FPS estimados en juegos populares para elegir el procesador para tu PC.',
         detailTitle: '{name} estimaciones de FPS y rendimiento en juegos',
-        detailDescription: '{name} rendimiento en juegos: FPS estimados en {n} juegos populares, mejores combinaciones de GPU y opciones de mejora.',
+        detailDescription: [
+          '{name} rendimiento en juegos: FPS estimados en {n} juegos populares a 1080p, con puntuación, núcleos, hilos y las mejores combinaciones de CPU y mejoras.',
+          '{name} rendimiento en juegos: FPS estimados en {n} juegos populares a 1080p, con nota, núcleos, hilos y las mejores combinaciones de CPU y mejoras.',
+        ],
         heading: 'Classements CPU',
         subtitle: 'Mira cómo {count} CPUs se clasifican para gaming — puntuaciones, especificaciones y rendimiento en juegos reales.',
         allBrands: 'Todas',
@@ -1865,7 +1930,7 @@ export const translations = {
     games: {
       index: {
         title: 'Biblioteca de juegos - {count} juegos con FPS y requisitos del sistema',
-        description: 'Explora nuestra biblioteca de {count} juegos. Consulta estimaciones FPS, requisitos del sistema y rendimiento por nivel de hardware.',
+        description: 'Explora nuestra biblioteca de {count} juegos. Consulta FPS estimados, requisitos del sistema, compatibilidad con Steam Deck y rendimiento por nivel de hardware.',
         heading: 'Biblioteca de juegos',
         subtitle: 'Consulta estimaciones FPS y requisitos del sistema para los {count} juegos.',
         search: 'Buscar juegos...',
@@ -1883,7 +1948,12 @@ export const translations = {
         classBased: 'Una curva genérica para este tipo de juego; úsala como guía aproximada.',
         gameSpecific: 'Una curva específica para este juego.',
         title: '{game} - Estimaciones FPS y requisitos del sistema',
-        description: 'Consulta estimaciones FPS para {game} en 5 niveles de hardware a 1080p. Requisitos: {ram}GB RAM, {vram}GB VRAM.',
+        description: [
+          '¿Cuántos FPS obtendrás en {game}? Consulta estimaciones en 5 niveles de hardware a 1080p, requisitos de {ram}GB de RAM y {vram}GB de VRAM, y consejos de ajustes.',
+          '¿Cuántos FPS obtendrás en {game}? Consulta estimaciones en 5 niveles de hardware a 1080p, {ram}GB RAM y {vram}GB VRAM requeridos y consejos de ajustes.',
+          '¿Cuántos FPS obtendrás en {game}? Consulta estimaciones en 5 niveles de hardware a 1080p, requisitos de {ram}GB RAM y {vram}GB VRAM y ajustes.',
+          '{game} estimación de FPS: fotogramas esperados en 5 niveles de hardware a 1080p, con {ram}GB RAM y {vram}GB VRAM y consejos de ajustes.',
+        ],
         fpsEstimates: 'Estimaciones FPS',
         estimatedFps: 'Fotogramas por segundo estimados por calidad',
         tier: 'Nivel',
@@ -1910,7 +1980,7 @@ export const translations = {
     authorTitle: 'Quién lo dirige',
     authorText: 'Una persona dirige RunFps: el editor de RunFps. Sin equipo ni credenciales inventadas.',
       title: 'Sobre RunFps - Herramienta gratuita de rendimiento gaming',
-      description: 'RunFps es una herramienta gratuita de rendimiento gaming centrada en la privacidad. Sin registro, sin seguimiento — solo estimaciones precisas de FPS y comparativas de hardware.',
+      description: 'RunFps es una herramienta gratuita de rendimiento gaming y privacidad. Sin registro, seguimiento ni cookies: solo estimaciones de FPS y comparativas honestas.',
       heading: 'Sobre RunFps',
       tagline: 'Gratis, rápido, privado — herramientas de rendimiento gaming para todos.',
       intro: 'RunFps es un conjunto de herramientas basadas en navegador para estimar el rendimiento gaming, comparar hardware y optimizar ajustes — todo sin registrarse, instalar nada o enviar datos a un servidor.',
@@ -1935,14 +2005,14 @@ export const translations = {
     reportTitle: 'Cómo informar de un número incorrecto',
     reportText: 'Si un número te parece incorrecto, escribe a {email} indicando el juego, GPU, CPU, resolución y preset. Revisaremos los datos en lugar de inventar un valor.',
       title: 'Metodología - Cómo RunFps calcula los FPS',
-      description: 'Cómo RunFps estima FPS: puntuaciones de referencia, interpolación Catmull-Rom, curvas de juego y limitaciones.',
+      description: 'Cómo RunFps estima los FPS: puntuaciones, interpolación Catmull-Rom, curvas de juego y límites. Metodología transparente y reproducible para cada estimación.',
       heading: 'Metodología',
       tagline: 'Cómo funcionan nuestras estimaciones — y sus límites.',
       intro: 'RunFps estima FPS sin enviar tus datos. Todos los cálculos se ejecutan en tu navegador con GPU, CPU y la curva del juego.',
     },
     contact: {
       title: 'Contacto - RunFps',
-      description: 'Ponte en contacto con RunFps — preguntas, comentarios, informes de errores o consultas de asociación.',
+      description: 'Contacta con el equipo de RunFps para errores, pedir juegos, enviar comentarios o colaboraciones. Leemos todos los mensajes y respondemos lo antes posible.',
       heading: 'Contacto',
       tagline: 'Nos encantaría saber de ti.',
       intro: '¿Tienes una pregunta, encontraste un error o quieres sugerir una función? Escríbenos.',
@@ -1957,7 +2027,7 @@ export const translations = {
     },
     privacy: {
       title: 'Política de privacidad',
-      description: 'Política de privacidad de RunFps — sin cookies, sin rastreadores, sin datos personales.',
+      description: 'Lee la política de privacidad de RunFps: sin cookies, rastreadores, analítica ni datos personales. Descubre qué queda en tu navegador y qué nunca sale de él.',
       heading: 'Política de privacidad',
       lastUpdated: 'Sin cookies, sin seguimiento, sin cuentas.',
       intro: 'Tu hardware y tus cálculos nunca salen de tu navegador. Este sitio no establece cookies, no usa rastreadores ni recopila datos personales.',
@@ -1973,7 +2043,7 @@ export const translations = {
     },
     terms: {
       title: 'Términos del servicio',
-      description: 'Términos del servicio de RunFps — al usar este sitio aceptas estos términos.',
+      description: 'Lee los términos del servicio de RunFps. Al usar este sitio aceptas estas condiciones sobre estimaciones, marcas de terceros y limitaciones de responsabilidad.',
       heading: 'Términos del servicio',
       lastUpdated: 'Sin fecha de publicación fija.',
       intro: 'Al usar RunFps, aceptas los siguientes términos. Si no estás de acuerdo, no uses este sitio.',
@@ -1988,9 +2058,12 @@ export const translations = {
       contact: 'Contacto',
       contactText: '¿Preguntas, comentarios o encontraste un error? Envía un correo a {email}. Leemos cada mensaje.'
     },
+    blog: {
+      description: 'Guías prácticas de FPS de RunFps: soluciona tasas de fotogramas bajas, encuentra mejores ajustes para juegos populares y recibe consejos honestos de hardware.',
+    },
     faq: {
       title: 'FAQ - Preguntas frecuentes',
-      description: 'Respuestas a preguntas comunes sobre las estimaciones FPS, cálculos y funciones de RunFps.',
+      description: 'Respuestas a preguntas comunes sobre las estimaciones FPS de RunFps: modelo de cálculo, optimizador, análisis de cuello de botella y hardware compatible.',
       heading: 'FAQ',
       tagline: 'Respuestas a preguntas comunes.',
       items: [
@@ -2192,7 +2265,7 @@ export const translations = {
     detectUnknown: 'Não reconhecido — escolha manualmente.',
     detectUnavailable: 'Este navegador oculta os detalhes do hardware — escolha manualmente.',
       title: 'Calculadora de FPS - Teste o Desempenho do seu PC Gamer',
-      description: 'Selecione GPU, CPU, RAM e jogo para ter estimativa instantânea de FPS em qualquer resolução e preset. Grátis, sem cadastro.',
+      description: 'Selecione GPU, CPU, RAM e jogo para obter estimativas instantâneas de FPS em qualquer resolução e preset de qualidade. Grátis, sem cadastro e sem downloads.',
       heading: 'Calculadora de FPS',
       subtitle: 'Escolha seu hardware e jogo para estimar FPS.',
       full: 'Completo',
@@ -2252,7 +2325,7 @@ export const translations = {
     },
     optimizer: {
       title: 'Otimizador de Configurações - Alcance seu FPS Alvo',
-      description: 'Defina FPS alvo e receba guia passo a passo para alcançá-lo com mínima perda visual.',
+      description: 'Defina uma taxa de quadros alvo e receba um guia passo a passo para alcançá-la com perda mínima de qualidade visual. Grátis, sem cadastro, para qualquer jogo.',
       heading: 'Otimizador de Configurações',
       subtitle: 'Defina FPS alvo e encontre as melhores mudanças.',
       gpu: 'GPU',
@@ -2281,7 +2354,7 @@ export const translations = {
     },
     bottleneck: {
       title: 'Calculadora de Gargalo - Descubra seu Gargalo de CPU ou GPU',
-      description: 'Descubra se CPU ou GPU está segurando seu desempenho em jogos. Análise específica por jogo.',
+      description: 'Descubra se sua CPU ou GPU está limitando seu desempenho em jogos de PC. Análise de gargalo por jogo com dicas claras de upgrade. Grátis e sem cadastro.',
       heading: 'Calculadora de Gargalo',
       subtitle: 'Veja se CPU ou GPU está limitando nos jogos.',
       cpu: 'CPU',
@@ -2302,7 +2375,7 @@ export const translations = {
     },
     compare: {
       title: 'Comparar GPU e CPU - Lado a Lado',
-      description: 'Compare duas GPUs ou CPUs com ficha, notas e FPS em jogos populares.',
+      description: 'Compare duas GPUs ou CPUs lado a lado, com especificações, notas de benchmark e FPS estimados em jogos populares. Veja qual é mais rápida e por quanto.',
       heading: 'Comparação de Hardware',
       subtitle: 'Compare duas GPUs ou CPUs lado a lado.',
       gpuVsGpu: 'GPU vs GPU',
@@ -2333,9 +2406,12 @@ export const translations = {
     benchmarks: {
       gpu: {
         title: 'Classificações de GPU - Estimativas de FPS e desempenho',
-        description: 'Compare {count} GPUs ranqueadas por desempenho em jogos.',
+        description: 'Compare {count} GPUs classificadas por desempenho. Veja notas de benchmark, VRAM, TDP e FPS estimados em jogos populares e escolha a melhor placa para seu orçamento.',
         detailTitle: '{name} estimativas de FPS e desempenho em jogos',
-        detailDescription: '{name} desempenho em jogos: FPS estimados em {n} jogos populares, melhores combinações de GPU e opções de atualização.',
+        detailDescription: [
+          '{name} desempenho em jogos: FPS estimados em {n} jogos populares a 1080p, com nota de benchmark, VRAM, specs e as melhores combinações de CPU e upgrades.',
+          '{name} desempenho em jogos: FPS estimados em {n} jogos populares a 1080p, com nota de benchmark, VRAM, todas as specs e opções de upgrade de GPU.',
+        ],
         heading: 'Classificações de GPU',
         subtitle: 'Veja como {count} GPUs se saem em jogos — notas, ficha e para que cada placa é melhor.',
         allBrands: 'Todas',
@@ -2360,9 +2436,12 @@ export const translations = {
       },
       cpu: {
         title: 'Classificações de CPU - Estimativas de FPS e desempenho',
-        description: 'Compare CPUs ranqueadas por desempenho em jogos.',
+        description: 'Compare {count} CPUs classificadas por desempenho. Veja notas, núcleos, threads, TDP e FPS estimados em jogos populares e escolha o processador certo para seu PC.',
         detailTitle: '{name} estimativas de FPS e desempenho em jogos',
-        detailDescription: '{name} desempenho em jogos: FPS estimados em {n} jogos populares, melhores combinações de GPU e opções de atualização.',
+        detailDescription: [
+          '{name} desempenho em jogos: FPS estimados em {n} jogos populares a 1080p, com nota de benchmark, núcleos, threads e as melhores duplas de CPU e upgrades.',
+          '{name} desempenho em jogos: FPS estimados em {n} jogos populares a 1080p, com nota, contagem de núcleos, especificações e dicas de upgrade de CPU.',
+        ],
         heading: 'Classificações de CPU',
         subtitle: 'Veja como {count} CPUs se saem — notas, ficha e desempenho real.',
         allBrands: 'Todas',
@@ -2387,7 +2466,7 @@ export const translations = {
     games: {
       index: {
         title: 'Biblioteca de Jogos - {count} Jogos com FPS e Requisitos',
-        description: 'Navegue por {count} jogos. Veja FPS estimado, requisitos, compatibilidade Steam Deck e desempenho por tier.',
+        description: 'Navegue pela nossa biblioteca de {count} jogos. Veja FPS estimado, requisitos do sistema, compatibilidade com Steam Deck e desempenho por nível de hardware.',
         heading: 'Biblioteca de Jogos',
         subtitle: 'Veja FPS estimado e requisitos para {count} jogos.',
         search: 'Buscar jogos...',
@@ -2405,7 +2484,12 @@ export const translations = {
         classBased: 'Uma curva genérica para este tipo de jogo; trate como orientação aproximada.',
         gameSpecific: 'Uma curva dedicada a este jogo.',
         title: '{game}: Quantos FPS? Estimativas e Requisitos',
-        description: 'Quantos FPS seu PC roda em {game}? Estimativas em 5 tiers em 1080p. Requisitos: {ram}GB RAM, {vram}GB VRAM.',
+        description: [
+          'Quantos FPS você terá em {game}? Veja estimativas em 5 níveis de hardware a 1080p, com os requisitos de {ram}GB de RAM e {vram}GB de VRAM e dicas de configuração.',
+          'Quantos FPS você terá em {game}? Veja estimativas em 5 níveis de hardware a 1080p, os requisitos de {ram}GB RAM e {vram}GB VRAM e dicas de configuração.',
+          '{game} estimativa de FPS: quadros esperados em 5 níveis de hardware a 1080p, com requisitos de {ram}GB RAM e {vram}GB VRAM e dicas de ajustes.',
+          '{game} estimativa de FPS: quadros esperados em 5 níveis de hardware a 1080p, com {ram}GB RAM e {vram}GB VRAM e dicas de ajustes finos.',
+        ],
         fpsEstimates: 'Estimativas de FPS',
         estimatedFps: 'Frames por segundo estimados por preset',
         tier: 'Tier',
@@ -2431,7 +2515,7 @@ export const translations = {
     authorTitle: 'Quem gere',
     authorText: 'Uma pessoa gere o RunFps: o editor RunFps. Sem equipa e sem credenciais inventadas.',
       title: 'Sobre o RunFps - Ferramenta Gratuita para PC Gamer',
-      description: 'RunFps é ferramenta gratuita e privada para desempenho em jogos. Sem cadastro, sem rastreio — só FPS real e comparativos.',
+      description: 'RunFps é uma ferramenta gratuita de desempenho em jogos. Sem cadastro, sem rastreamento, sem cookies: só estimativas de FPS e comparações honestas de hardware.',
       heading: 'Sobre o RunFps',
       tagline: 'Grátis. Rápido. Privado. Feito para quem quer números reais.',
       intro: 'Criamos o RunFps para responder rápido: meu PC roda bem este jogo? Tudo calcula no seu navegador. Sem cadastro, sem download e seus dados nunca saem do seu aparelho.',
@@ -2456,14 +2540,14 @@ export const translations = {
     reportTitle: 'Como comunicar um número incorreto',
     reportText: 'Se um número lhe parecer errado, escreva para {email} indicando o jogo, GPU, CPU, resolução e predefinição. Vamos rever os dados em vez de inventar um valor.',
       title: 'Metodologia - Como o RunFps Calcula FPS',
-      description: 'Entenda como o RunFps estima FPS: notas, interpolação Catmull-Rom, curvas e limitações. Metodologia transparente.',
+      description: 'Como o RunFps estima FPS: notas de referência, interpolação Catmull-Rom, curvas de jogo e limites. Metodologia transparente e reproduzível para cada estimativa.',
       heading: 'Metodologia',
       tagline: 'Como estimamos — e os limites.',
       intro: 'O RunFps estima FPS sem enviar seus dados. Tudo roda no seu navegador usando três entradas: GPU, CPU e curva do jogo.',
     },
     contact: {
       title: 'Fale Conosco - RunFps',
-      description: 'Fale com quem faz o RunFps — bugs, pedidos de jogos ou feedback.',
+      description: 'Fale com a equipe do RunFps para relatar bugs, pedir jogos, enviar feedback ou tirar dúvidas sobre parcerias. Lemos todas as mensagens e respondemos rápido.',
       heading: 'Contato',
       tagline: 'Caixa real. Lemos cada e-mail.',
       intro: 'Faltou GPU, jogo estranho ou achou bug? Diga o que aconteceu e qual navegador usa. Respondemos em 2 a 3 dias.',
@@ -2478,7 +2562,7 @@ export const translations = {
     },
     privacy: {
       title: 'Política de Privacidade',
-      description: 'Política de privacidade RunFps — sem cookies, sem rastreadores, sem dados pessoais.',
+      description: 'Leia a política de privacidade do RunFps: sem cookies, rastreadores, analytics ou dados pessoais coletados. Veja o que fica no navegador e nunca sai dele.',
       heading: 'Política de Privacidade',
       lastUpdated: 'Sem cookies, sem rastreio, sem contas.',
       intro: 'Teu hardware e cálculos nunca saem do teu navegador. Este site não define cookies, não usa rastreadores nem recolhe dados pessoais.',
@@ -2494,7 +2578,7 @@ export const translations = {
     },
     terms: {
       title: 'Termos de Uso',
-      description: 'Termos de uso RunFps — ao usar o site você concorda.',
+      description: 'Leia os termos de uso do RunFps. Ao usar este site, você concorda com estes termos sobre estimativas, marcas de terceiros e limitações de responsabilidade.',
       heading: 'Termos de Uso',
       lastUpdated: 'Sem data de publicação fixa.',
       intro: 'Ao usar o RunFps, você concorda com os termos abaixo. Se não concorda, não use o site.',
@@ -2509,9 +2593,12 @@ export const translations = {
       contact: 'Contato',
       contactText: 'Dúvidas, feedback ou bug? E-mail em {email}. Lemos tudo.'
     },
+    blog: {
+      description: 'Guias práticos de FPS RunFps: corrija baixas taxas de quadros, encontre melhores configurações para jogos populares e receba dicas úteis de hardware e upgrade.',
+    },
     faq: {
       title: 'FAQ - Perguntas Frequentes',
-      description: 'Respostas sobre estimativas de FPS, cálculos e recursos do RunFps. Calculadora de FPS, gargalo e mais.',
+      description: 'Respostas a perguntas comuns sobre as estimativas de FPS do RunFps, o modelo de cálculo, o otimizador, a análise de gargalo, benchmarks e hardware compatível.',
       heading: 'FAQ',
       tagline: 'Respostas para dúvidas comuns.',
       items: [
@@ -2625,32 +2712,35 @@ export const translations = {
   }
 };
 
-export function getTranslation(locale, key) {
+function getTranslationValue(locale, key) {
   const keys = key.split('.');
-  let value = translations[locale] || translations.en;
-  for (const k of keys) {
-    if (value && typeof value === 'object' && k in value) {
-      value = value[k];
-    } else {
-      value = translations.en;
-      for (const k2 of keys) {
-        if (value && typeof value === 'object' && k2 in value) {
-          value = value[k2];
-        } else {
-          return key;
-        }
+  const read = (root) => {
+    let value = root;
+    for (const k of keys) {
+      if (value && typeof value === 'object' && k in value) {
+        value = value[k];
+      } else {
+        return undefined;
       }
-      return typeof value === 'string' ? value : key;
     }
-  }
+    return value;
+  };
+  return read(translations[locale]) ?? read(translations.en);
+}
+
+export function getTranslation(locale, key) {
+  const value = getTranslationValue(locale, key);
   return typeof value === 'string' ? value : key;
 }
 
 export function t(locale, key, replacements = {}) {
-  let str = getTranslation(locale, key);
-  for (const [k, v] of Object.entries(replacements)) {
-    str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), v);
-  }
-  return str;
+  return interpolateTemplate(getTranslation(locale, key), replacements);
+}
+
+export function tDescription(locale, key, replacements = {}) {
+  const value = getTranslationValue(locale, key);
+  if (Array.isArray(value)) return pickMetaDescription(value, replacements);
+  if (typeof value === 'string') return interpolateTemplate(value, replacements);
+  return key;
 }
 

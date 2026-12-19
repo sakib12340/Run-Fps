@@ -1,10 +1,13 @@
 // Deterministic, data-driven answer pages. Every number below is computed from
 // games.json / gpus.json / cpus.json with the real engine; none is invented.
-import gamesData from './games.json';
-import { gpus } from './gpus.json';
-import { cpus } from './cpus.json';
+import gamesData from './games.json' with { type: 'json' };
+import gpusData from './gpus.json' with { type: 'json' };
+import cpusData from './cpus.json' with { type: 'json' };
 import { catmullRomInterpolate } from '../lib/engine.js';
+import { tDescription } from '../i18n/translations.js';
 
+const { gpus } = gpusData;
+const { cpus } = cpusData;
 const games = gamesData.games;
 const refCpu = cpus.find(cpu => cpu.score >= 95) || cpus[0];
 const slug = (value) => String(value).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -27,7 +30,7 @@ for (const game of featuredGames) {
     slug: `best-gpu-for-${slug(game.title)}-at-1080p`,
     kind: 'best',
     title: `Best GPU for ${game.title} at 1080p`,
-    description: `A data-based GPU recommendation for ${game.title} at 1080p High, with estimated FPS and pairing notes.`,
+    description: tDescription('en', 'answers.best', { game: game.title }),
     gameId: game.id,
     subjectId: best.id,
     verdict: `${best.name} is the recommended GPU for ${game.title} at 1080p High in this dataset, with an estimated ${fps} FPS on ${refCpu.name}. ${runnerUp.name} reaches ${fpsFor(game, runnerUp)} FPS on the same CPU, a difference of ${fps - fpsFor(game, runnerUp)} FPS.`,
@@ -51,7 +54,7 @@ for (let i = 0; i < sortedGpus.length - 1 && pairs < 30; i++) {
     slug: `${slug(a.name)}-vs-${slug(b.name)}`,
     kind: 'compare',
     title: `${a.name} vs ${b.name}`,
-    description: `How ${a.name} and ${b.name} compare in ${game.title}, using modeled FPS and scores from the site data.`,
+    description: tDescription('en', 'answers.compare', { a: a.name, b: b.name, game: game.title }),
     gameId: game.id,
     subjectId: a.id,
     verdict: `${higher.name} leads ${lower.name} by ${Math.abs(fa - fb)} FPS in ${game.title} at 1080p High with ${refCpu.name}: ${Math.max(fa, fb)} FPS versus ${Math.min(fa, fb)} FPS. Their scores differ by ${Math.abs(a.score - b.score)} points.`,
@@ -85,7 +88,7 @@ for (const game of runGames) {
       slug: `can-${slug(gpu.name)}-run-${slug(game.title)}`,
       kind: 'canrun',
       title: `Can ${gpu.name} run ${game.title}?`,
-      description: `A modeled answer for ${gpu.name} in ${game.title} at 1080p High, with the FPS tier and upgrade guidance.`,
+      description: tDescription('en', 'answers.canrun', { gpu: gpu.name, game: game.title }),
       gameId: game.id,
       subjectId: gpu.id,
       verdict: `${gpu.name} is estimated at ${fps} FPS in ${game.title} at 1080p High with ${refCpu.name}. That is ${canRun ? 'at or above' : 'below'} the 60 FPS target; the model places it in the ${tierFor(fps)} tier.`,
